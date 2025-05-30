@@ -5,6 +5,7 @@ go 1.24.2
 require (
 	github.com/apecloud/kbcli v0.9.2
 	github.com/apecloud/kubeblocks v1.0.0-beta.12
+	github.com/elliotchance/orderedmap/v3 v3.1.0
 	github.com/gin-gonic/gin v1.10.0
 	github.com/google/uuid v1.6.0
 	github.com/imdario/mergo v0.3.16

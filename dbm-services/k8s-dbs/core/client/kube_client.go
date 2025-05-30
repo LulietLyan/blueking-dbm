@@ -30,6 +30,7 @@ import (
 	"path/filepath"
 	"reflect"
 	"regexp"
+	"sort"
 	"strconv"
 	"strings"
 
@@ -424,15 +425,24 @@ func mergeComponentList(values map[string]interface{}, compListFromReq []entity.
 						if !ok {
 							return fmt.Errorf("EXTRA_ARGS is not a valid key-value map")
 						}
-
+						sortedKeys := make([]string, 0, len(extraArgsMap))
+						for k := range extraArgsMap {
+							sortedKeys = append(sortedKeys, k)
+						}
+						sort.Strings(sortedKeys)
 						// Convert to a single string with spaces in between
 						args := make([]string, 0, len(extraArgsMap))
-						for key, value := range extraArgsMap {
+						for _, k := range sortedKeys {
+							strValue := fmt.Sprintf("%v", extraArgsMap[k])
+							args = append(args, fmt.Sprintf("--%s=%s", k, strValue))
+						}
+						/*for key, value := range extraArgsMap {
 							strValue := fmt.Sprintf("%v", value)
 							args = append(args, fmt.Sprintf("--%s=%s", key, strValue))
-						}
+						}*/
 
 						joinedArgs := strings.Join(args, " ")
+						slog.Info("joinedArgs", "args", joinedArgs)
 						compFromReq.Env["EXTRA_ARGS"] = joinedArgs
 
 					}

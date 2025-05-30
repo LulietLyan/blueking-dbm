@@ -25,7 +25,11 @@ import (
 	"k8s-dbs/metadata/dbaccess"
 	"k8s-dbs/metadata/dbaccess/model"
 	"k8s-dbs/metadata/utils"
+	"maps"
+	"slices"
 	"testing"
+
+	"github.com/elliotchance/orderedmap/v3"
 
 	"github.com/stretchr/testify/assert"
 	"gorm.io/driver/mysql"
@@ -88,4 +92,33 @@ func TestListClusterOp(t *testing.T) {
 	assert.NoError(t, err, "Failed to list")
 	assert.Equal(t, int64(2), rows)
 	assert.Equal(t, len(testClusterOps), len(clusterOps), "Expected number to match")
+}
+
+func TestMap(t *testing.T) {
+	m := orderedmap.NewOrderedMap[string, any]()
+
+	m.Set("foo", "bar")
+	m.Set("qux", 1.23)
+	m.Set("123", true)
+
+	m.Delete("qux")
+
+	// Iterate through all elements from oldest to newest:
+	for key, value := range m.AllFromFront() {
+		fmt.Println(key, value)
+	}
+	fmt.Println(slices.Collect(m.Keys()))
+
+	fmt.Println(maps.Collect(m.AllFromFront()))
+	fmt.Println("Iterate through all elements from oldest to newest")
+	// Iterate through all elements from oldest to newest:
+	for el := m.Front(); el != nil; el = el.Next() {
+		fmt.Println(el.Key, el.Value)
+	}
+
+	fmt.Println("Iterate through all elements from Back and Prev to iterate in reverse")
+	// You can also use Back and Prev to iterate in reverse:
+	for el := m.Back(); el != nil; el = el.Prev() {
+		fmt.Println(el.Key, el.Value)
+	}
 }
