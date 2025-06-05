@@ -30,6 +30,7 @@ import (
 	serviceHelper "k8s-dbs/core/helper"
 	metaprovider "k8s-dbs/metadata/provider"
 	providerentity "k8s-dbs/metadata/provider/entity"
+	"log/slog"
 
 	kbtypes "github.com/apecloud/kbcli/pkg/types"
 	kbv1 "github.com/apecloud/kubeblocks/apis/apps/v1alpha1"
@@ -390,6 +391,7 @@ func (o *OpsRequestProvider) RestartCluster(request *coreentity.Request) (*coree
 	if request.RestartList == nil {
 		clusterResponseData, err := o.clusterProvider.DescribeCluster(request)
 		if err != nil {
+			slog.Error("failed to describe cluster", "err", err)
 			return nil, err
 		}
 		for _, comp := range clusterResponseData.Spec.ComponentList {
@@ -398,6 +400,7 @@ func (o *OpsRequestProvider) RestartCluster(request *coreentity.Request) (*coree
 	}
 	restart, err := serviceHelper.CreateRestartClusterObject(request)
 	if err != nil {
+		slog.Error("failed to restart cluster", "err", err)
 		return nil, err
 	}
 
@@ -410,16 +413,19 @@ func (o *OpsRequestProvider) RestartCluster(request *coreentity.Request) (*coree
 		k8sClusterConfig.ID,
 	)
 	if err != nil {
+		slog.Error("failed to restart cluster", "err", err)
 		return nil, err
 	}
 
 	err = coreclient.CreateCRD(k8sClient, restart)
 	if err != nil {
+		slog.Error("failed to restart cluster", "err", err)
 		return nil, err
 	}
 
 	responseData, err := coreentity.GetOpsRequestData(restart.ResourceObject)
 	if err != nil {
+		slog.Error("failed to restart cluster", "err", err)
 		return nil, err
 	}
 	return &responseData.Metadata, nil
