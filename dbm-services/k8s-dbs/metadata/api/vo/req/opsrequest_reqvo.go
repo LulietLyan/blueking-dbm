@@ -23,16 +23,16 @@ import "time"
 
 // K8sCrdOpsRequestReqVo represents the request data structure of opsRequest meta.
 type K8sCrdOpsRequestReqVo struct {
-	CrdClusterID       uint64    `json:"crd_cluster_id" binding:"required"`
-	K8sClusterConfigID uint64    `json:"k8s_cluster_config_id"`
-	RequestID          uint64    `json:"request_id"`
-	OpsRequestName     string    `json:"opsrequest_name" binding:"required"`
-	OpsRequestType     string    `json:"opsrequest_type" binding:"required"`
-	Metadata           string    `json:"metadata"`
-	Spec               string    `json:"spec"`
+	CrdClusterID       uint64    `json:"crdClusterId" binding:"required"`
+	K8sClusterConfigID uint64    `json:"k8sClusterConfigId" binding:"required"`
+	RequestID          uint64    `json:"requestId" binding:"required"`
+	OpsRequestName     string    `json:"opsRequestName" binding:"required"`
+	OpsRequestType     string    `json:"opsRequestType" binding:"required"`
+	Metadata           string    `json:"metadata" binding:"required"`
+	Spec               string    `json:"spec" binding:"required"`
 	Description        string    `json:"description" binding:"required"`
-	CreatedBy          string    `json:"created_by"`
-	CreatedAt          time.Time `json:"created_at"`
-	UpdatedBy          string    `json:"updated_by"`
-	UpdatedAt          time.Time `json:"updated_at"`
+	CreatedBy          string    `json:"createdBy" binding:"required"`
+	CreatedAt          time.Time `json:"createdAt"`
+	UpdatedBy          string    `json:"updatedBy"`
+	UpdatedAt          time.Time `json:"updatedAt"`
 }
