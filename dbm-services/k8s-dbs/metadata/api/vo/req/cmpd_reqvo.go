@@ -25,6 +25,7 @@ import "time"
 type K8sCrdCmpdReqVo struct {
 	AddonID                 uint64    `json:"addonId" binding:"required"`
 	ComponentDefinitionName string    `json:"cmpdName" binding:"required"`
+	DefaultVersion          string    `json:"defaultVersion"`
 	Metadata                string    `json:"metadata" binding:"required"`
 	Spec                    string    `json:"spec" binding:"required"`
 	Description             string    `json:"description" binding:"required"`

@@ -25,7 +25,7 @@ import "time"
 type K8sCrdClusterReqVo struct {
 	AddonID            uint64    `json:"addonId" binding:"required"`
 	K8sClusterConfigID uint64    `json:"k8sClusterConfigId" binding:"required"`
-	RequestID          uint64    `json:"requestId" binding:"required"`
+	RequestID          string    `json:"requestId" binding:"required"`
 	ClusterName        string    `json:"clusterName" binding:"required"`
 	Description        string    `json:"description" binding:"required"`
 	CreatedBy          string    `json:"createdBy" binding:"required"`
