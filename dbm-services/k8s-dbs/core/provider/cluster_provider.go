@@ -230,21 +230,12 @@ func (c *ClusterProvider) CreateCluster(request *coreentity.Request) error {
 		return fmt.Errorf("failed to create k8s client for cluster %q: %w", request.K8sClusterName, err)
 	}
 
-	if err = verifyAddonExists(request, k8sClient); err != nil {
-		return fmt.Errorf("addon verification failed for cluster %q: %w", request.ClusterName, err)
+	if err = c.saveClusterMetaData(request, addedRequestEntity.RequestID, k8sClusterConfig.ID); err != nil {
+		slog.Error("failed to save cluster meta data", "err", err)
+		return err
 	}
 
-	// 记录 cluster 和 component 元数据
-	addedClusterEntity, err := c.createClusterEntity(request, addedRequestEntity.RequestID, k8sClusterConfig.ID)
-	if err != nil {
-		return fmt.Errorf("failed to create cluster entity: %w", err)
-	}
-
-	_, err = c.createComponentEntity(request, addedClusterEntity.ID)
-	if err != nil {
-		return fmt.Errorf("failed to create component entity for cluster %q: %w", request.ClusterName, err)
-	}
-
+	// 安装 cluster
 	values, err := c.installHelmRelease(request, k8sClient)
 	if err != nil {
 		slog.Error("failed to install helm release", "error", err)
@@ -273,6 +264,27 @@ func (c *ClusterProvider) CreateCluster(request *coreentity.Request) error {
 			"error", err,
 		)
 		return fmt.Errorf("failed to save cluster release: %w", err)
+	}
+	return nil
+}
+
+// saveClusterMetaData 记录集群元数据
+func (c *ClusterProvider) saveClusterMetaData(
+	request *coreentity.Request,
+	requestID string,
+	k8sClusterConfigID uint64,
+) error {
+	// 记录 cluster 元数据
+	addedClusterEntity, err := c.createClusterEntity(request, requestID, k8sClusterConfigID)
+	if err != nil {
+		return err
+	}
+
+	clusterID := addedClusterEntity.ID
+	// 记录 component 元数据
+	_, err = c.createComponentEntity(request, clusterID)
+	if err != nil {
+		return err
 	}
 	return nil
 }
@@ -524,19 +536,6 @@ func (c *ClusterProvider) createComponentEntity(
 		compEntityList = append(compEntityList, componentEntity)
 	}
 	return compEntityList, nil
-}
-
-// verifyAddonExists Determine whether the Addon of the storage cluster exists
-func verifyAddonExists(request *coreentity.Request, k8sClient *coreclient.K8sClient) error {
-	targetChartFullName := request.StorageAddonType + "-" + request.StorageAddonVersion
-	isCreated, err := coreclient.StorageAddonIsCreated(k8sClient, targetChartFullName)
-	if err != nil {
-		return fmt.Errorf("failed to verify existence of storage addon chart %q: %w", targetChartFullName, err)
-	}
-	if !isCreated {
-		return fmt.Errorf("storage addon chart %q does not exist", targetChartFullName)
-	}
-	return nil
 }
 
 // getClusterDataResp Get cluster details
