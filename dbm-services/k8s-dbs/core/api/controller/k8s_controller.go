@@ -31,6 +31,8 @@ import (
 	metarespvo "k8s-dbs/metadata/vo/resp"
 	"log/slog"
 
+	"github.com/mitchellh/mapstructure"
+
 	"github.com/gin-gonic/gin"
 	"github.com/jinzhu/copier"
 )
@@ -108,9 +110,16 @@ func (k *K8sController) ListPodLogs(ctx *gin.Context) {
 	podLogEntity := &entity.K8sPodLogEntity{}
 	slog.Info("got params", "params", params)
 
-	if err := copier.Copy(&podLogEntity, params); err != nil {
+	decoder, err := mapstructure.NewDecoder(&mapstructure.DecoderConfig{
+		Result:  &podLogEntity,
+		TagName: "json",
+	})
+	if err != nil {
 		entity.ErrorResponse(ctx, errors.NewK8sDbsError(errors.GetMetaDataErr, err))
 		return
+	}
+	if err := decoder.Decode(params); err != nil {
+		panic(err)
 	}
 	slog.Info("got podLogEntity", "podLogEntity", podLogEntity)
 	logs, count, err := k.k8sProvider.ListPodLogs(podLogEntity, pagination)
