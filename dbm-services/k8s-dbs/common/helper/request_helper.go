@@ -20,10 +20,10 @@ limitations under the License.
 package helper
 
 import (
+	commconst "k8s-dbs/common/constant"
 	commentity "k8s-dbs/common/entity"
 	"k8s-dbs/core/entity"
 	"k8s-dbs/errors"
-	metaconst "k8s-dbs/metadata/constant"
 	"strconv"
 
 	"github.com/gin-gonic/gin"
@@ -31,17 +31,17 @@ import (
 
 // BuildPagination 构建 Pagination
 func BuildPagination(ctx *gin.Context) (*commentity.Pagination, error) {
-	page, err := strconv.Atoi(ctx.DefaultQuery(metaconst.ParamsPage, metaconst.DefaultPageStr))
+	page, err := strconv.Atoi(ctx.DefaultQuery(commconst.ParamsPage, commconst.DefaultPageStr))
 	if err != nil {
 		entity.ErrorResponse(ctx, errors.NewK8sDbsError(errors.GetMetaDataErr, err))
 		return nil, err
 	}
-	limit, err := strconv.Atoi(ctx.DefaultQuery(metaconst.ParamsLimit, metaconst.DefaultFetchSizeStr))
+	limit, err := strconv.Atoi(ctx.DefaultQuery(commconst.ParamsLimit, commconst.DefaultFetchSizeStr))
 	if err != nil {
 		entity.ErrorResponse(ctx, errors.NewK8sDbsError(errors.GetMetaDataErr, err))
 		return nil, err
 	}
-	limit = min(limit, metaconst.MaxFetchSize)
+	limit = min(limit, commconst.MaxFetchSize)
 	pagination := commentity.Pagination{Page: page, Limit: limit}
 	return &pagination, nil
 }
@@ -50,10 +50,23 @@ func BuildPagination(ctx *gin.Context) (*commentity.Pagination, error) {
 func BuildPageParams(ctx *gin.Context) map[string]interface{} {
 	params := make(map[string]interface{})
 	for key, values := range ctx.Request.URL.Query() {
-		if key != metaconst.ParamsPage && key != metaconst.ParamsLimit {
+		if key != commconst.ParamsPage && key != commconst.ParamsLimit {
 			if len(values) > 0 {
 				params[key] = values[0]
 			}
+		}
+	}
+	return params
+}
+
+// BuildParams 构建 Params
+//
+//nolint:unused
+func BuildParams(ctx *gin.Context) map[string]interface{} {
+	params := make(map[string]interface{})
+	for key, values := range ctx.Request.URL.Query() {
+		if len(values) > 0 {
+			params[key] = values[0]
 		}
 	}
 	return params

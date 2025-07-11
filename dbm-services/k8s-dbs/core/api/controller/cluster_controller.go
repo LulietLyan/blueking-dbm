@@ -23,14 +23,16 @@ import (
 	"encoding/json"
 	"fmt"
 	coreconst "k8s-dbs/common/constant"
+	commhelper "k8s-dbs/common/helper"
 	coreentity "k8s-dbs/core/entity"
 	"k8s-dbs/core/provider"
-	reqvo "k8s-dbs/core/vo/req"
 	respvo "k8s-dbs/core/vo/resp"
 	"k8s-dbs/errors"
 	metaentity "k8s-dbs/metadata/entity"
 	metaprovider "k8s-dbs/metadata/provider"
 	"log/slog"
+
+	"github.com/mitchellh/mapstructure"
 
 	"github.com/jinzhu/copier"
 
@@ -359,15 +361,18 @@ func (c *ClusterController) GetClusterEvent(ctx *gin.Context) {
 
 // GetClusterLinks 获取集连接信息
 func (c *ClusterController) GetClusterLinks(ctx *gin.Context) {
-	var svcReq reqvo.K8sSvcReqVo
-	if err := ctx.ShouldBindJSON(&svcReq); err != nil {
-		coreentity.ErrorResponse(ctx, errors.NewK8sDbsError(errors.GetClusterSvcError, err))
+	params := commhelper.BuildPageParams(ctx)
+	var svcEntity coreentity.K8sSvcEntity
+	decoder, err := mapstructure.NewDecoder(&mapstructure.DecoderConfig{
+		Result:  &svcEntity,
+		TagName: "json",
+	})
+	if err != nil {
+		coreentity.ErrorResponse(ctx, errors.NewK8sDbsError(errors.GetMetaDataErr, err))
 		return
 	}
-	var svcEntity coreentity.K8sSvcEntity
-	if err := copier.Copy(&svcEntity, &svcReq); err != nil {
-		coreentity.ErrorResponse(ctx, errors.NewK8sDbsError(errors.GetClusterSvcError, err))
-		return
+	if err := decoder.Decode(params); err != nil {
+		panic(err)
 	}
 	// 查询集群信息
 	clusterParams := &metaentity.ClusterQueryParams{

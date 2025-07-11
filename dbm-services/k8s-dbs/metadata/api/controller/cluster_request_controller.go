@@ -21,13 +21,14 @@ package controller
 
 import (
 	commconst "k8s-dbs/common/constant"
+	commhelper "k8s-dbs/common/helper"
 	"k8s-dbs/core/entity"
 	"k8s-dbs/errors"
 	metaentity "k8s-dbs/metadata/entity"
-	metahelper "k8s-dbs/metadata/helper"
 	"k8s-dbs/metadata/provider"
-	"k8s-dbs/metadata/vo/req"
 	corevo "k8s-dbs/metadata/vo/resp"
+
+	"github.com/mitchellh/mapstructure"
 
 	"github.com/gin-gonic/gin"
 	"github.com/jinzhu/copier"
@@ -47,19 +48,22 @@ func NewClusterRequestRecordController(
 
 // ListClusterRecords 根据 k8s_cluster_name, cluster_name, namespace 分页检索集群操作记录.
 func (k *ClusterRequestRecordController) ListClusterRecords(ctx *gin.Context) {
-	pagination, err := metahelper.BuildPagination(ctx)
+	pagination, err := commhelper.BuildPagination(ctx)
 	if err != nil {
 		entity.ErrorResponse(ctx, errors.NewK8sDbsError(errors.GetMetaDataErr, err))
 	}
-	var searchReqVo req.ClusterRequestRecordSearch
-	if err := ctx.ShouldBindJSON(&searchReqVo); err != nil {
-		entity.ErrorResponse(ctx, errors.NewK8sDbsError(errors.CreateMetaDataErr, err))
+	params := commhelper.BuildPageParams(ctx)
+	requestParams := &metaentity.ClusterRequestQueryParams{}
+	decoder, err := mapstructure.NewDecoder(&mapstructure.DecoderConfig{
+		Result:  &requestParams,
+		TagName: "json",
+	})
+	if err != nil {
+		entity.ErrorResponse(ctx, errors.NewK8sDbsError(errors.GetMetaDataErr, err))
 		return
 	}
-	requestParams := &metaentity.ClusterRequestQueryParams{
-		K8sClusterName: searchReqVo.K8sClusterName,
-		ClusterName:    searchReqVo.ClusterName,
-		NameSpace:      searchReqVo.NameSpace,
+	if err := decoder.Decode(params); err != nil {
+		panic(err)
 	}
 	records, count, err := k.clusterRequestProvider.ListRecords(requestParams, pagination)
 	if err != nil {
