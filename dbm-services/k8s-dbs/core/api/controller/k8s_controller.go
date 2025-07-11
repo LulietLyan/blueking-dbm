@@ -98,6 +98,7 @@ func (k *K8sController) GetPodLogs(ctx *gin.Context) {
 
 // ListPodLogs 获取 pod 日志分页结果
 func (k *K8sController) ListPodLogs(ctx *gin.Context) {
+	slog.Info("### list pod logs")
 	pagination, err := commhelper.BuildPagination(ctx)
 	if err != nil {
 		entity.ErrorResponse(ctx, errors.NewK8sDbsError(errors.GetMetaDataErr, err))
