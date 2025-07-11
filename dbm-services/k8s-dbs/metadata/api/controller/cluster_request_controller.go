@@ -28,6 +28,8 @@ import (
 	"k8s-dbs/metadata/provider"
 	corevo "k8s-dbs/metadata/vo/resp"
 
+	"github.com/mitchellh/mapstructure"
+
 	"github.com/gin-gonic/gin"
 	"github.com/jinzhu/copier"
 )
@@ -52,9 +54,16 @@ func (k *ClusterRequestRecordController) ListClusterRecords(ctx *gin.Context) {
 	}
 	params := commhelper.BuildPageParams(ctx)
 	requestParams := &metaentity.ClusterRequestQueryParams{}
-	if err := copier.Copy(&requestParams, params); err != nil {
+	decoder, err := mapstructure.NewDecoder(&mapstructure.DecoderConfig{
+		Result:  &requestParams,
+		TagName: "json",
+	})
+	if err != nil {
 		entity.ErrorResponse(ctx, errors.NewK8sDbsError(errors.GetMetaDataErr, err))
 		return
+	}
+	if err := decoder.Decode(params); err != nil {
+		panic(err)
 	}
 	records, count, err := k.clusterRequestProvider.ListRecords(requestParams, pagination)
 	if err != nil {

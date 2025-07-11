@@ -32,6 +32,8 @@ import (
 	metaprovider "k8s-dbs/metadata/provider"
 	"log/slog"
 
+	"github.com/mitchellh/mapstructure"
+
 	"github.com/jinzhu/copier"
 
 	"github.com/gin-gonic/gin"
@@ -361,9 +363,16 @@ func (c *ClusterController) GetClusterEvent(ctx *gin.Context) {
 func (c *ClusterController) GetClusterLinks(ctx *gin.Context) {
 	params := commhelper.BuildPageParams(ctx)
 	var svcEntity coreentity.K8sSvcEntity
-	if err := copier.Copy(&svcEntity, params); err != nil {
-		coreentity.ErrorResponse(ctx, errors.NewK8sDbsError(errors.GetClusterSvcError, err))
+	decoder, err := mapstructure.NewDecoder(&mapstructure.DecoderConfig{
+		Result:  &svcEntity,
+		TagName: "json",
+	})
+	if err != nil {
+		coreentity.ErrorResponse(ctx, errors.NewK8sDbsError(errors.GetMetaDataErr, err))
 		return
+	}
+	if err := decoder.Decode(params); err != nil {
+		panic(err)
 	}
 	// 查询集群信息
 	clusterParams := &metaentity.ClusterQueryParams{

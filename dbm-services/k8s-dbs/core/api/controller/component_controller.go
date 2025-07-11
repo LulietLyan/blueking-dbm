@@ -28,6 +28,8 @@ import (
 	"k8s-dbs/errors"
 	metarespvo "k8s-dbs/metadata/vo/resp"
 
+	"github.com/mitchellh/mapstructure"
+
 	"github.com/jinzhu/copier"
 
 	"github.com/gin-gonic/gin"
@@ -70,9 +72,16 @@ func (c *ComponentController) ListPods(ctx *gin.Context) {
 	}
 	params := commhelper.BuildPageParams(ctx)
 	componentParams := &coreentity.ComponentQueryParams{}
-	if err := copier.Copy(&componentParams, params); err != nil {
-		coreentity.ErrorResponse(ctx, errors.NewK8sDbsError(errors.DescribeComponentError, err))
+	decoder, err := mapstructure.NewDecoder(&mapstructure.DecoderConfig{
+		Result:  &componentParams,
+		TagName: "json",
+	})
+	if err != nil {
+		coreentity.ErrorResponse(ctx, errors.NewK8sDbsError(errors.GetMetaDataErr, err))
 		return
+	}
+	if err := decoder.Decode(params); err != nil {
+		panic(err)
 	}
 	pods, count, err := c.componentProvider.ListPods(componentParams, pagination)
 	if err != nil {
