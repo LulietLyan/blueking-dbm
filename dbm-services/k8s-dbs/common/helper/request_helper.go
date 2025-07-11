@@ -58,3 +58,16 @@ func BuildPageParams(ctx *gin.Context) map[string]interface{} {
 	}
 	return params
 }
+
+// BuildParams 构建 Params
+//
+//nolint:unused
+func BuildParams(ctx *gin.Context) map[string]interface{} {
+	params := make(map[string]interface{})
+	for key, values := range ctx.Request.URL.Query() {
+		if len(values) > 0 {
+			params[key] = values[0]
+		}
+	}
+	return params
+}
