@@ -29,6 +29,7 @@ import (
 	"k8s-dbs/core/vo/resp"
 	"k8s-dbs/errors"
 	metarespvo "k8s-dbs/metadata/vo/resp"
+	"log/slog"
 
 	"github.com/gin-gonic/gin"
 	"github.com/jinzhu/copier"
@@ -104,10 +105,13 @@ func (k *K8sController) ListPodLogs(ctx *gin.Context) {
 	}
 	params := commhelper.BuildPageParams(ctx)
 	podLogEntity := &entity.K8sPodLogEntity{}
+	slog.Info("got params", "params", params)
+
 	if err := copier.Copy(&podLogEntity, params); err != nil {
 		entity.ErrorResponse(ctx, errors.NewK8sDbsError(errors.GetMetaDataErr, err))
 		return
 	}
+	slog.Info("got podLogEntity", "podLogEntity", podLogEntity)
 	logs, count, err := k.k8sProvider.ListPodLogs(podLogEntity, pagination)
 	if err != nil {
 		entity.ErrorResponse(ctx, errors.NewK8sDbsError(errors.GetPodLogError, err))
