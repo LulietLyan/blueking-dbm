@@ -23,8 +23,10 @@ import (
 	"encoding/json"
 	"fmt"
 	"k8s-dbs/common/api"
-	coreconst "k8s-dbs/common/constant"
+	commconst "k8s-dbs/common/constant"
+	commentity "k8s-dbs/common/entity"
 	commutil "k8s-dbs/common/util"
+	coreconst "k8s-dbs/core/constant"
 	coreentity "k8s-dbs/core/entity"
 	"k8s-dbs/core/provider"
 	coreresp "k8s-dbs/core/vo/response"
@@ -69,12 +71,16 @@ func (c *ClusterController) VerticalScaling(ctx *gin.Context) {
 		api.ErrorResponse(ctx, errors.NewK8sDbsError(errors.VerticalScalingError, err))
 		return
 	}
-	responseData, err := c.opsRequestProvider.VerticalScaling(request)
+	dbsContext := &commentity.DbsContext{
+		BkAuth:      &request.BKAuth,
+		RequestType: coreconst.VScaling,
+	}
+	responseData, err := c.opsRequestProvider.VerticalScaling(dbsContext, request)
 	if err != nil {
 		api.ErrorResponse(ctx, errors.NewK8sDbsError(errors.VerticalScalingError, err))
 		return
 	}
-	api.SuccessResponse(ctx, responseData, coreconst.Success)
+	api.SuccessResponse(ctx, responseData, commconst.Success)
 }
 
 // HorizontalScaling 水平扩缩
@@ -85,12 +91,16 @@ func (c *ClusterController) HorizontalScaling(ctx *gin.Context) {
 		api.ErrorResponse(ctx, errors.NewK8sDbsError(errors.HorizontalScalingError, err))
 		return
 	}
-	responseData, err := c.opsRequestProvider.HorizontalScaling(request)
+	dbsContext := &commentity.DbsContext{
+		BkAuth:      &request.BKAuth,
+		RequestType: coreconst.HScaling,
+	}
+	responseData, err := c.opsRequestProvider.HorizontalScaling(dbsContext, request)
 	if err != nil {
 		api.ErrorResponse(ctx, errors.NewK8sDbsError(errors.HorizontalScalingError, err))
 		return
 	}
-	api.SuccessResponse(ctx, responseData, coreconst.Success)
+	api.SuccessResponse(ctx, responseData, commconst.Success)
 }
 
 // StartCluster 启动集群
@@ -101,12 +111,20 @@ func (c *ClusterController) StartCluster(ctx *gin.Context) {
 		api.ErrorResponse(ctx, errors.NewK8sDbsError(errors.StartClusterError, err))
 		return
 	}
-	responseData, err := c.opsRequestProvider.StartCluster(request)
+	requestType := coreconst.StartCluster
+	if request.StartList != nil {
+		requestType = coreconst.StartComp
+	}
+	dbsContext := &commentity.DbsContext{
+		BkAuth:      &request.BKAuth,
+		RequestType: requestType,
+	}
+	responseData, err := c.opsRequestProvider.StartCluster(dbsContext, request)
 	if err != nil {
 		api.ErrorResponse(ctx, errors.NewK8sDbsError(errors.StartClusterError, err))
 		return
 	}
-	api.SuccessResponse(ctx, responseData, coreconst.Success)
+	api.SuccessResponse(ctx, responseData, commconst.Success)
 }
 
 // RestartCluster 重启集群
@@ -117,12 +135,20 @@ func (c *ClusterController) RestartCluster(ctx *gin.Context) {
 		api.ErrorResponse(ctx, errors.NewK8sDbsError(errors.RestartClusterError, err))
 		return
 	}
-	responseData, err := c.opsRequestProvider.RestartCluster(request)
+	requestType := coreconst.RestartCluster
+	if request.RestartList != nil {
+		requestType = coreconst.RestartComp
+	}
+	dbsContext := &commentity.DbsContext{
+		BkAuth:      &request.BKAuth,
+		RequestType: requestType,
+	}
+	responseData, err := c.opsRequestProvider.RestartCluster(dbsContext, request)
 	if err != nil {
 		api.ErrorResponse(ctx, errors.NewK8sDbsError(errors.RestartClusterError, err))
 		return
 	}
-	api.SuccessResponse(ctx, responseData, coreconst.Success)
+	api.SuccessResponse(ctx, responseData, commconst.Success)
 }
 
 // StopCluster 停止集群
@@ -133,12 +159,20 @@ func (c *ClusterController) StopCluster(ctx *gin.Context) {
 		api.ErrorResponse(ctx, errors.NewK8sDbsError(errors.StopClusterError, err))
 		return
 	}
-	responseData, err := c.opsRequestProvider.StopCluster(request)
+	requestType := coreconst.StopCluster
+	if request.StopList != nil {
+		requestType = coreconst.StopComp
+	}
+	dbsContext := &commentity.DbsContext{
+		BkAuth:      &request.BKAuth,
+		RequestType: requestType,
+	}
+	responseData, err := c.opsRequestProvider.StopCluster(dbsContext, request)
 	if err != nil {
 		api.ErrorResponse(ctx, errors.NewK8sDbsError(errors.StopClusterError, err))
 		return
 	}
-	api.SuccessResponse(ctx, responseData, coreconst.Success)
+	api.SuccessResponse(ctx, responseData, commconst.Success)
 }
 
 // UpgradeCluster 升级集群
@@ -149,12 +183,16 @@ func (c *ClusterController) UpgradeCluster(ctx *gin.Context) {
 		api.ErrorResponse(ctx, errors.NewK8sDbsError(errors.UpgradeClusterError, err))
 		return
 	}
-	responseData, err := c.opsRequestProvider.UpgradeCluster(request)
+	dbsContext := &commentity.DbsContext{
+		BkAuth:      &request.BKAuth,
+		RequestType: coreconst.UpgradeComp,
+	}
+	responseData, err := c.opsRequestProvider.UpgradeCluster(dbsContext, request)
 	if err != nil {
 		api.ErrorResponse(ctx, errors.NewK8sDbsError(errors.UpgradeClusterError, err))
 		return
 	}
-	api.SuccessResponse(ctx, responseData, coreconst.Success)
+	api.SuccessResponse(ctx, responseData, commconst.Success)
 }
 
 // UpdateCluster 更新集群
@@ -165,12 +203,16 @@ func (c *ClusterController) UpdateCluster(ctx *gin.Context) {
 		api.ErrorResponse(ctx, errors.NewK8sDbsError(errors.UpdateClusterError, err))
 		return
 	}
-	err = c.clusterProvider.UpdateCluster(request)
+	dbsContext := &commentity.DbsContext{
+		BkAuth:      &request.BKAuth,
+		RequestType: coreconst.UpdateCluster,
+	}
+	err = c.clusterProvider.UpdateClusterRelease(dbsContext, request, false)
 	if err != nil {
 		api.ErrorResponse(ctx, errors.NewK8sDbsError(errors.UpdateClusterError, err))
 		return
 	}
-	api.SuccessResponse(ctx, nil, coreconst.Success)
+	api.SuccessResponse(ctx, nil, commconst.Success)
 }
 
 // PartialUpdateCluster 局部更新集群
@@ -181,12 +223,16 @@ func (c *ClusterController) PartialUpdateCluster(ctx *gin.Context) {
 		api.ErrorResponse(ctx, errors.NewK8sDbsError(errors.PartialUpdateClusterError, err))
 		return
 	}
-	err = c.clusterProvider.PartialUpdateCluster(request)
+	dbsContext := &commentity.DbsContext{
+		BkAuth:      &request.BKAuth,
+		RequestType: coreconst.PartialUpdateCluster,
+	}
+	err = c.clusterProvider.UpdateClusterRelease(dbsContext, request, true)
 	if err != nil {
 		api.ErrorResponse(ctx, errors.NewK8sDbsError(errors.PartialUpdateClusterError, err))
 		return
 	}
-	api.SuccessResponse(ctx, nil, coreconst.Success)
+	api.SuccessResponse(ctx, nil, commconst.Success)
 }
 
 // VolumeExpansion 磁盘扩容
@@ -197,12 +243,16 @@ func (c *ClusterController) VolumeExpansion(ctx *gin.Context) {
 		api.ErrorResponse(ctx, errors.NewK8sDbsError(errors.VolumeExpansionError, err))
 		return
 	}
-	responseData, err := c.opsRequestProvider.VolumeExpansion(request)
+	dbsContext := &commentity.DbsContext{
+		BkAuth:      &request.BKAuth,
+		RequestType: coreconst.VExpansion,
+	}
+	responseData, err := c.opsRequestProvider.VolumeExpansion(dbsContext, request)
 	if err != nil {
 		api.ErrorResponse(ctx, errors.NewK8sDbsError(errors.VolumeExpansionError, err))
 		return
 	}
-	api.SuccessResponse(ctx, responseData, coreconst.Success)
+	api.SuccessResponse(ctx, responseData, commconst.Success)
 }
 
 // DescribeOpsRequest 查看 opsRequest 详情
@@ -223,7 +273,7 @@ func (c *ClusterController) DescribeOpsRequest(ctx *gin.Context) {
 		api.ErrorResponse(ctx, errors.NewK8sDbsError(errors.GetClusterStatusError, err))
 		return
 	}
-	api.SuccessResponse(ctx, data, coreconst.Success)
+	api.SuccessResponse(ctx, data, commconst.Success)
 }
 
 // GetOpsRequestStatus 获取 opsRequest 状态
@@ -244,7 +294,7 @@ func (c *ClusterController) GetOpsRequestStatus(ctx *gin.Context) {
 		api.ErrorResponse(ctx, errors.NewK8sDbsError(errors.GetClusterStatusError, err))
 		return
 	}
-	api.SuccessResponse(ctx, data, coreconst.Success)
+	api.SuccessResponse(ctx, data, commconst.Success)
 }
 
 // CreateCluster 创建集群
@@ -255,12 +305,16 @@ func (c *ClusterController) CreateCluster(ctx *gin.Context) {
 		api.ErrorResponse(ctx, errors.NewK8sDbsError(errors.CreateClusterError, err))
 		return
 	}
-	err = c.clusterProvider.CreateCluster(request)
+	dbsContext := &commentity.DbsContext{
+		BkAuth:      &request.BKAuth,
+		RequestType: coreconst.CreateCluster,
+	}
+	err = c.clusterProvider.CreateCluster(dbsContext, request)
 	if err != nil {
 		api.ErrorResponse(ctx, errors.NewK8sDbsError(errors.CreateClusterError, err))
 		return
 	}
-	api.SuccessResponse(ctx, nil, coreconst.Success)
+	api.SuccessResponse(ctx, nil, commconst.Success)
 }
 
 // DeleteCluster 删除集群
@@ -271,12 +325,16 @@ func (c *ClusterController) DeleteCluster(ctx *gin.Context) {
 		api.ErrorResponse(ctx, errors.NewK8sDbsError(errors.DeleteClusterError, err))
 		return
 	}
-	err = c.clusterProvider.DeleteCluster(request)
+	dbsContext := &commentity.DbsContext{
+		BkAuth:      &request.BKAuth,
+		RequestType: coreconst.DeleteCluster,
+	}
+	err = c.clusterProvider.DeleteCluster(dbsContext, request)
 	if err != nil {
 		api.ErrorResponse(ctx, errors.NewK8sDbsError(errors.DeleteClusterError, err))
 		return
 	}
-	api.SuccessResponse(ctx, nil, coreconst.Success)
+	api.SuccessResponse(ctx, nil, commconst.Success)
 }
 
 // DescribeCluster 获取集群详情
@@ -297,7 +355,7 @@ func (c *ClusterController) DescribeCluster(ctx *gin.Context) {
 		api.ErrorResponse(ctx, errors.NewK8sDbsError(errors.GetClusterStatusError, err))
 		return
 	}
-	api.SuccessResponse(ctx, data, coreconst.Success)
+	api.SuccessResponse(ctx, data, commconst.Success)
 }
 
 // GetClusterStatus 获取 cluster 状态
@@ -318,7 +376,7 @@ func (c *ClusterController) GetClusterStatus(ctx *gin.Context) {
 		api.ErrorResponse(ctx, errors.NewK8sDbsError(errors.GetClusterStatusError, err))
 		return
 	}
-	api.SuccessResponse(ctx, data, coreconst.Success)
+	api.SuccessResponse(ctx, data, commconst.Success)
 }
 
 // ExposeCluster 暴露 cluster 服务
@@ -329,12 +387,16 @@ func (c *ClusterController) ExposeCluster(ctx *gin.Context) {
 		api.ErrorResponse(ctx, errors.NewK8sDbsError(errors.ExposeClusterError, err))
 		return
 	}
-	responseData, err := c.opsRequestProvider.ExposeCluster(request)
+	dbsContext := &commentity.DbsContext{
+		BkAuth:      &request.BKAuth,
+		RequestType: coreconst.ExposeService,
+	}
+	responseData, err := c.opsRequestProvider.ExposeCluster(dbsContext, request)
 	if err != nil {
 		api.ErrorResponse(ctx, errors.NewK8sDbsError(errors.ExposeClusterError, err))
 		return
 	}
-	api.SuccessResponse(ctx, responseData, coreconst.Success)
+	api.SuccessResponse(ctx, responseData, commconst.Success)
 }
 
 // GetClusterEvent 查询集群事件
@@ -355,7 +417,7 @@ func (c *ClusterController) GetClusterEvent(ctx *gin.Context) {
 		api.ErrorResponse(ctx, errors.NewK8sDbsError(errors.GetClusterEventError, err))
 		return
 	}
-	api.SuccessResponse(ctx, data, coreconst.Success)
+	api.SuccessResponse(ctx, data, commconst.Success)
 }
 
 // GetClusterService 获取集群连接信息
@@ -392,7 +454,7 @@ func (c *ClusterController) GetClusterService(ctx *gin.Context) {
 		Namespace:         svcEntity.Namespace,
 		ComponentServices: componentServices,
 	}
-	api.SuccessResponse(ctx, clusterService, coreconst.Success)
+	api.SuccessResponse(ctx, clusterService, commconst.Success)
 }
 
 // getComponentService 获取集群组件的 service 信息
