@@ -194,7 +194,6 @@ func InstanceSetGVR() schema.GroupVersionResource {
 
 // CreateCluster 创建集群
 func (c *ClusterProvider) CreateCluster(ctx *commentity.DbsContext, request *coreentity.Request) error {
-
 	k8sClusterConfig, err := c.clusterConfigProvider.FindConfigByName(request.K8sClusterName)
 	if err != nil {
 		return dbserrors.NewK8sDbsError(dbserrors.GetMetaDataError, err)
@@ -210,7 +209,7 @@ func (c *ClusterProvider) CreateCluster(ctx *commentity.DbsContext, request *cor
 	}
 	if originClusterEntity != nil {
 		return dbserrors.NewK8sDbsError(dbserrors.ClusterAlreadyExistError,
-			fmt.Errorf("cluster %s already exists", request.K8sClusterName))
+			fmt.Errorf("集群 %s 已存在，请勿重复创建", request.ClusterName))
 	}
 
 	// save audit log
