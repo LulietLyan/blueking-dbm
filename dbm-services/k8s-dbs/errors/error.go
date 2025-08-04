@@ -47,6 +47,7 @@ const (
 	UpdateMetaDataError
 	GetMetaDataError
 	DeleteMetaDataError
+	ClusterAlreadyExistError
 )
 
 // 存储集群 cluster 操作异常
