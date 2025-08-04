@@ -202,7 +202,7 @@ func (c *ClusterProvider) CreateCluster(ctx *commentity.DbsContext, request *cor
 	// check duplicate cluster
 	originClusterEntity, err := c.clusterMetaProvider.FindByParams(&metaentity.ClusterQueryParams{
 		K8sClusterConfigID: k8sClusterConfig.ID,
-		ClusterName:        request.K8sClusterName,
+		ClusterName:        request.ClusterName,
 		Namespace:          request.Namespace,
 	})
 	if err != nil {
