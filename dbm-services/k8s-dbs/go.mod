@@ -3,6 +3,7 @@ module k8s-dbs
 go 1.24.2
 
 require (
+	github.com/gorilla/websocket v1.5.3
 	github.com/apecloud/kbcli v0.9.3
 	github.com/apecloud/kubeblocks v1.0.0
 	github.com/gin-gonic/gin v1.10.0
