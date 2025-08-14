@@ -35,6 +35,8 @@ import (
 	"log/slog"
 	"sort"
 
+	"github.com/samber/lo"
+
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 
 	kbworkloadv1 "github.com/apecloud/kubeblocks/apis/workloads/v1alpha1"
@@ -824,9 +826,11 @@ func (c *ClusterProvider) doUpdateClusterRelease(
 func (c *ClusterProvider) getClusterHelmRepository(
 	request *coreentity.Request,
 ) (*metaentity.AddonClusterHelmRepoEntity, error) {
+	addonCLusterVersion := lo.Ternary(request.AddonClusterVersion == "",
+		request.StorageAddonVersion, request.AddonClusterVersion)
 	repoParams := &metaentity.HelmRepoQueryParams{
 		ChartName:    request.StorageAddonType + "-cluster",
-		ChartVersion: request.StorageAddonVersion,
+		ChartVersion: addonCLusterVersion,
 	}
 	helmRepo, err := c.clusterHelmRepoProvider.FindByParams(repoParams)
 	if err != nil {
