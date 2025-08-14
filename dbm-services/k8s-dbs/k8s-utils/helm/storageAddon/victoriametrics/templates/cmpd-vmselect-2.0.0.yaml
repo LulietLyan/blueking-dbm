@@ -1,46 +1,52 @@
 apiVersion: apps.kubeblocks.io/v1alpha1
 kind: ComponentDefinition
 metadata:
-  name: {{ include "victoriametrics-insert.cmpdName" . }}
+  name: vmselect-2.0.0
 spec:
   serviceKind: victoriametrics
-  serviceVersion: 1.93.10
+  serviceVersion: 1.93.10-2.0.0
   updateStrategy: BestEffortParallel
   exporter:
     scrapePath: /metrics
     scrapePort: http
   services:
-    - name: insert
+    - name: select
       spec:
         ports:
           - name: http
-            port: {{ .Values.vminsert.servicePort }}
+            port: {{ .Values.vmselect.servicePort }}
             targetPort: http
             protocol: TCP
   vars:
     - name: VMSTORAGE_ADDR
       valueFrom:
         serviceVarRef:
-          compDef: {{ include "victoriametrics-storage.cmpdName" . }}
-          optional: false
+          compDef: {{ include "victoriametrics-storage.cmpdRegexpPattern" . }}
+          optional: true
           port:
-            name: insert
+            name: vmselect
             option: Required
   runtime:
     automountServiceAccountToken: true
     terminationGracePeriodSeconds: 60
     containers:
-      - name: vminsert
+      - name: vmselect
         imagePullPolicy: IfNotPresent
         command:
           - /bin/sh
           - -c
         args:
           - |
-            exec /vminsert-prod \
-            --storageNode=${VMSTORAGE_ADDR} \
-            --httpListenAddr=:{{ .Values.vminsert.servicePort }} \
-            {{- range $key, $value := .Values.vminsert.extraArgs }}
+            storage_node_arg=""
+            if [ -n "${VMSTORAGE_ADDR}" ]; then
+              storage_node_arg="--storageNode=${VMSTORAGE_ADDR} "
+            fi
+
+            exec /vmselect-prod \
+            ${storage_node_arg} \
+            --cacheDataPath=/cache \
+            --httpListenAddr=:{{ .Values.vmselect.servicePort }} \
+            {{- range $key, $value := .Values.vmselect.extraArgs }}
             --{{ $key }}={{ $value }} \
             {{- end }}
             {{- if .Values.enableTCP6 }}
@@ -49,13 +55,13 @@ spec:
             ${EXTRA_ARGS}
         env:
           - name: SERVICE_PORT
-            value: "{{ .Values.vminsert.servicePort }}"
+            value: "{{ .Values.vmselect.servicePort }}"
         ports:
-          - containerPort: {{ .Values.vminsert.servicePort }}
+          - containerPort: {{ .Values.vmselect.servicePort }}
             name: http
         volumeMounts:
-          - mountPath: /cache/insert
-            name: cache-insert
+          - mountPath: /cache/select
+            name: cache-select
         resources:
           limits:
             cpu: "1"
@@ -79,3 +85,4 @@ spec:
           periodSeconds: 15
           timeoutSeconds: 5
           failureThreshold: 3
+    dnsConfig: {}

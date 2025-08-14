@@ -1,10 +1,10 @@
 apiVersion: apps.kubeblocks.io/v1alpha1
 kind: ComponentDefinition
 metadata:
-  name: {{ include "victoriametrics-storage.cmpdName" . }}
+  name: vmstorage-2.0.0
 spec:
   serviceKind: victoriametrics
-  serviceVersion: 1.93.10
+  serviceVersion: 1.93.10-2.0.0
   updateStrategy: Serial
   exporter:
     scrapePath: /metrics
@@ -86,3 +86,4 @@ spec:
           periodSeconds: 15
           timeoutSeconds: 5
           failureThreshold: 3
+    dnsConfig: {}
