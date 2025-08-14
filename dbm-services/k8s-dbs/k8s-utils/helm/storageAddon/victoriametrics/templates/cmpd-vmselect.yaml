@@ -85,3 +85,10 @@ spec:
           periodSeconds: 15
           timeoutSeconds: 5
           failureThreshold: 3
+    dnsConfig:
+      options:
+      - name: timeout
+        value: "1"
+      - name: attempts
+        value: "3"
+      - name: single-request-reopen
