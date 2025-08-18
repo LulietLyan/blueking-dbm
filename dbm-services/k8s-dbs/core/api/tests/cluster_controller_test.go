@@ -18,3 +18,16 @@ limitations under the License.
 */
 
 package tests
+
+import (
+	"fmt"
+	coreconst "k8s-dbs/core/constant"
+	"testing"
+)
+
+func TestDeleteCRDWithNsErr(t *testing.T) {
+	var deleteTypeStr = "nothing"
+	var deleteType = coreconst.TerminationPolicy(deleteTypeStr)
+	fmt.Println(deleteType)
+	fmt.Printf("deleteType type is %T\n", deleteType)
+}
