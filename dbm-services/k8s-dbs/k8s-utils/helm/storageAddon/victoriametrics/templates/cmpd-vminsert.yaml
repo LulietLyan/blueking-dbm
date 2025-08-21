@@ -21,7 +21,7 @@ spec:
     - name: VMSTORAGE_ADDR
       valueFrom:
         serviceVarRef:
-          compDef: {{ include "victoriametrics-storage.cmpdName" . }}
+          compDef: {{ include "victoriametrics-storage.cmpdRegexpPattern" . }}
           optional: false
           port:
             name: insert
