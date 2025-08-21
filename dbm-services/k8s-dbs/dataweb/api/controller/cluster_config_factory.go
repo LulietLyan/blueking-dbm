@@ -218,7 +218,7 @@ func (v *VMClusterConfigBuilder) buildComponentsInCluster(
 func buildComponentResource(component webreq.Component, serviceVersion string) coreentity.ComponentResource {
 	componentResource := coreentity.ComponentResource{
 		ComponentName: component.ComponentName,
-		Replicas:      component.Replicas,
+		Replicas:      &component.Replicas,
 		Version:       serviceVersion,
 		Request: &coreentity.Resource{
 			CPU:    component.RequestCPU,

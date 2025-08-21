@@ -278,8 +278,8 @@ func mergeComponentList(values map[string]interface{}, compListFromReq []entity.
 				if compFromReq.Version != "" {
 					compFromVal["serviceVersion"] = compFromReq.Version
 				}
-				if compFromReq.Replicas != 0 {
-					compFromVal["replicas"] = int(compFromReq.Replicas)
+				if compFromReq.Replicas != nil && *compFromReq.Replicas != 0 {
+					compFromVal["replicas"] = int(*compFromReq.Replicas)
 				}
 				if err := mergeResources(compFromVal, compFromReq); err != nil {
 					slog.Error("failed to merge component Resources", "err", err)

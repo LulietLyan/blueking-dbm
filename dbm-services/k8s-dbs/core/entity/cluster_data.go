@@ -86,7 +86,7 @@ type ComponentResource struct {
 	ComponentName          string                  `json:"componentName,omitempty"`
 	ComponentDef           string                  `json:"componentDef,omitempty"`
 	Version                string                  `json:"version,omitempty"`
-	Replicas               int32                   `json:"replicas,omitempty" binding:"gte=1,lte=1000" msg:"replicas 配置有误，范围 1～1000"` // nolint:lll
+	Replicas               *int32                  `json:"replicas,omitempty" binding:"gte=1,lte=1000" msg:"replicas 配置有误，范围 1～1000"` // nolint:lll
 	Env                    map[string]interface{}  `json:"env,omitempty"`
 	Request                *Resource               `json:"request,omitempty"`
 	Limit                  *Resource               `json:"limit,omitempty"`
@@ -164,7 +164,7 @@ func GetClusterResponseData(cluster *unstructured.Unstructured) (*ClusterRespons
 		componentResource := ComponentResource{
 			ComponentName: componentSpec.Name,
 			Version:       componentSpec.ServiceVersion,
-			Replicas:      componentSpec.Replicas,
+			Replicas:      &componentSpec.Replicas,
 			Connect:       connect,
 			Request: &Resource{
 				CPU:    *componentSpec.Resources.Requests.Cpu(),
