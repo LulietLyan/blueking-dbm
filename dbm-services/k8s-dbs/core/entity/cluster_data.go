@@ -102,7 +102,7 @@ type ComponentResource struct {
 // Equivalent to Kubernetes cluster.spec.volumeClaimTemplates field.
 type VolumeClaimTemplates struct {
 	AccessModes      []string          `json:"accessModes,omitempty"`
-	Storage          resource.Quantity `json:"storage,omitempty" binding:"storageQuantity" msg:"storage 配置有误，范围 100GB～100000GB"` // nolint:lll
+	Storage          resource.Quantity `json:"storage,omitempty" binding:"omitempty,storageQuantity" msg:"storage 配置有误，范围 100GB～100000GB"` // nolint:lll
 	StorageClassName string            `json:"storageClassName,omitempty"`
 	VolumeMode       string            `json:"volumeMode,omitempty"`
 }
