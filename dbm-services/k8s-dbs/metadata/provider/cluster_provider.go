@@ -189,10 +189,12 @@ func (k *K8sCrdClusterProviderImpl) setClusterTopology(
 			ComponentName: component.Name,
 		}
 		pods, err := coreutil.GetComponentPods(addonTopo.AddonType, componentQueryParams, k8sClient)
-		slog.Info("got pods", "pods", pods)
 		if err != nil {
 			return nil, err
 		}
+		slog.Info("pods.length", "pods.length", len(pods))
+		b, _ := json.Marshal(pods)
+		slog.Info("pods json string", "pods.json", string(b))
 		if len(pods) > 0 {
 			var componentPodEntities []*metaentity.ComponentPodEntity
 			if err := copier.Copy(&componentPodEntities, pods); err != nil {
