@@ -139,6 +139,7 @@ func (k *K8sCrdClusterProviderImpl) FindClusterTopology(id uint64) (*metaentity.
 		AddonVersion:  addonVersion,
 		TopologyName:  topoName,
 	}
+	slog.Info("got topoParams", "topoParams", topoParams)
 	addonTopoArray, err := k.addonTopologyDbAccess.FindByParams(topoParams)
 	if err != nil {
 		return nil, err
@@ -188,6 +189,7 @@ func (k *K8sCrdClusterProviderImpl) setClusterTopology(
 			ComponentName: component.Name,
 		}
 		pods, err := coreutil.GetComponentPods(addonTopo.AddonType, componentQueryParams, k8sClient)
+		slog.Info("got pods", "pods", pods)
 		if err != nil {
 			return nil, err
 		}
