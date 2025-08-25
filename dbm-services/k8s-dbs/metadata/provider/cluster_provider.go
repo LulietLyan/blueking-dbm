@@ -145,7 +145,7 @@ func (k *K8sCrdClusterProviderImpl) FindClusterTopology(id uint64) (*metaentity.
 		return nil, err
 	}
 	if len(addonTopoArray) > 0 {
-		topologyEntity, err := k.setClusterTopology(addonTopoArray, clusterTopology)
+		topologyEntity, err := k.setClusterTopology(addonTopoArray, &clusterTopology)
 		if err != nil {
 			return topologyEntity, err
 		}
@@ -156,7 +156,7 @@ func (k *K8sCrdClusterProviderImpl) FindClusterTopology(id uint64) (*metaentity.
 // SetClusterTopology 渲染 cluster 的 topology
 func (k *K8sCrdClusterProviderImpl) setClusterTopology(
 	addonTopoArray []*models.AddonTopologyModel,
-	clusterTopology metaentity.ClusterTopologyEntity,
+	clusterTopology *metaentity.ClusterTopologyEntity,
 ) (*metaentity.ClusterTopologyEntity, error) {
 	addonTopo := addonTopoArray[0]
 	relationsStr := addonTopo.Relations
