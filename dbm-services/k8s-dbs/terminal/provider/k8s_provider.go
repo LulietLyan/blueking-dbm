@@ -21,6 +21,7 @@ package provider
 
 import (
 	"fmt"
+	"io"
 	"strings"
 
 	"github.com/gin-gonic/gin"
@@ -103,11 +104,22 @@ func (k *TerminalProvider) OpenTerminal(
 	})
 
 	if err != nil {
+		// 忽略由客户端主动关闭连接导致的错误
+		if isExpectedError(err) {
+			log.Printf("终端会话正常结束: %v", err)
+			return nil
+		}
 		writeWSMessage(conn, fmt.Sprintf("[ERROR] Stream 执行失败: %v", err))
 		return fmt.Errorf("stream 执行失败: %w", err)
 	}
 
 	return nil
+}
+
+// 辅助函数：判断是否是预期的错误（如客户端主动断开）
+func isExpectedError(err error) bool {
+	return strings.Contains(err.Error(), "use of closed network connection") ||
+		strings.Contains(err.Error(), "EOF")
 }
 
 // 辅助函数：向 WebSocket 发送文本消息
@@ -126,9 +138,19 @@ type wsStdin struct {
 // Read 从 WebSocket 读取消息，并将数据拷贝到 p 中，供 remotecommand 使用
 func (w *wsStdin) Read(p []byte) (n int, err error) {
 	_, data, err := w.conn.ReadMessage()
-	fmt.Printf("[STDOUT] 收到客户端输入: %s\n", string(p)) // 调试用
+	fmt.Printf("[STDOUT] 收到客户端输入: %s\n", string(p))
 	if err != nil {
+		// WebSocket 关闭时返回 EOF
+		if websocket.IsCloseError(err, websocket.CloseNormalClosure, websocket.CloseGoingAway) {
+			return 0, io.EOF
+		}
 		return 0, err
+	}
+
+	// 检测 Ctrl-D (ASCII 码 0x04)
+	if len(data) == 1 && data[0] == 4 {
+		log.Println("接收到 Ctrl-D (EOF) 信号，关闭终端会话")
+		return 0, io.EOF
 	}
 
 	// 关键点：确保输入以换行符结尾
@@ -148,6 +170,10 @@ func (w *wsStdout) Write(p []byte) (n int, err error) {
 	fmt.Printf("[STDOUT] 收到容器输出: %s\n", string(p)) // 调试用
 	err = w.conn.WriteMessage(websocket.BinaryMessage, p)
 	if err != nil {
+		// 忽略连接已关闭的错误
+		if websocket.IsCloseError(err, websocket.CloseNormalClosure, websocket.CloseGoingAway) {
+			return len(p), nil
+		}
 		return 0, err
 	}
 	return len(p), nil
