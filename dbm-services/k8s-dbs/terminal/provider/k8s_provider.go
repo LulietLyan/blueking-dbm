@@ -154,9 +154,9 @@ func (w *wsStdin) Read(p []byte) (n int, err error) {
 	}
 
 	// 关键点：确保输入以换行符结尾
-	if !strings.HasSuffix(string(data), "\n") {
+	/*if !strings.HasSuffix(string(data), "\n") {
 		data = append(data, '\n')
-	}
+	}*/
 	return copy(p, data), nil
 }
 
