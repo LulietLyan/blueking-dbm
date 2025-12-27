@@ -53,10 +53,11 @@ import (
 
 // 操作类型到同步方法的映射
 var operationSyncMap = map[string]func(*metaentity.K8sCrdClusterEntity, *thirdapi.DbmAPIService){
-	"doExposeCluster":  infrautil.AsyncClusterExposed,
-	"doStopCluster":    infrautil.AsyncClusterStopped,
-	"doStartCluster":   infrautil.AsyncClusterStarted,
-	"doRestartCluster": infrautil.AsyncClusterRestarted,
+	"doExposeCluster":     infrautil.AsyncClusterExposed,
+	"doStopCluster":       infrautil.AsyncClusterStopped,
+	"doStartCluster":      infrautil.AsyncClusterStarted,
+	"doRestartCluster":    infrautil.AsyncClusterRestarted,
+	"doHorizontalScaling": infrautil.AsyncClusterHScaling,
 }
 
 // OpsRequestProvider the OpsRequest provider struct
@@ -255,7 +256,7 @@ func (o *OpsRequestProvider) getOperationType(clusterOpsFn ClusterOperationFn) s
 	funcName := funcInfo.Name()
 	// 从函数名中提取操作类型，如 "doExposeCluster"
 	for opType := range operationSyncMap {
-		if strings.Contains(funcName, opType) {
+		if strings.HasSuffix(funcName, opType) {
 			return opType
 		}
 	}
