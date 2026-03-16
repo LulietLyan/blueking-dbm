@@ -162,3 +162,33 @@ class OracleClusterResourceProvider(ClusterResourceProvider):
     def _list_instance(self, data_source: models.Model, condition: Dict, value_list: List[str], page):
         cluster_type__label = {ClusterType.OracleSingleNone: _("单节点"), ClusterType.OraclePrimaryStandby: _("主从")}
         return super()._list_instance_with_cluster_type(data_source, condition, value_list, page, cluster_type__label)
+
+
+class K8sSurrealClusterResourceProvider(ClusterResourceProvider):
+    resource_meta: ResourceMeta = ResourceEnum.K8S_SURREAL
+    cluster_types: ClusterType = [ClusterType.K8sSurreal]
+
+
+class K8sVMClusterResourceProvider(ClusterResourceProvider):
+    resource_meta: ResourceMeta = ResourceEnum.K8S_VM
+    cluster_types: ClusterType = [ClusterType.K8sVM]
+
+
+class K8sRWClusterResourceProvider(ClusterResourceProvider):
+    resource_meta: ResourceMeta = ResourceEnum.K8S_RW
+    cluster_types: ClusterType = [ClusterType.K8sRW]
+
+
+class K8sMVClusterResourceProvider(ClusterResourceProvider):
+    resource_meta: ResourceMeta = ResourceEnum.K8S_MV
+    cluster_types: ClusterType = [ClusterType.K8sMV]
+
+
+class K8sQdrantClusterResourceProvider(ClusterResourceProvider):
+    resource_meta: ResourceMeta = ResourceEnum.K8S_QDRANT
+    cluster_types: ClusterType = [ClusterType.K8sQdrant]
+
+
+class K8sGreptimedbClusterResourceProvider(ClusterResourceProvider):
+    resource_meta: ResourceMeta = ResourceEnum.K8S_GREPTIMEDB
+    cluster_types: ClusterType = [ClusterType.K8sGreptimedb]

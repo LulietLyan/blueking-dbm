@@ -35,9 +35,10 @@ import (
 
 // DbmAPIService DBM API 服务
 type DbmAPIService struct {
-	dbmAPIURL   string
-	bkAppCode   string
-	bkAppSecret string
+	dbmAPIURL      string
+	dbmIAMBasePath string // IAM 接口路径前缀，如 "/apis" 或 "/api/bkdbm/prod"
+	bkAppCode      string
+	bkAppSecret    string
 }
 
 var (
@@ -49,6 +50,7 @@ var (
 func InitDbmAPIService() {
 	once.Do(func() {
 		dbmAPIURL := env.GetString("DBM_API_URL", "localhost:8080")
+		dbmIAMBasePath := env.GetString("DBM_IAM_BASE_PATH", "/apis")
 		bkAppCode := env.GetString("DBM_BK_APP_CODE", "default_app_code")
 		bkAppSecret := env.GetString("DBM_BK_APP_SECRET", "default_app_secret")
 
@@ -60,9 +62,10 @@ func InitDbmAPIService() {
 		}
 
 		instance = &DbmAPIService{
-			dbmAPIURL:   dbmAPIURL,
-			bkAppCode:   bkAppCode,
-			bkAppSecret: bkAppSecret,
+			dbmAPIURL:      dbmAPIURL,
+			dbmIAMBasePath: dbmIAMBasePath,
+			bkAppCode:      bkAppCode,
+			bkAppSecret:    bkAppSecret,
 		}
 		slog.Info("DBM API服务初始化完成", "url", dbmAPIURL)
 	})
@@ -70,10 +73,7 @@ func InitDbmAPIService() {
 
 // GetDbmAPIService 获取DBM API服务实例
 func GetDbmAPIService() *DbmAPIService {
-	if instance == nil {
-		// 如果未初始化，使用环境变量进行初始化
-		InitDbmAPIService()
-	}
+	InitDbmAPIService() // once.Do 内部幂等，首次后为 no-op
 	return instance
 }
 

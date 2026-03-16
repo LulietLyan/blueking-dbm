@@ -65,6 +65,8 @@ class ClusterType(StrStructuredEnum):
     K8sVM = EnumField("k8s_vm", _("k8s Victoria metrics集群"))
     K8sRW = EnumField("k8s_rw", _("k8s Risingwave集群"))
     K8sMV = EnumField("k8s_mv", _("k8s Milvus集群"))
+    K8sQdrant = EnumField("k8s_qdrant", _("k8s Qdrant集群"))
+    K8sGreptimedb = EnumField("k8s_greptimedb", _("k8s GreptimeDB集群"))
 
     @classmethod
     def db_type_cluster_types_map(cls) -> Dict[str, List]:
@@ -101,7 +103,7 @@ class ClusterType(StrStructuredEnum):
             DBType.Doris.value: [cls.Doris],
             DBType.Vm.value: [cls.Vm],
             DBType.Oracle.value: [cls.OraclePrimaryStandby, cls.OracleSingleNone],
-            DBType.K8s.value: [cls.K8sSurreal, cls.K8sVM, cls.K8sRW, cls.K8sMV],
+            DBType.K8s.value: [cls.K8sSurreal, cls.K8sVM, cls.K8sRW, cls.K8sMV, cls.K8sQdrant, cls.K8sGreptimedb],
         }
 
     @classmethod

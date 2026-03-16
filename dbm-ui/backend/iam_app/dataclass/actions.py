@@ -2832,6 +2832,502 @@ class ActionEnum:
         subgroup=_("集群管理"),
     )
 
+    # -----------------------------------------------------------------------
+    # K8s 数据库权限（6 种集群类型 × 8 个操作 = 48 个 action）
+    # -----------------------------------------------------------------------
+
+    # --- K8s SurrealDB ---
+    K8S_SURREAL_APPLY = ActionMeta(
+        id="k8s_surreal_apply",
+        name=_("K8s SurrealDB 集群部署"),
+        name_en="k8s_surreal_apply",
+        type="execute",
+        related_actions=[DB_MANAGE.id],
+        related_resource_types=[ResourceEnum.BUSINESS],
+        group=_("K8s数据库"),
+        subgroup=_("SurrealDB集群管理"),
+    )
+    K8S_SURREAL_VIEW = ActionMeta(
+        id="k8s_surreal_view",
+        name=_("K8s SurrealDB 集群详情查看"),
+        name_en="k8s_surreal_view",
+        type="view",
+        related_actions=[DB_MANAGE.id],
+        related_resource_types=[ResourceEnum.K8S_SURREAL],
+        group=_("K8s数据库"),
+        subgroup=_("SurrealDB集群管理"),
+    )
+    K8S_SURREAL_EDIT = ActionMeta(
+        id="k8s_surreal_edit",
+        name=_("K8s SurrealDB 集群编辑"),
+        name_en="k8s_surreal_edit",
+        type="edit",
+        related_actions=[DB_MANAGE.id],
+        related_resource_types=[ResourceEnum.K8S_SURREAL],
+        group=_("K8s数据库"),
+        subgroup=_("SurrealDB集群管理"),
+    )
+    K8S_SURREAL_DESTROY = ActionMeta(
+        id="k8s_surreal_destroy",
+        name=_("K8s SurrealDB 集群删除"),
+        name_en="k8s_surreal_destroy",
+        type="execute",
+        related_actions=[DB_MANAGE.id],
+        related_resource_types=[ResourceEnum.K8S_SURREAL],
+        group=_("K8s数据库"),
+        subgroup=_("SurrealDB集群管理"),
+    )
+    K8S_SURREAL_ENABLE_DISABLE = ActionMeta(
+        id="k8s_surreal_enable_disable",
+        name=_("K8s SurrealDB 集群禁用/启用"),
+        name_en="k8s_surreal_enable_disable",
+        type="execute",
+        related_actions=[DB_MANAGE.id],
+        related_resource_types=[ResourceEnum.K8S_SURREAL],
+        group=_("K8s数据库"),
+        subgroup=_("SurrealDB集群管理"),
+    )
+    K8S_SURREAL_SCALE = ActionMeta(
+        id="k8s_surreal_scale",
+        name=_("K8s SurrealDB 集群扩缩容"),
+        name_en="k8s_surreal_scale",
+        type="execute",
+        related_actions=[DB_MANAGE.id],
+        related_resource_types=[ResourceEnum.K8S_SURREAL],
+        group=_("K8s数据库"),
+        subgroup=_("SurrealDB集群管理"),
+    )
+    K8S_SURREAL_UPGRADE = ActionMeta(
+        id="k8s_surreal_upgrade",
+        name=_("K8s SurrealDB 集群版本升级"),
+        name_en="k8s_surreal_upgrade",
+        type="execute",
+        related_actions=[DB_MANAGE.id],
+        related_resource_types=[ResourceEnum.K8S_SURREAL],
+        group=_("K8s数据库"),
+        subgroup=_("SurrealDB集群管理"),
+    )
+    K8S_SURREAL_ADDON_MANAGE = ActionMeta(
+        id="k8s_surreal_addon_manage",
+        name=_("K8s SurrealDB Addon管理"),
+        name_en="k8s_surreal_addon_manage",
+        type="execute",
+        related_actions=[DB_MANAGE.id],
+        related_resource_types=[ResourceEnum.K8S_SURREAL],
+        group=_("K8s数据库"),
+        subgroup=_("SurrealDB集群管理"),
+    )
+
+    # --- K8s VictoriaMetrics (k8s_vm) ---
+    K8S_VM_APPLY = ActionMeta(
+        id="k8s_vm_apply",
+        name=_("K8s VictoriaMetrics 集群部署"),
+        name_en="k8s_vm_apply",
+        type="execute",
+        related_actions=[DB_MANAGE.id],
+        related_resource_types=[ResourceEnum.BUSINESS],
+        group=_("K8s数据库"),
+        subgroup=_("VictoriaMetrics集群管理"),
+    )
+    K8S_VM_VIEW = ActionMeta(
+        id="k8s_vm_view",
+        name=_("K8s VictoriaMetrics 集群详情查看"),
+        name_en="k8s_vm_view",
+        type="view",
+        related_actions=[DB_MANAGE.id],
+        related_resource_types=[ResourceEnum.K8S_VM],
+        group=_("K8s数据库"),
+        subgroup=_("VictoriaMetrics集群管理"),
+    )
+    K8S_VM_EDIT = ActionMeta(
+        id="k8s_vm_edit",
+        name=_("K8s VictoriaMetrics 集群编辑"),
+        name_en="k8s_vm_edit",
+        type="edit",
+        related_actions=[DB_MANAGE.id],
+        related_resource_types=[ResourceEnum.K8S_VM],
+        group=_("K8s数据库"),
+        subgroup=_("VictoriaMetrics集群管理"),
+    )
+    K8S_VM_DESTROY = ActionMeta(
+        id="k8s_vm_destroy",
+        name=_("K8s VictoriaMetrics 集群删除"),
+        name_en="k8s_vm_destroy",
+        type="execute",
+        related_actions=[DB_MANAGE.id],
+        related_resource_types=[ResourceEnum.K8S_VM],
+        group=_("K8s数据库"),
+        subgroup=_("VictoriaMetrics集群管理"),
+    )
+    K8S_VM_ENABLE_DISABLE = ActionMeta(
+        id="k8s_vm_enable_disable",
+        name=_("K8s VictoriaMetrics 集群禁用/启用"),
+        name_en="k8s_vm_enable_disable",
+        type="execute",
+        related_actions=[DB_MANAGE.id],
+        related_resource_types=[ResourceEnum.K8S_VM],
+        group=_("K8s数据库"),
+        subgroup=_("VictoriaMetrics集群管理"),
+    )
+    K8S_VM_SCALE = ActionMeta(
+        id="k8s_vm_scale",
+        name=_("K8s VictoriaMetrics 集群扩缩容"),
+        name_en="k8s_vm_scale",
+        type="execute",
+        related_actions=[DB_MANAGE.id],
+        related_resource_types=[ResourceEnum.K8S_VM],
+        group=_("K8s数据库"),
+        subgroup=_("VictoriaMetrics集群管理"),
+    )
+    K8S_VM_UPGRADE = ActionMeta(
+        id="k8s_vm_upgrade",
+        name=_("K8s VictoriaMetrics 集群版本升级"),
+        name_en="k8s_vm_upgrade",
+        type="execute",
+        related_actions=[DB_MANAGE.id],
+        related_resource_types=[ResourceEnum.K8S_VM],
+        group=_("K8s数据库"),
+        subgroup=_("VictoriaMetrics集群管理"),
+    )
+    K8S_VM_ADDON_MANAGE = ActionMeta(
+        id="k8s_vm_addon_manage",
+        name=_("K8s VictoriaMetrics Addon管理"),
+        name_en="k8s_vm_addon_manage",
+        type="execute",
+        related_actions=[DB_MANAGE.id],
+        related_resource_types=[ResourceEnum.K8S_VM],
+        group=_("K8s数据库"),
+        subgroup=_("VictoriaMetrics集群管理"),
+    )
+
+    # --- K8s Risingwave (k8s_rw) ---
+    K8S_RW_APPLY = ActionMeta(
+        id="k8s_rw_apply",
+        name=_("K8s Risingwave 集群部署"),
+        name_en="k8s_rw_apply",
+        type="execute",
+        related_actions=[DB_MANAGE.id],
+        related_resource_types=[ResourceEnum.BUSINESS],
+        group=_("K8s数据库"),
+        subgroup=_("Risingwave集群管理"),
+    )
+    K8S_RW_VIEW = ActionMeta(
+        id="k8s_rw_view",
+        name=_("K8s Risingwave 集群详情查看"),
+        name_en="k8s_rw_view",
+        type="view",
+        related_actions=[DB_MANAGE.id],
+        related_resource_types=[ResourceEnum.K8S_RW],
+        group=_("K8s数据库"),
+        subgroup=_("Risingwave集群管理"),
+    )
+    K8S_RW_EDIT = ActionMeta(
+        id="k8s_rw_edit",
+        name=_("K8s Risingwave 集群编辑"),
+        name_en="k8s_rw_edit",
+        type="edit",
+        related_actions=[DB_MANAGE.id],
+        related_resource_types=[ResourceEnum.K8S_RW],
+        group=_("K8s数据库"),
+        subgroup=_("Risingwave集群管理"),
+    )
+    K8S_RW_DESTROY = ActionMeta(
+        id="k8s_rw_destroy",
+        name=_("K8s Risingwave 集群删除"),
+        name_en="k8s_rw_destroy",
+        type="execute",
+        related_actions=[DB_MANAGE.id],
+        related_resource_types=[ResourceEnum.K8S_RW],
+        group=_("K8s数据库"),
+        subgroup=_("Risingwave集群管理"),
+    )
+    K8S_RW_ENABLE_DISABLE = ActionMeta(
+        id="k8s_rw_enable_disable",
+        name=_("K8s Risingwave 集群禁用/启用"),
+        name_en="k8s_rw_enable_disable",
+        type="execute",
+        related_actions=[DB_MANAGE.id],
+        related_resource_types=[ResourceEnum.K8S_RW],
+        group=_("K8s数据库"),
+        subgroup=_("Risingwave集群管理"),
+    )
+    K8S_RW_SCALE = ActionMeta(
+        id="k8s_rw_scale",
+        name=_("K8s Risingwave 集群扩缩容"),
+        name_en="k8s_rw_scale",
+        type="execute",
+        related_actions=[DB_MANAGE.id],
+        related_resource_types=[ResourceEnum.K8S_RW],
+        group=_("K8s数据库"),
+        subgroup=_("Risingwave集群管理"),
+    )
+    K8S_RW_UPGRADE = ActionMeta(
+        id="k8s_rw_upgrade",
+        name=_("K8s Risingwave 集群版本升级"),
+        name_en="k8s_rw_upgrade",
+        type="execute",
+        related_actions=[DB_MANAGE.id],
+        related_resource_types=[ResourceEnum.K8S_RW],
+        group=_("K8s数据库"),
+        subgroup=_("Risingwave集群管理"),
+    )
+    K8S_RW_ADDON_MANAGE = ActionMeta(
+        id="k8s_rw_addon_manage",
+        name=_("K8s Risingwave Addon管理"),
+        name_en="k8s_rw_addon_manage",
+        type="execute",
+        related_actions=[DB_MANAGE.id],
+        related_resource_types=[ResourceEnum.K8S_RW],
+        group=_("K8s数据库"),
+        subgroup=_("Risingwave集群管理"),
+    )
+
+    # --- K8s Milvus (k8s_mv) ---
+    K8S_MV_APPLY = ActionMeta(
+        id="k8s_mv_apply",
+        name=_("K8s Milvus 集群部署"),
+        name_en="k8s_mv_apply",
+        type="execute",
+        related_actions=[DB_MANAGE.id],
+        related_resource_types=[ResourceEnum.BUSINESS],
+        group=_("K8s数据库"),
+        subgroup=_("Milvus集群管理"),
+    )
+    K8S_MV_VIEW = ActionMeta(
+        id="k8s_mv_view",
+        name=_("K8s Milvus 集群详情查看"),
+        name_en="k8s_mv_view",
+        type="view",
+        related_actions=[DB_MANAGE.id],
+        related_resource_types=[ResourceEnum.K8S_MV],
+        group=_("K8s数据库"),
+        subgroup=_("Milvus集群管理"),
+    )
+    K8S_MV_EDIT = ActionMeta(
+        id="k8s_mv_edit",
+        name=_("K8s Milvus 集群编辑"),
+        name_en="k8s_mv_edit",
+        type="edit",
+        related_actions=[DB_MANAGE.id],
+        related_resource_types=[ResourceEnum.K8S_MV],
+        group=_("K8s数据库"),
+        subgroup=_("Milvus集群管理"),
+    )
+    K8S_MV_DESTROY = ActionMeta(
+        id="k8s_mv_destroy",
+        name=_("K8s Milvus 集群删除"),
+        name_en="k8s_mv_destroy",
+        type="execute",
+        related_actions=[DB_MANAGE.id],
+        related_resource_types=[ResourceEnum.K8S_MV],
+        group=_("K8s数据库"),
+        subgroup=_("Milvus集群管理"),
+    )
+    K8S_MV_ENABLE_DISABLE = ActionMeta(
+        id="k8s_mv_enable_disable",
+        name=_("K8s Milvus 集群禁用/启用"),
+        name_en="k8s_mv_enable_disable",
+        type="execute",
+        related_actions=[DB_MANAGE.id],
+        related_resource_types=[ResourceEnum.K8S_MV],
+        group=_("K8s数据库"),
+        subgroup=_("Milvus集群管理"),
+    )
+    K8S_MV_SCALE = ActionMeta(
+        id="k8s_mv_scale",
+        name=_("K8s Milvus 集群扩缩容"),
+        name_en="k8s_mv_scale",
+        type="execute",
+        related_actions=[DB_MANAGE.id],
+        related_resource_types=[ResourceEnum.K8S_MV],
+        group=_("K8s数据库"),
+        subgroup=_("Milvus集群管理"),
+    )
+    K8S_MV_UPGRADE = ActionMeta(
+        id="k8s_mv_upgrade",
+        name=_("K8s Milvus 集群版本升级"),
+        name_en="k8s_mv_upgrade",
+        type="execute",
+        related_actions=[DB_MANAGE.id],
+        related_resource_types=[ResourceEnum.K8S_MV],
+        group=_("K8s数据库"),
+        subgroup=_("Milvus集群管理"),
+    )
+    K8S_MV_ADDON_MANAGE = ActionMeta(
+        id="k8s_mv_addon_manage",
+        name=_("K8s Milvus Addon管理"),
+        name_en="k8s_mv_addon_manage",
+        type="execute",
+        related_actions=[DB_MANAGE.id],
+        related_resource_types=[ResourceEnum.K8S_MV],
+        group=_("K8s数据库"),
+        subgroup=_("Milvus集群管理"),
+    )
+
+    # --- K8s Qdrant (k8s_qdrant) ---
+    K8S_QDRANT_APPLY = ActionMeta(
+        id="k8s_qdrant_apply",
+        name=_("K8s Qdrant 集群部署"),
+        name_en="k8s_qdrant_apply",
+        type="execute",
+        related_actions=[DB_MANAGE.id],
+        related_resource_types=[ResourceEnum.BUSINESS],
+        group=_("K8s数据库"),
+        subgroup=_("Qdrant集群管理"),
+    )
+    K8S_QDRANT_VIEW = ActionMeta(
+        id="k8s_qdrant_view",
+        name=_("K8s Qdrant 集群详情查看"),
+        name_en="k8s_qdrant_view",
+        type="view",
+        related_actions=[DB_MANAGE.id],
+        related_resource_types=[ResourceEnum.K8S_QDRANT],
+        group=_("K8s数据库"),
+        subgroup=_("Qdrant集群管理"),
+    )
+    K8S_QDRANT_EDIT = ActionMeta(
+        id="k8s_qdrant_edit",
+        name=_("K8s Qdrant 集群编辑"),
+        name_en="k8s_qdrant_edit",
+        type="edit",
+        related_actions=[DB_MANAGE.id],
+        related_resource_types=[ResourceEnum.K8S_QDRANT],
+        group=_("K8s数据库"),
+        subgroup=_("Qdrant集群管理"),
+    )
+    K8S_QDRANT_DESTROY = ActionMeta(
+        id="k8s_qdrant_destroy",
+        name=_("K8s Qdrant 集群删除"),
+        name_en="k8s_qdrant_destroy",
+        type="execute",
+        related_actions=[DB_MANAGE.id],
+        related_resource_types=[ResourceEnum.K8S_QDRANT],
+        group=_("K8s数据库"),
+        subgroup=_("Qdrant集群管理"),
+    )
+    K8S_QDRANT_ENABLE_DISABLE = ActionMeta(
+        id="k8s_qdrant_enable_disable",
+        name=_("K8s Qdrant 集群禁用/启用"),
+        name_en="k8s_qdrant_enable_disable",
+        type="execute",
+        related_actions=[DB_MANAGE.id],
+        related_resource_types=[ResourceEnum.K8S_QDRANT],
+        group=_("K8s数据库"),
+        subgroup=_("Qdrant集群管理"),
+    )
+    K8S_QDRANT_SCALE = ActionMeta(
+        id="k8s_qdrant_scale",
+        name=_("K8s Qdrant 集群扩缩容"),
+        name_en="k8s_qdrant_scale",
+        type="execute",
+        related_actions=[DB_MANAGE.id],
+        related_resource_types=[ResourceEnum.K8S_QDRANT],
+        group=_("K8s数据库"),
+        subgroup=_("Qdrant集群管理"),
+    )
+    K8S_QDRANT_UPGRADE = ActionMeta(
+        id="k8s_qdrant_upgrade",
+        name=_("K8s Qdrant 集群版本升级"),
+        name_en="k8s_qdrant_upgrade",
+        type="execute",
+        related_actions=[DB_MANAGE.id],
+        related_resource_types=[ResourceEnum.K8S_QDRANT],
+        group=_("K8s数据库"),
+        subgroup=_("Qdrant集群管理"),
+    )
+    K8S_QDRANT_ADDON_MANAGE = ActionMeta(
+        id="k8s_qdrant_addon_manage",
+        name=_("K8s Qdrant Addon管理"),
+        name_en="k8s_qdrant_addon_manage",
+        type="execute",
+        related_actions=[DB_MANAGE.id],
+        related_resource_types=[ResourceEnum.K8S_QDRANT],
+        group=_("K8s数据库"),
+        subgroup=_("Qdrant集群管理"),
+    )
+
+    # --- K8s GreptimeDB (k8s_greptimedb) ---
+    K8S_GREPTIMEDB_APPLY = ActionMeta(
+        id="k8s_greptimedb_apply",
+        name=_("K8s GreptimeDB 集群部署"),
+        name_en="k8s_greptimedb_apply",
+        type="execute",
+        related_actions=[DB_MANAGE.id],
+        related_resource_types=[ResourceEnum.BUSINESS],
+        group=_("K8s数据库"),
+        subgroup=_("GreptimeDB集群管理"),
+    )
+    K8S_GREPTIMEDB_VIEW = ActionMeta(
+        id="k8s_greptimedb_view",
+        name=_("K8s GreptimeDB 集群详情查看"),
+        name_en="k8s_greptimedb_view",
+        type="view",
+        related_actions=[DB_MANAGE.id],
+        related_resource_types=[ResourceEnum.K8S_GREPTIMEDB],
+        group=_("K8s数据库"),
+        subgroup=_("GreptimeDB集群管理"),
+    )
+    K8S_GREPTIMEDB_EDIT = ActionMeta(
+        id="k8s_greptimedb_edit",
+        name=_("K8s GreptimeDB 集群编辑"),
+        name_en="k8s_greptimedb_edit",
+        type="edit",
+        related_actions=[DB_MANAGE.id],
+        related_resource_types=[ResourceEnum.K8S_GREPTIMEDB],
+        group=_("K8s数据库"),
+        subgroup=_("GreptimeDB集群管理"),
+    )
+    K8S_GREPTIMEDB_DESTROY = ActionMeta(
+        id="k8s_greptimedb_destroy",
+        name=_("K8s GreptimeDB 集群删除"),
+        name_en="k8s_greptimedb_destroy",
+        type="execute",
+        related_actions=[DB_MANAGE.id],
+        related_resource_types=[ResourceEnum.K8S_GREPTIMEDB],
+        group=_("K8s数据库"),
+        subgroup=_("GreptimeDB集群管理"),
+    )
+    K8S_GREPTIMEDB_ENABLE_DISABLE = ActionMeta(
+        id="k8s_greptimedb_enable_disable",
+        name=_("K8s GreptimeDB 集群禁用/启用"),
+        name_en="k8s_greptimedb_enable_disable",
+        type="execute",
+        related_actions=[DB_MANAGE.id],
+        related_resource_types=[ResourceEnum.K8S_GREPTIMEDB],
+        group=_("K8s数据库"),
+        subgroup=_("GreptimeDB集群管理"),
+    )
+    K8S_GREPTIMEDB_SCALE = ActionMeta(
+        id="k8s_greptimedb_scale",
+        name=_("K8s GreptimeDB 集群扩缩容"),
+        name_en="k8s_greptimedb_scale",
+        type="execute",
+        related_actions=[DB_MANAGE.id],
+        related_resource_types=[ResourceEnum.K8S_GREPTIMEDB],
+        group=_("K8s数据库"),
+        subgroup=_("GreptimeDB集群管理"),
+    )
+    K8S_GREPTIMEDB_UPGRADE = ActionMeta(
+        id="k8s_greptimedb_upgrade",
+        name=_("K8s GreptimeDB 集群版本升级"),
+        name_en="k8s_greptimedb_upgrade",
+        type="execute",
+        related_actions=[DB_MANAGE.id],
+        related_resource_types=[ResourceEnum.K8S_GREPTIMEDB],
+        group=_("K8s数据库"),
+        subgroup=_("GreptimeDB集群管理"),
+    )
+    K8S_GREPTIMEDB_ADDON_MANAGE = ActionMeta(
+        id="k8s_greptimedb_addon_manage",
+        name=_("K8s GreptimeDB Addon管理"),
+        name_en="k8s_greptimedb_addon_manage",
+        type="execute",
+        related_actions=[DB_MANAGE.id],
+        related_resource_types=[ResourceEnum.K8S_GREPTIMEDB],
+        group=_("K8s数据库"),
+        subgroup=_("GreptimeDB集群管理"),
+    )
+
     @classmethod
     def get_action_by_id(cls, action_id: Union[(ActionMeta, str)]) -> ActionMeta:
         if isinstance(action_id, ActionMeta):

@@ -24,7 +24,6 @@ import (
 	"dbm-services/common/go-pubpkg/apm/metric"
 	"dbm-services/common/go-pubpkg/apm/trace"
 	"io"
-	"k8s-dbs/core/util"
 	dbslogger "k8s-dbs/logger"
 	"log/slog"
 
@@ -52,7 +51,7 @@ func RegisterMiddleWare(engine *gin.Engine) {
 	slog.Info("Finish initial metric...")
 
 	// 注册 auth 中间件
-	engine.Use(APIAuthMiddleware(util.Db.AuthGormDb))
+	engine.Use(APIAuthMiddleware())
 	slog.Info("Finish initial auth...")
 }
 
@@ -66,6 +65,8 @@ func ParseReqBody(c *gin.Context) []byte {
 			reqBody = reqBodyBytes
 			// 恢复请求体，以便后续 handler 正常读取
 			c.Request.Body = io.NopCloser(bytes.NewBuffer(reqBodyBytes))
+		} else {
+			slog.Warn("failed to read request body", "error", err)
 		}
 	}
 	return reqBody

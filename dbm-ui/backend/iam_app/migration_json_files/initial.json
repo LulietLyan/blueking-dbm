@@ -482,6 +482,120 @@
             }
         },
         {
+            "operation": "upsert_resource_type",
+            "data": {
+                "id": "k8s_surreal",
+                "name": "K8s SurrealDB集群",
+                "name_en": "k8s_surreal",
+                "description": "K8s SurrealDB集群",
+                "provider_config": {
+                    "path": "/apis/iam/resource/"
+                },
+                "version": 1,
+                "parents": [
+                    {
+                        "system_id": "bk_cmdb",
+                        "id": "biz"
+                    }
+                ]
+            }
+        },
+        {
+            "operation": "upsert_resource_type",
+            "data": {
+                "id": "k8s_vm",
+                "name": "K8s VictoriaMetrics集群",
+                "name_en": "k8s_vm",
+                "description": "K8s VictoriaMetrics集群",
+                "provider_config": {
+                    "path": "/apis/iam/resource/"
+                },
+                "version": 1,
+                "parents": [
+                    {
+                        "system_id": "bk_cmdb",
+                        "id": "biz"
+                    }
+                ]
+            }
+        },
+        {
+            "operation": "upsert_resource_type",
+            "data": {
+                "id": "k8s_rw",
+                "name": "K8s Risingwave集群",
+                "name_en": "k8s_rw",
+                "description": "K8s Risingwave集群",
+                "provider_config": {
+                    "path": "/apis/iam/resource/"
+                },
+                "version": 1,
+                "parents": [
+                    {
+                        "system_id": "bk_cmdb",
+                        "id": "biz"
+                    }
+                ]
+            }
+        },
+        {
+            "operation": "upsert_resource_type",
+            "data": {
+                "id": "k8s_mv",
+                "name": "K8s Milvus集群",
+                "name_en": "k8s_mv",
+                "description": "K8s Milvus集群",
+                "provider_config": {
+                    "path": "/apis/iam/resource/"
+                },
+                "version": 1,
+                "parents": [
+                    {
+                        "system_id": "bk_cmdb",
+                        "id": "biz"
+                    }
+                ]
+            }
+        },
+        {
+            "operation": "upsert_resource_type",
+            "data": {
+                "id": "k8s_qdrant",
+                "name": "K8s Qdrant集群",
+                "name_en": "k8s_qdrant",
+                "description": "K8s Qdrant集群",
+                "provider_config": {
+                    "path": "/apis/iam/resource/"
+                },
+                "version": 1,
+                "parents": [
+                    {
+                        "system_id": "bk_cmdb",
+                        "id": "biz"
+                    }
+                ]
+            }
+        },
+        {
+            "operation": "upsert_resource_type",
+            "data": {
+                "id": "k8s_greptimedb",
+                "name": "K8s GreptimeDB集群",
+                "name_en": "k8s_greptimedb",
+                "description": "K8s GreptimeDB集群",
+                "provider_config": {
+                    "path": "/apis/iam/resource/"
+                },
+                "version": 1,
+                "parents": [
+                    {
+                        "system_id": "bk_cmdb",
+                        "id": "biz"
+                    }
+                ]
+            }
+        },
+        {
             "operation": "upsert_instance_selection",
             "data": {
                 "id": "flow_list",
@@ -931,6 +1045,114 @@
                     {
                         "system_id": "bk_dbm",
                         "id": "vm"
+                    }
+                ]
+            }
+        },
+        {
+            "operation": "upsert_instance_selection",
+            "data": {
+                "id": "k8s_surreal_list",
+                "name": "K8s SurrealDB集群 列表",
+                "name_en": "k8s_surreal list",
+                "resource_type_chain": [
+                    {
+                        "system_id": "bk_cmdb",
+                        "id": "biz"
+                    },
+                    {
+                        "system_id": "bk_dbm",
+                        "id": "k8s_surreal"
+                    }
+                ]
+            }
+        },
+        {
+            "operation": "upsert_instance_selection",
+            "data": {
+                "id": "k8s_vm_list",
+                "name": "K8s VictoriaMetrics集群 列表",
+                "name_en": "k8s_vm list",
+                "resource_type_chain": [
+                    {
+                        "system_id": "bk_cmdb",
+                        "id": "biz"
+                    },
+                    {
+                        "system_id": "bk_dbm",
+                        "id": "k8s_vm"
+                    }
+                ]
+            }
+        },
+        {
+            "operation": "upsert_instance_selection",
+            "data": {
+                "id": "k8s_rw_list",
+                "name": "K8s Risingwave集群 列表",
+                "name_en": "k8s_rw list",
+                "resource_type_chain": [
+                    {
+                        "system_id": "bk_cmdb",
+                        "id": "biz"
+                    },
+                    {
+                        "system_id": "bk_dbm",
+                        "id": "k8s_rw"
+                    }
+                ]
+            }
+        },
+        {
+            "operation": "upsert_instance_selection",
+            "data": {
+                "id": "k8s_mv_list",
+                "name": "K8s Milvus集群 列表",
+                "name_en": "k8s_mv list",
+                "resource_type_chain": [
+                    {
+                        "system_id": "bk_cmdb",
+                        "id": "biz"
+                    },
+                    {
+                        "system_id": "bk_dbm",
+                        "id": "k8s_mv"
+                    }
+                ]
+            }
+        },
+        {
+            "operation": "upsert_instance_selection",
+            "data": {
+                "id": "k8s_qdrant_list",
+                "name": "K8s Qdrant集群 列表",
+                "name_en": "k8s_qdrant list",
+                "resource_type_chain": [
+                    {
+                        "system_id": "bk_cmdb",
+                        "id": "biz"
+                    },
+                    {
+                        "system_id": "bk_dbm",
+                        "id": "k8s_qdrant"
+                    }
+                ]
+            }
+        },
+        {
+            "operation": "upsert_instance_selection",
+            "data": {
+                "id": "k8s_greptimedb_list",
+                "name": "K8s GreptimeDB集群 列表",
+                "name_en": "k8s_greptimedb list",
+                "resource_type_chain": [
+                    {
+                        "system_id": "bk_cmdb",
+                        "id": "biz"
+                    },
+                    {
+                        "system_id": "bk_dbm",
+                        "id": "k8s_greptimedb"
                     }
                 ]
             }
@@ -5569,6 +5791,37 @@
         {
             "operation": "upsert_action",
             "data": {
+                "id": "mongodb_access_entry_view",
+                "name": "Mongodb 获取访问方式",
+                "name_en": "mongodb_access_entry_view",
+                "type": "view",
+                "related_resource_types": [
+                    {
+                        "system_id": "bk_dbm",
+                        "id": "mongodb",
+                        "selection_mode": "all",
+                        "related_instance_selections": [
+                            {
+                                "system_id": "bk_dbm",
+                                "id": "mongodb_list"
+                            }
+                        ]
+                    }
+                ],
+                "related_actions": [
+                    "db_manage"
+                ],
+                "version": 1,
+                "hidden": false,
+                "group": "MongoDB",
+                "subgroup": "集群管理",
+                "description": "Mongodb 获取访问方式",
+                "description_en": "mongodb_access_entry_view"
+            }
+        },
+        {
+            "operation": "upsert_action",
+            "data": {
                 "id": "mongodb_apply",
                 "name": "MongoDB 部署",
                 "name_en": "mongodb_apply",
@@ -7757,6 +8010,1813 @@
         {
             "operation": "upsert_action",
             "data": {
+                "id": "mysql_manage",
+                "name": "MySQL 集群管理",
+                "name_en": "mysql_manage",
+                "type": "manage",
+                "related_resource_types": [
+                    {
+                        "system_id": "bk_dbm",
+                        "id": "mysql",
+                        "selection_mode": "all",
+                        "related_instance_selections": [
+                            {
+                                "system_id": "bk_dbm",
+                                "id": "mysql_list"
+                            }
+                        ]
+                    }
+                ],
+                "related_actions": [],
+                "version": 1,
+                "hidden": false,
+                "group": "MySQL",
+                "subgroup": "集群管理",
+                "description": "MySQL 集群管理",
+                "description_en": "mysql_manage"
+            }
+        },
+        {
+            "operation": "upsert_action",
+            "data": {
+                "id": "tendbcluster_manage",
+                "name": "TenDBCluster 集群管理",
+                "name_en": "tendbcluster_manage",
+                "type": "manage",
+                "related_resource_types": [
+                    {
+                        "system_id": "bk_dbm",
+                        "id": "tendbcluster",
+                        "selection_mode": "all",
+                        "related_instance_selections": [
+                            {
+                                "system_id": "bk_dbm",
+                                "id": "tendbcluster_list"
+                            }
+                        ]
+                    }
+                ],
+                "related_actions": [],
+                "version": 1,
+                "hidden": false,
+                "group": "TenDBCluster",
+                "subgroup": "集群管理",
+                "description": "TenDBCluster 集群管理",
+                "description_en": "tendbcluster_manage"
+            }
+        },
+        {
+            "operation": "upsert_action",
+            "data": {
+                "id": "redis_manage",
+                "name": "Redis 集群管理",
+                "name_en": "redis_manage",
+                "type": "manage",
+                "related_resource_types": [
+                    {
+                        "system_id": "bk_dbm",
+                        "id": "redis",
+                        "selection_mode": "all",
+                        "related_instance_selections": [
+                            {
+                                "system_id": "bk_dbm",
+                                "id": "redis_list"
+                            }
+                        ]
+                    }
+                ],
+                "related_actions": [],
+                "version": 1,
+                "hidden": false,
+                "group": "Redis",
+                "subgroup": "集群管理",
+                "description": "Redis 集群管理",
+                "description_en": "redis_manage"
+            }
+        },
+        {
+            "operation": "upsert_action",
+            "data": {
+                "id": "es_manage",
+                "name": "ES 集群管理",
+                "name_en": "es_manage",
+                "type": "manage",
+                "related_resource_types": [
+                    {
+                        "system_id": "bk_dbm",
+                        "id": "es",
+                        "selection_mode": "all",
+                        "related_instance_selections": [
+                            {
+                                "system_id": "bk_dbm",
+                                "id": "es_list"
+                            }
+                        ]
+                    }
+                ],
+                "related_actions": [],
+                "version": 1,
+                "hidden": false,
+                "group": "ES",
+                "subgroup": "集群管理",
+                "description": "ES 集群管理",
+                "description_en": "es_manage"
+            }
+        },
+        {
+            "operation": "upsert_action",
+            "data": {
+                "id": "doris_manage",
+                "name": "Doris 集群管理",
+                "name_en": "doris_manage",
+                "type": "manage",
+                "related_resource_types": [
+                    {
+                        "system_id": "bk_dbm",
+                        "id": "doris",
+                        "selection_mode": "all",
+                        "related_instance_selections": [
+                            {
+                                "system_id": "bk_dbm",
+                                "id": "doris_list"
+                            }
+                        ]
+                    }
+                ],
+                "related_actions": [],
+                "version": 1,
+                "hidden": false,
+                "group": "Doris",
+                "subgroup": "集群管理",
+                "description": "Doris 集群管理",
+                "description_en": "doris_manage"
+            }
+        },
+        {
+            "operation": "upsert_action",
+            "data": {
+                "id": "kafka_manage",
+                "name": "Kafka 集群管理",
+                "name_en": "kafka_manage",
+                "type": "manage",
+                "related_resource_types": [
+                    {
+                        "system_id": "bk_dbm",
+                        "id": "kafka",
+                        "selection_mode": "all",
+                        "related_instance_selections": [
+                            {
+                                "system_id": "bk_dbm",
+                                "id": "kafka_list"
+                            }
+                        ]
+                    }
+                ],
+                "related_actions": [],
+                "version": 1,
+                "hidden": false,
+                "group": "Kafka",
+                "subgroup": "集群管理",
+                "description": "Kafka 集群管理",
+                "description_en": "kafka_manage"
+            }
+        },
+        {
+            "operation": "upsert_action",
+            "data": {
+                "id": "hdfs_manage",
+                "name": "HDFS 集群管理",
+                "name_en": "hdfs_manage",
+                "type": "manage",
+                "related_resource_types": [
+                    {
+                        "system_id": "bk_dbm",
+                        "id": "hdfs",
+                        "selection_mode": "all",
+                        "related_instance_selections": [
+                            {
+                                "system_id": "bk_dbm",
+                                "id": "hdfs_list"
+                            }
+                        ]
+                    }
+                ],
+                "related_actions": [],
+                "version": 1,
+                "hidden": false,
+                "group": "HDFS",
+                "subgroup": "集群管理",
+                "description": "HDFS 集群管理",
+                "description_en": "hdfs_manage"
+            }
+        },
+        {
+            "operation": "upsert_action",
+            "data": {
+                "id": "pulsar_manage",
+                "name": "Pulsar 集群管理",
+                "name_en": "pulsar_manage",
+                "type": "manage",
+                "related_resource_types": [
+                    {
+                        "system_id": "bk_dbm",
+                        "id": "pulsar",
+                        "selection_mode": "all",
+                        "related_instance_selections": [
+                            {
+                                "system_id": "bk_dbm",
+                                "id": "pulsar_list"
+                            }
+                        ]
+                    }
+                ],
+                "related_actions": [],
+                "version": 1,
+                "hidden": false,
+                "group": "Pulsar",
+                "subgroup": "集群管理",
+                "description": "Pulsar 集群管理",
+                "description_en": "pulsar_manage"
+            }
+        },
+        {
+            "operation": "upsert_action",
+            "data": {
+                "id": "mongodb_manage",
+                "name": "MongoDB 集群管理",
+                "name_en": "mongodb_manage",
+                "type": "manage",
+                "related_resource_types": [
+                    {
+                        "system_id": "bk_dbm",
+                        "id": "mongodb",
+                        "selection_mode": "all",
+                        "related_instance_selections": [
+                            {
+                                "system_id": "bk_dbm",
+                                "id": "mongodb_list"
+                            }
+                        ]
+                    }
+                ],
+                "related_actions": [],
+                "version": 1,
+                "hidden": false,
+                "group": "MongoDB",
+                "subgroup": "集群管理",
+                "description": "MongoDB 集群管理",
+                "description_en": "mongodb_manage"
+            }
+        },
+        {
+            "operation": "upsert_action",
+            "data": {
+                "id": "sqlserver_manage",
+                "name": "SQLServer 集群管理",
+                "name_en": "sqlserver_manage",
+                "type": "manage",
+                "related_resource_types": [
+                    {
+                        "system_id": "bk_dbm",
+                        "id": "sqlserver",
+                        "selection_mode": "all",
+                        "related_instance_selections": [
+                            {
+                                "system_id": "bk_dbm",
+                                "id": "sqlserver_list"
+                            }
+                        ]
+                    }
+                ],
+                "related_actions": [],
+                "version": 1,
+                "hidden": false,
+                "group": "SQLServer",
+                "subgroup": "集群管理",
+                "description": "SQLServer 集群管理",
+                "description_en": "sqlserver_manage"
+            }
+        },
+        {
+            "operation": "upsert_action",
+            "data": {
+                "id": "oracle_manage",
+                "name": "Oracle 集群管理",
+                "name_en": "oracle_manage",
+                "type": "manage",
+                "related_resource_types": [
+                    {
+                        "system_id": "bk_dbm",
+                        "id": "oracle",
+                        "selection_mode": "all",
+                        "related_instance_selections": [
+                            {
+                                "system_id": "bk_dbm",
+                                "id": "oracle_list"
+                            }
+                        ]
+                    }
+                ],
+                "related_actions": [],
+                "version": 1,
+                "hidden": false,
+                "group": "Oracle",
+                "subgroup": "集群管理",
+                "description": "Oracle 集群管理",
+                "description_en": "oracle_manage"
+            }
+        },
+        {
+            "operation": "upsert_action",
+            "data": {
+                "id": "k8s_surreal_apply",
+                "name": "K8s SurrealDB 集群部署",
+                "name_en": "k8s_surreal_apply",
+                "type": "execute",
+                "related_resource_types": [
+                    {
+                        "system_id": "bk_cmdb",
+                        "id": "biz",
+                        "selection_mode": "instance",
+                        "related_instance_selections": [
+                            {
+                                "system_id": "bk_cmdb",
+                                "id": "business"
+                            }
+                        ]
+                    }
+                ],
+                "related_actions": [
+                    "db_manage"
+                ],
+                "version": 1,
+                "hidden": false,
+                "group": "K8s数据库",
+                "subgroup": "SurrealDB集群管理",
+                "description": "K8s SurrealDB 集群部署",
+                "description_en": "k8s_surreal_apply"
+            }
+        },
+        {
+            "operation": "upsert_action",
+            "data": {
+                "id": "k8s_surreal_view",
+                "name": "K8s SurrealDB 集群详情查看",
+                "name_en": "k8s_surreal_view",
+                "type": "view",
+                "related_resource_types": [
+                    {
+                        "system_id": "bk_dbm",
+                        "id": "k8s_surreal",
+                        "selection_mode": "all",
+                        "related_instance_selections": [
+                            {
+                                "system_id": "bk_dbm",
+                                "id": "k8s_surreal_list"
+                            }
+                        ]
+                    }
+                ],
+                "related_actions": [
+                    "db_manage"
+                ],
+                "version": 1,
+                "hidden": false,
+                "group": "K8s数据库",
+                "subgroup": "SurrealDB集群管理",
+                "description": "K8s SurrealDB 集群详情查看",
+                "description_en": "k8s_surreal_view"
+            }
+        },
+        {
+            "operation": "upsert_action",
+            "data": {
+                "id": "k8s_surreal_edit",
+                "name": "K8s SurrealDB 集群编辑",
+                "name_en": "k8s_surreal_edit",
+                "type": "edit",
+                "related_resource_types": [
+                    {
+                        "system_id": "bk_dbm",
+                        "id": "k8s_surreal",
+                        "selection_mode": "all",
+                        "related_instance_selections": [
+                            {
+                                "system_id": "bk_dbm",
+                                "id": "k8s_surreal_list"
+                            }
+                        ]
+                    }
+                ],
+                "related_actions": [
+                    "db_manage"
+                ],
+                "version": 1,
+                "hidden": false,
+                "group": "K8s数据库",
+                "subgroup": "SurrealDB集群管理",
+                "description": "K8s SurrealDB 集群编辑",
+                "description_en": "k8s_surreal_edit"
+            }
+        },
+        {
+            "operation": "upsert_action",
+            "data": {
+                "id": "k8s_surreal_destroy",
+                "name": "K8s SurrealDB 集群删除",
+                "name_en": "k8s_surreal_destroy",
+                "type": "execute",
+                "related_resource_types": [
+                    {
+                        "system_id": "bk_dbm",
+                        "id": "k8s_surreal",
+                        "selection_mode": "all",
+                        "related_instance_selections": [
+                            {
+                                "system_id": "bk_dbm",
+                                "id": "k8s_surreal_list"
+                            }
+                        ]
+                    }
+                ],
+                "related_actions": [
+                    "db_manage"
+                ],
+                "version": 1,
+                "hidden": false,
+                "group": "K8s数据库",
+                "subgroup": "SurrealDB集群管理",
+                "description": "K8s SurrealDB 集群删除",
+                "description_en": "k8s_surreal_destroy"
+            }
+        },
+        {
+            "operation": "upsert_action",
+            "data": {
+                "id": "k8s_surreal_enable_disable",
+                "name": "K8s SurrealDB 集群禁用/启用",
+                "name_en": "k8s_surreal_enable_disable",
+                "type": "execute",
+                "related_resource_types": [
+                    {
+                        "system_id": "bk_dbm",
+                        "id": "k8s_surreal",
+                        "selection_mode": "all",
+                        "related_instance_selections": [
+                            {
+                                "system_id": "bk_dbm",
+                                "id": "k8s_surreal_list"
+                            }
+                        ]
+                    }
+                ],
+                "related_actions": [
+                    "db_manage"
+                ],
+                "version": 1,
+                "hidden": false,
+                "group": "K8s数据库",
+                "subgroup": "SurrealDB集群管理",
+                "description": "K8s SurrealDB 集群禁用/启用",
+                "description_en": "k8s_surreal_enable_disable"
+            }
+        },
+        {
+            "operation": "upsert_action",
+            "data": {
+                "id": "k8s_surreal_scale",
+                "name": "K8s SurrealDB 集群扩缩容",
+                "name_en": "k8s_surreal_scale",
+                "type": "execute",
+                "related_resource_types": [
+                    {
+                        "system_id": "bk_dbm",
+                        "id": "k8s_surreal",
+                        "selection_mode": "all",
+                        "related_instance_selections": [
+                            {
+                                "system_id": "bk_dbm",
+                                "id": "k8s_surreal_list"
+                            }
+                        ]
+                    }
+                ],
+                "related_actions": [
+                    "db_manage"
+                ],
+                "version": 1,
+                "hidden": false,
+                "group": "K8s数据库",
+                "subgroup": "SurrealDB集群管理",
+                "description": "K8s SurrealDB 集群扩缩容",
+                "description_en": "k8s_surreal_scale"
+            }
+        },
+        {
+            "operation": "upsert_action",
+            "data": {
+                "id": "k8s_surreal_upgrade",
+                "name": "K8s SurrealDB 集群版本升级",
+                "name_en": "k8s_surreal_upgrade",
+                "type": "execute",
+                "related_resource_types": [
+                    {
+                        "system_id": "bk_dbm",
+                        "id": "k8s_surreal",
+                        "selection_mode": "all",
+                        "related_instance_selections": [
+                            {
+                                "system_id": "bk_dbm",
+                                "id": "k8s_surreal_list"
+                            }
+                        ]
+                    }
+                ],
+                "related_actions": [
+                    "db_manage"
+                ],
+                "version": 1,
+                "hidden": false,
+                "group": "K8s数据库",
+                "subgroup": "SurrealDB集群管理",
+                "description": "K8s SurrealDB 集群版本升级",
+                "description_en": "k8s_surreal_upgrade"
+            }
+        },
+        {
+            "operation": "upsert_action",
+            "data": {
+                "id": "k8s_surreal_addon_manage",
+                "name": "K8s SurrealDB Addon管理",
+                "name_en": "k8s_surreal_addon_manage",
+                "type": "execute",
+                "related_resource_types": [
+                    {
+                        "system_id": "bk_dbm",
+                        "id": "k8s_surreal",
+                        "selection_mode": "all",
+                        "related_instance_selections": [
+                            {
+                                "system_id": "bk_dbm",
+                                "id": "k8s_surreal_list"
+                            }
+                        ]
+                    }
+                ],
+                "related_actions": [
+                    "db_manage"
+                ],
+                "version": 1,
+                "hidden": false,
+                "group": "K8s数据库",
+                "subgroup": "SurrealDB集群管理",
+                "description": "K8s SurrealDB Addon管理",
+                "description_en": "k8s_surreal_addon_manage"
+            }
+        },
+        {
+            "operation": "upsert_action",
+            "data": {
+                "id": "k8s_vm_apply",
+                "name": "K8s VictoriaMetrics 集群部署",
+                "name_en": "k8s_vm_apply",
+                "type": "execute",
+                "related_resource_types": [
+                    {
+                        "system_id": "bk_cmdb",
+                        "id": "biz",
+                        "selection_mode": "instance",
+                        "related_instance_selections": [
+                            {
+                                "system_id": "bk_cmdb",
+                                "id": "business"
+                            }
+                        ]
+                    }
+                ],
+                "related_actions": [
+                    "db_manage"
+                ],
+                "version": 1,
+                "hidden": false,
+                "group": "K8s数据库",
+                "subgroup": "VictoriaMetrics集群管理",
+                "description": "K8s VictoriaMetrics 集群部署",
+                "description_en": "k8s_vm_apply"
+            }
+        },
+        {
+            "operation": "upsert_action",
+            "data": {
+                "id": "k8s_vm_view",
+                "name": "K8s VictoriaMetrics 集群详情查看",
+                "name_en": "k8s_vm_view",
+                "type": "view",
+                "related_resource_types": [
+                    {
+                        "system_id": "bk_dbm",
+                        "id": "k8s_vm",
+                        "selection_mode": "all",
+                        "related_instance_selections": [
+                            {
+                                "system_id": "bk_dbm",
+                                "id": "k8s_vm_list"
+                            }
+                        ]
+                    }
+                ],
+                "related_actions": [
+                    "db_manage"
+                ],
+                "version": 1,
+                "hidden": false,
+                "group": "K8s数据库",
+                "subgroup": "VictoriaMetrics集群管理",
+                "description": "K8s VictoriaMetrics 集群详情查看",
+                "description_en": "k8s_vm_view"
+            }
+        },
+        {
+            "operation": "upsert_action",
+            "data": {
+                "id": "k8s_vm_edit",
+                "name": "K8s VictoriaMetrics 集群编辑",
+                "name_en": "k8s_vm_edit",
+                "type": "edit",
+                "related_resource_types": [
+                    {
+                        "system_id": "bk_dbm",
+                        "id": "k8s_vm",
+                        "selection_mode": "all",
+                        "related_instance_selections": [
+                            {
+                                "system_id": "bk_dbm",
+                                "id": "k8s_vm_list"
+                            }
+                        ]
+                    }
+                ],
+                "related_actions": [
+                    "db_manage"
+                ],
+                "version": 1,
+                "hidden": false,
+                "group": "K8s数据库",
+                "subgroup": "VictoriaMetrics集群管理",
+                "description": "K8s VictoriaMetrics 集群编辑",
+                "description_en": "k8s_vm_edit"
+            }
+        },
+        {
+            "operation": "upsert_action",
+            "data": {
+                "id": "k8s_vm_destroy",
+                "name": "K8s VictoriaMetrics 集群删除",
+                "name_en": "k8s_vm_destroy",
+                "type": "execute",
+                "related_resource_types": [
+                    {
+                        "system_id": "bk_dbm",
+                        "id": "k8s_vm",
+                        "selection_mode": "all",
+                        "related_instance_selections": [
+                            {
+                                "system_id": "bk_dbm",
+                                "id": "k8s_vm_list"
+                            }
+                        ]
+                    }
+                ],
+                "related_actions": [
+                    "db_manage"
+                ],
+                "version": 1,
+                "hidden": false,
+                "group": "K8s数据库",
+                "subgroup": "VictoriaMetrics集群管理",
+                "description": "K8s VictoriaMetrics 集群删除",
+                "description_en": "k8s_vm_destroy"
+            }
+        },
+        {
+            "operation": "upsert_action",
+            "data": {
+                "id": "k8s_vm_enable_disable",
+                "name": "K8s VictoriaMetrics 集群禁用/启用",
+                "name_en": "k8s_vm_enable_disable",
+                "type": "execute",
+                "related_resource_types": [
+                    {
+                        "system_id": "bk_dbm",
+                        "id": "k8s_vm",
+                        "selection_mode": "all",
+                        "related_instance_selections": [
+                            {
+                                "system_id": "bk_dbm",
+                                "id": "k8s_vm_list"
+                            }
+                        ]
+                    }
+                ],
+                "related_actions": [
+                    "db_manage"
+                ],
+                "version": 1,
+                "hidden": false,
+                "group": "K8s数据库",
+                "subgroup": "VictoriaMetrics集群管理",
+                "description": "K8s VictoriaMetrics 集群禁用/启用",
+                "description_en": "k8s_vm_enable_disable"
+            }
+        },
+        {
+            "operation": "upsert_action",
+            "data": {
+                "id": "k8s_vm_scale",
+                "name": "K8s VictoriaMetrics 集群扩缩容",
+                "name_en": "k8s_vm_scale",
+                "type": "execute",
+                "related_resource_types": [
+                    {
+                        "system_id": "bk_dbm",
+                        "id": "k8s_vm",
+                        "selection_mode": "all",
+                        "related_instance_selections": [
+                            {
+                                "system_id": "bk_dbm",
+                                "id": "k8s_vm_list"
+                            }
+                        ]
+                    }
+                ],
+                "related_actions": [
+                    "db_manage"
+                ],
+                "version": 1,
+                "hidden": false,
+                "group": "K8s数据库",
+                "subgroup": "VictoriaMetrics集群管理",
+                "description": "K8s VictoriaMetrics 集群扩缩容",
+                "description_en": "k8s_vm_scale"
+            }
+        },
+        {
+            "operation": "upsert_action",
+            "data": {
+                "id": "k8s_vm_upgrade",
+                "name": "K8s VictoriaMetrics 集群版本升级",
+                "name_en": "k8s_vm_upgrade",
+                "type": "execute",
+                "related_resource_types": [
+                    {
+                        "system_id": "bk_dbm",
+                        "id": "k8s_vm",
+                        "selection_mode": "all",
+                        "related_instance_selections": [
+                            {
+                                "system_id": "bk_dbm",
+                                "id": "k8s_vm_list"
+                            }
+                        ]
+                    }
+                ],
+                "related_actions": [
+                    "db_manage"
+                ],
+                "version": 1,
+                "hidden": false,
+                "group": "K8s数据库",
+                "subgroup": "VictoriaMetrics集群管理",
+                "description": "K8s VictoriaMetrics 集群版本升级",
+                "description_en": "k8s_vm_upgrade"
+            }
+        },
+        {
+            "operation": "upsert_action",
+            "data": {
+                "id": "k8s_vm_addon_manage",
+                "name": "K8s VictoriaMetrics Addon管理",
+                "name_en": "k8s_vm_addon_manage",
+                "type": "execute",
+                "related_resource_types": [
+                    {
+                        "system_id": "bk_dbm",
+                        "id": "k8s_vm",
+                        "selection_mode": "all",
+                        "related_instance_selections": [
+                            {
+                                "system_id": "bk_dbm",
+                                "id": "k8s_vm_list"
+                            }
+                        ]
+                    }
+                ],
+                "related_actions": [
+                    "db_manage"
+                ],
+                "version": 1,
+                "hidden": false,
+                "group": "K8s数据库",
+                "subgroup": "VictoriaMetrics集群管理",
+                "description": "K8s VictoriaMetrics Addon管理",
+                "description_en": "k8s_vm_addon_manage"
+            }
+        },
+        {
+            "operation": "upsert_action",
+            "data": {
+                "id": "k8s_rw_apply",
+                "name": "K8s Risingwave 集群部署",
+                "name_en": "k8s_rw_apply",
+                "type": "execute",
+                "related_resource_types": [
+                    {
+                        "system_id": "bk_cmdb",
+                        "id": "biz",
+                        "selection_mode": "instance",
+                        "related_instance_selections": [
+                            {
+                                "system_id": "bk_cmdb",
+                                "id": "business"
+                            }
+                        ]
+                    }
+                ],
+                "related_actions": [
+                    "db_manage"
+                ],
+                "version": 1,
+                "hidden": false,
+                "group": "K8s数据库",
+                "subgroup": "Risingwave集群管理",
+                "description": "K8s Risingwave 集群部署",
+                "description_en": "k8s_rw_apply"
+            }
+        },
+        {
+            "operation": "upsert_action",
+            "data": {
+                "id": "k8s_rw_view",
+                "name": "K8s Risingwave 集群详情查看",
+                "name_en": "k8s_rw_view",
+                "type": "view",
+                "related_resource_types": [
+                    {
+                        "system_id": "bk_dbm",
+                        "id": "k8s_rw",
+                        "selection_mode": "all",
+                        "related_instance_selections": [
+                            {
+                                "system_id": "bk_dbm",
+                                "id": "k8s_rw_list"
+                            }
+                        ]
+                    }
+                ],
+                "related_actions": [
+                    "db_manage"
+                ],
+                "version": 1,
+                "hidden": false,
+                "group": "K8s数据库",
+                "subgroup": "Risingwave集群管理",
+                "description": "K8s Risingwave 集群详情查看",
+                "description_en": "k8s_rw_view"
+            }
+        },
+        {
+            "operation": "upsert_action",
+            "data": {
+                "id": "k8s_rw_edit",
+                "name": "K8s Risingwave 集群编辑",
+                "name_en": "k8s_rw_edit",
+                "type": "edit",
+                "related_resource_types": [
+                    {
+                        "system_id": "bk_dbm",
+                        "id": "k8s_rw",
+                        "selection_mode": "all",
+                        "related_instance_selections": [
+                            {
+                                "system_id": "bk_dbm",
+                                "id": "k8s_rw_list"
+                            }
+                        ]
+                    }
+                ],
+                "related_actions": [
+                    "db_manage"
+                ],
+                "version": 1,
+                "hidden": false,
+                "group": "K8s数据库",
+                "subgroup": "Risingwave集群管理",
+                "description": "K8s Risingwave 集群编辑",
+                "description_en": "k8s_rw_edit"
+            }
+        },
+        {
+            "operation": "upsert_action",
+            "data": {
+                "id": "k8s_rw_destroy",
+                "name": "K8s Risingwave 集群删除",
+                "name_en": "k8s_rw_destroy",
+                "type": "execute",
+                "related_resource_types": [
+                    {
+                        "system_id": "bk_dbm",
+                        "id": "k8s_rw",
+                        "selection_mode": "all",
+                        "related_instance_selections": [
+                            {
+                                "system_id": "bk_dbm",
+                                "id": "k8s_rw_list"
+                            }
+                        ]
+                    }
+                ],
+                "related_actions": [
+                    "db_manage"
+                ],
+                "version": 1,
+                "hidden": false,
+                "group": "K8s数据库",
+                "subgroup": "Risingwave集群管理",
+                "description": "K8s Risingwave 集群删除",
+                "description_en": "k8s_rw_destroy"
+            }
+        },
+        {
+            "operation": "upsert_action",
+            "data": {
+                "id": "k8s_rw_enable_disable",
+                "name": "K8s Risingwave 集群禁用/启用",
+                "name_en": "k8s_rw_enable_disable",
+                "type": "execute",
+                "related_resource_types": [
+                    {
+                        "system_id": "bk_dbm",
+                        "id": "k8s_rw",
+                        "selection_mode": "all",
+                        "related_instance_selections": [
+                            {
+                                "system_id": "bk_dbm",
+                                "id": "k8s_rw_list"
+                            }
+                        ]
+                    }
+                ],
+                "related_actions": [
+                    "db_manage"
+                ],
+                "version": 1,
+                "hidden": false,
+                "group": "K8s数据库",
+                "subgroup": "Risingwave集群管理",
+                "description": "K8s Risingwave 集群禁用/启用",
+                "description_en": "k8s_rw_enable_disable"
+            }
+        },
+        {
+            "operation": "upsert_action",
+            "data": {
+                "id": "k8s_rw_scale",
+                "name": "K8s Risingwave 集群扩缩容",
+                "name_en": "k8s_rw_scale",
+                "type": "execute",
+                "related_resource_types": [
+                    {
+                        "system_id": "bk_dbm",
+                        "id": "k8s_rw",
+                        "selection_mode": "all",
+                        "related_instance_selections": [
+                            {
+                                "system_id": "bk_dbm",
+                                "id": "k8s_rw_list"
+                            }
+                        ]
+                    }
+                ],
+                "related_actions": [
+                    "db_manage"
+                ],
+                "version": 1,
+                "hidden": false,
+                "group": "K8s数据库",
+                "subgroup": "Risingwave集群管理",
+                "description": "K8s Risingwave 集群扩缩容",
+                "description_en": "k8s_rw_scale"
+            }
+        },
+        {
+            "operation": "upsert_action",
+            "data": {
+                "id": "k8s_rw_upgrade",
+                "name": "K8s Risingwave 集群版本升级",
+                "name_en": "k8s_rw_upgrade",
+                "type": "execute",
+                "related_resource_types": [
+                    {
+                        "system_id": "bk_dbm",
+                        "id": "k8s_rw",
+                        "selection_mode": "all",
+                        "related_instance_selections": [
+                            {
+                                "system_id": "bk_dbm",
+                                "id": "k8s_rw_list"
+                            }
+                        ]
+                    }
+                ],
+                "related_actions": [
+                    "db_manage"
+                ],
+                "version": 1,
+                "hidden": false,
+                "group": "K8s数据库",
+                "subgroup": "Risingwave集群管理",
+                "description": "K8s Risingwave 集群版本升级",
+                "description_en": "k8s_rw_upgrade"
+            }
+        },
+        {
+            "operation": "upsert_action",
+            "data": {
+                "id": "k8s_rw_addon_manage",
+                "name": "K8s Risingwave Addon管理",
+                "name_en": "k8s_rw_addon_manage",
+                "type": "execute",
+                "related_resource_types": [
+                    {
+                        "system_id": "bk_dbm",
+                        "id": "k8s_rw",
+                        "selection_mode": "all",
+                        "related_instance_selections": [
+                            {
+                                "system_id": "bk_dbm",
+                                "id": "k8s_rw_list"
+                            }
+                        ]
+                    }
+                ],
+                "related_actions": [
+                    "db_manage"
+                ],
+                "version": 1,
+                "hidden": false,
+                "group": "K8s数据库",
+                "subgroup": "Risingwave集群管理",
+                "description": "K8s Risingwave Addon管理",
+                "description_en": "k8s_rw_addon_manage"
+            }
+        },
+        {
+            "operation": "upsert_action",
+            "data": {
+                "id": "k8s_mv_apply",
+                "name": "K8s Milvus 集群部署",
+                "name_en": "k8s_mv_apply",
+                "type": "execute",
+                "related_resource_types": [
+                    {
+                        "system_id": "bk_cmdb",
+                        "id": "biz",
+                        "selection_mode": "instance",
+                        "related_instance_selections": [
+                            {
+                                "system_id": "bk_cmdb",
+                                "id": "business"
+                            }
+                        ]
+                    }
+                ],
+                "related_actions": [
+                    "db_manage"
+                ],
+                "version": 1,
+                "hidden": false,
+                "group": "K8s数据库",
+                "subgroup": "Milvus集群管理",
+                "description": "K8s Milvus 集群部署",
+                "description_en": "k8s_mv_apply"
+            }
+        },
+        {
+            "operation": "upsert_action",
+            "data": {
+                "id": "k8s_mv_view",
+                "name": "K8s Milvus 集群详情查看",
+                "name_en": "k8s_mv_view",
+                "type": "view",
+                "related_resource_types": [
+                    {
+                        "system_id": "bk_dbm",
+                        "id": "k8s_mv",
+                        "selection_mode": "all",
+                        "related_instance_selections": [
+                            {
+                                "system_id": "bk_dbm",
+                                "id": "k8s_mv_list"
+                            }
+                        ]
+                    }
+                ],
+                "related_actions": [
+                    "db_manage"
+                ],
+                "version": 1,
+                "hidden": false,
+                "group": "K8s数据库",
+                "subgroup": "Milvus集群管理",
+                "description": "K8s Milvus 集群详情查看",
+                "description_en": "k8s_mv_view"
+            }
+        },
+        {
+            "operation": "upsert_action",
+            "data": {
+                "id": "k8s_mv_edit",
+                "name": "K8s Milvus 集群编辑",
+                "name_en": "k8s_mv_edit",
+                "type": "edit",
+                "related_resource_types": [
+                    {
+                        "system_id": "bk_dbm",
+                        "id": "k8s_mv",
+                        "selection_mode": "all",
+                        "related_instance_selections": [
+                            {
+                                "system_id": "bk_dbm",
+                                "id": "k8s_mv_list"
+                            }
+                        ]
+                    }
+                ],
+                "related_actions": [
+                    "db_manage"
+                ],
+                "version": 1,
+                "hidden": false,
+                "group": "K8s数据库",
+                "subgroup": "Milvus集群管理",
+                "description": "K8s Milvus 集群编辑",
+                "description_en": "k8s_mv_edit"
+            }
+        },
+        {
+            "operation": "upsert_action",
+            "data": {
+                "id": "k8s_mv_destroy",
+                "name": "K8s Milvus 集群删除",
+                "name_en": "k8s_mv_destroy",
+                "type": "execute",
+                "related_resource_types": [
+                    {
+                        "system_id": "bk_dbm",
+                        "id": "k8s_mv",
+                        "selection_mode": "all",
+                        "related_instance_selections": [
+                            {
+                                "system_id": "bk_dbm",
+                                "id": "k8s_mv_list"
+                            }
+                        ]
+                    }
+                ],
+                "related_actions": [
+                    "db_manage"
+                ],
+                "version": 1,
+                "hidden": false,
+                "group": "K8s数据库",
+                "subgroup": "Milvus集群管理",
+                "description": "K8s Milvus 集群删除",
+                "description_en": "k8s_mv_destroy"
+            }
+        },
+        {
+            "operation": "upsert_action",
+            "data": {
+                "id": "k8s_mv_enable_disable",
+                "name": "K8s Milvus 集群禁用/启用",
+                "name_en": "k8s_mv_enable_disable",
+                "type": "execute",
+                "related_resource_types": [
+                    {
+                        "system_id": "bk_dbm",
+                        "id": "k8s_mv",
+                        "selection_mode": "all",
+                        "related_instance_selections": [
+                            {
+                                "system_id": "bk_dbm",
+                                "id": "k8s_mv_list"
+                            }
+                        ]
+                    }
+                ],
+                "related_actions": [
+                    "db_manage"
+                ],
+                "version": 1,
+                "hidden": false,
+                "group": "K8s数据库",
+                "subgroup": "Milvus集群管理",
+                "description": "K8s Milvus 集群禁用/启用",
+                "description_en": "k8s_mv_enable_disable"
+            }
+        },
+        {
+            "operation": "upsert_action",
+            "data": {
+                "id": "k8s_mv_scale",
+                "name": "K8s Milvus 集群扩缩容",
+                "name_en": "k8s_mv_scale",
+                "type": "execute",
+                "related_resource_types": [
+                    {
+                        "system_id": "bk_dbm",
+                        "id": "k8s_mv",
+                        "selection_mode": "all",
+                        "related_instance_selections": [
+                            {
+                                "system_id": "bk_dbm",
+                                "id": "k8s_mv_list"
+                            }
+                        ]
+                    }
+                ],
+                "related_actions": [
+                    "db_manage"
+                ],
+                "version": 1,
+                "hidden": false,
+                "group": "K8s数据库",
+                "subgroup": "Milvus集群管理",
+                "description": "K8s Milvus 集群扩缩容",
+                "description_en": "k8s_mv_scale"
+            }
+        },
+        {
+            "operation": "upsert_action",
+            "data": {
+                "id": "k8s_mv_upgrade",
+                "name": "K8s Milvus 集群版本升级",
+                "name_en": "k8s_mv_upgrade",
+                "type": "execute",
+                "related_resource_types": [
+                    {
+                        "system_id": "bk_dbm",
+                        "id": "k8s_mv",
+                        "selection_mode": "all",
+                        "related_instance_selections": [
+                            {
+                                "system_id": "bk_dbm",
+                                "id": "k8s_mv_list"
+                            }
+                        ]
+                    }
+                ],
+                "related_actions": [
+                    "db_manage"
+                ],
+                "version": 1,
+                "hidden": false,
+                "group": "K8s数据库",
+                "subgroup": "Milvus集群管理",
+                "description": "K8s Milvus 集群版本升级",
+                "description_en": "k8s_mv_upgrade"
+            }
+        },
+        {
+            "operation": "upsert_action",
+            "data": {
+                "id": "k8s_mv_addon_manage",
+                "name": "K8s Milvus Addon管理",
+                "name_en": "k8s_mv_addon_manage",
+                "type": "execute",
+                "related_resource_types": [
+                    {
+                        "system_id": "bk_dbm",
+                        "id": "k8s_mv",
+                        "selection_mode": "all",
+                        "related_instance_selections": [
+                            {
+                                "system_id": "bk_dbm",
+                                "id": "k8s_mv_list"
+                            }
+                        ]
+                    }
+                ],
+                "related_actions": [
+                    "db_manage"
+                ],
+                "version": 1,
+                "hidden": false,
+                "group": "K8s数据库",
+                "subgroup": "Milvus集群管理",
+                "description": "K8s Milvus Addon管理",
+                "description_en": "k8s_mv_addon_manage"
+            }
+        },
+        {
+            "operation": "upsert_action",
+            "data": {
+                "id": "k8s_qdrant_apply",
+                "name": "K8s Qdrant 集群部署",
+                "name_en": "k8s_qdrant_apply",
+                "type": "execute",
+                "related_resource_types": [
+                    {
+                        "system_id": "bk_cmdb",
+                        "id": "biz",
+                        "selection_mode": "instance",
+                        "related_instance_selections": [
+                            {
+                                "system_id": "bk_cmdb",
+                                "id": "business"
+                            }
+                        ]
+                    }
+                ],
+                "related_actions": [
+                    "db_manage"
+                ],
+                "version": 1,
+                "hidden": false,
+                "group": "K8s数据库",
+                "subgroup": "Qdrant集群管理",
+                "description": "K8s Qdrant 集群部署",
+                "description_en": "k8s_qdrant_apply"
+            }
+        },
+        {
+            "operation": "upsert_action",
+            "data": {
+                "id": "k8s_qdrant_view",
+                "name": "K8s Qdrant 集群详情查看",
+                "name_en": "k8s_qdrant_view",
+                "type": "view",
+                "related_resource_types": [
+                    {
+                        "system_id": "bk_dbm",
+                        "id": "k8s_qdrant",
+                        "selection_mode": "all",
+                        "related_instance_selections": [
+                            {
+                                "system_id": "bk_dbm",
+                                "id": "k8s_qdrant_list"
+                            }
+                        ]
+                    }
+                ],
+                "related_actions": [
+                    "db_manage"
+                ],
+                "version": 1,
+                "hidden": false,
+                "group": "K8s数据库",
+                "subgroup": "Qdrant集群管理",
+                "description": "K8s Qdrant 集群详情查看",
+                "description_en": "k8s_qdrant_view"
+            }
+        },
+        {
+            "operation": "upsert_action",
+            "data": {
+                "id": "k8s_qdrant_edit",
+                "name": "K8s Qdrant 集群编辑",
+                "name_en": "k8s_qdrant_edit",
+                "type": "edit",
+                "related_resource_types": [
+                    {
+                        "system_id": "bk_dbm",
+                        "id": "k8s_qdrant",
+                        "selection_mode": "all",
+                        "related_instance_selections": [
+                            {
+                                "system_id": "bk_dbm",
+                                "id": "k8s_qdrant_list"
+                            }
+                        ]
+                    }
+                ],
+                "related_actions": [
+                    "db_manage"
+                ],
+                "version": 1,
+                "hidden": false,
+                "group": "K8s数据库",
+                "subgroup": "Qdrant集群管理",
+                "description": "K8s Qdrant 集群编辑",
+                "description_en": "k8s_qdrant_edit"
+            }
+        },
+        {
+            "operation": "upsert_action",
+            "data": {
+                "id": "k8s_qdrant_destroy",
+                "name": "K8s Qdrant 集群删除",
+                "name_en": "k8s_qdrant_destroy",
+                "type": "execute",
+                "related_resource_types": [
+                    {
+                        "system_id": "bk_dbm",
+                        "id": "k8s_qdrant",
+                        "selection_mode": "all",
+                        "related_instance_selections": [
+                            {
+                                "system_id": "bk_dbm",
+                                "id": "k8s_qdrant_list"
+                            }
+                        ]
+                    }
+                ],
+                "related_actions": [
+                    "db_manage"
+                ],
+                "version": 1,
+                "hidden": false,
+                "group": "K8s数据库",
+                "subgroup": "Qdrant集群管理",
+                "description": "K8s Qdrant 集群删除",
+                "description_en": "k8s_qdrant_destroy"
+            }
+        },
+        {
+            "operation": "upsert_action",
+            "data": {
+                "id": "k8s_qdrant_enable_disable",
+                "name": "K8s Qdrant 集群禁用/启用",
+                "name_en": "k8s_qdrant_enable_disable",
+                "type": "execute",
+                "related_resource_types": [
+                    {
+                        "system_id": "bk_dbm",
+                        "id": "k8s_qdrant",
+                        "selection_mode": "all",
+                        "related_instance_selections": [
+                            {
+                                "system_id": "bk_dbm",
+                                "id": "k8s_qdrant_list"
+                            }
+                        ]
+                    }
+                ],
+                "related_actions": [
+                    "db_manage"
+                ],
+                "version": 1,
+                "hidden": false,
+                "group": "K8s数据库",
+                "subgroup": "Qdrant集群管理",
+                "description": "K8s Qdrant 集群禁用/启用",
+                "description_en": "k8s_qdrant_enable_disable"
+            }
+        },
+        {
+            "operation": "upsert_action",
+            "data": {
+                "id": "k8s_qdrant_scale",
+                "name": "K8s Qdrant 集群扩缩容",
+                "name_en": "k8s_qdrant_scale",
+                "type": "execute",
+                "related_resource_types": [
+                    {
+                        "system_id": "bk_dbm",
+                        "id": "k8s_qdrant",
+                        "selection_mode": "all",
+                        "related_instance_selections": [
+                            {
+                                "system_id": "bk_dbm",
+                                "id": "k8s_qdrant_list"
+                            }
+                        ]
+                    }
+                ],
+                "related_actions": [
+                    "db_manage"
+                ],
+                "version": 1,
+                "hidden": false,
+                "group": "K8s数据库",
+                "subgroup": "Qdrant集群管理",
+                "description": "K8s Qdrant 集群扩缩容",
+                "description_en": "k8s_qdrant_scale"
+            }
+        },
+        {
+            "operation": "upsert_action",
+            "data": {
+                "id": "k8s_qdrant_upgrade",
+                "name": "K8s Qdrant 集群版本升级",
+                "name_en": "k8s_qdrant_upgrade",
+                "type": "execute",
+                "related_resource_types": [
+                    {
+                        "system_id": "bk_dbm",
+                        "id": "k8s_qdrant",
+                        "selection_mode": "all",
+                        "related_instance_selections": [
+                            {
+                                "system_id": "bk_dbm",
+                                "id": "k8s_qdrant_list"
+                            }
+                        ]
+                    }
+                ],
+                "related_actions": [
+                    "db_manage"
+                ],
+                "version": 1,
+                "hidden": false,
+                "group": "K8s数据库",
+                "subgroup": "Qdrant集群管理",
+                "description": "K8s Qdrant 集群版本升级",
+                "description_en": "k8s_qdrant_upgrade"
+            }
+        },
+        {
+            "operation": "upsert_action",
+            "data": {
+                "id": "k8s_qdrant_addon_manage",
+                "name": "K8s Qdrant Addon管理",
+                "name_en": "k8s_qdrant_addon_manage",
+                "type": "execute",
+                "related_resource_types": [
+                    {
+                        "system_id": "bk_dbm",
+                        "id": "k8s_qdrant",
+                        "selection_mode": "all",
+                        "related_instance_selections": [
+                            {
+                                "system_id": "bk_dbm",
+                                "id": "k8s_qdrant_list"
+                            }
+                        ]
+                    }
+                ],
+                "related_actions": [
+                    "db_manage"
+                ],
+                "version": 1,
+                "hidden": false,
+                "group": "K8s数据库",
+                "subgroup": "Qdrant集群管理",
+                "description": "K8s Qdrant Addon管理",
+                "description_en": "k8s_qdrant_addon_manage"
+            }
+        },
+        {
+            "operation": "upsert_action",
+            "data": {
+                "id": "k8s_greptimedb_apply",
+                "name": "K8s GreptimeDB 集群部署",
+                "name_en": "k8s_greptimedb_apply",
+                "type": "execute",
+                "related_resource_types": [
+                    {
+                        "system_id": "bk_cmdb",
+                        "id": "biz",
+                        "selection_mode": "instance",
+                        "related_instance_selections": [
+                            {
+                                "system_id": "bk_cmdb",
+                                "id": "business"
+                            }
+                        ]
+                    }
+                ],
+                "related_actions": [
+                    "db_manage"
+                ],
+                "version": 1,
+                "hidden": false,
+                "group": "K8s数据库",
+                "subgroup": "GreptimeDB集群管理",
+                "description": "K8s GreptimeDB 集群部署",
+                "description_en": "k8s_greptimedb_apply"
+            }
+        },
+        {
+            "operation": "upsert_action",
+            "data": {
+                "id": "k8s_greptimedb_view",
+                "name": "K8s GreptimeDB 集群详情查看",
+                "name_en": "k8s_greptimedb_view",
+                "type": "view",
+                "related_resource_types": [
+                    {
+                        "system_id": "bk_dbm",
+                        "id": "k8s_greptimedb",
+                        "selection_mode": "all",
+                        "related_instance_selections": [
+                            {
+                                "system_id": "bk_dbm",
+                                "id": "k8s_greptimedb_list"
+                            }
+                        ]
+                    }
+                ],
+                "related_actions": [
+                    "db_manage"
+                ],
+                "version": 1,
+                "hidden": false,
+                "group": "K8s数据库",
+                "subgroup": "GreptimeDB集群管理",
+                "description": "K8s GreptimeDB 集群详情查看",
+                "description_en": "k8s_greptimedb_view"
+            }
+        },
+        {
+            "operation": "upsert_action",
+            "data": {
+                "id": "k8s_greptimedb_edit",
+                "name": "K8s GreptimeDB 集群编辑",
+                "name_en": "k8s_greptimedb_edit",
+                "type": "edit",
+                "related_resource_types": [
+                    {
+                        "system_id": "bk_dbm",
+                        "id": "k8s_greptimedb",
+                        "selection_mode": "all",
+                        "related_instance_selections": [
+                            {
+                                "system_id": "bk_dbm",
+                                "id": "k8s_greptimedb_list"
+                            }
+                        ]
+                    }
+                ],
+                "related_actions": [
+                    "db_manage"
+                ],
+                "version": 1,
+                "hidden": false,
+                "group": "K8s数据库",
+                "subgroup": "GreptimeDB集群管理",
+                "description": "K8s GreptimeDB 集群编辑",
+                "description_en": "k8s_greptimedb_edit"
+            }
+        },
+        {
+            "operation": "upsert_action",
+            "data": {
+                "id": "k8s_greptimedb_destroy",
+                "name": "K8s GreptimeDB 集群删除",
+                "name_en": "k8s_greptimedb_destroy",
+                "type": "execute",
+                "related_resource_types": [
+                    {
+                        "system_id": "bk_dbm",
+                        "id": "k8s_greptimedb",
+                        "selection_mode": "all",
+                        "related_instance_selections": [
+                            {
+                                "system_id": "bk_dbm",
+                                "id": "k8s_greptimedb_list"
+                            }
+                        ]
+                    }
+                ],
+                "related_actions": [
+                    "db_manage"
+                ],
+                "version": 1,
+                "hidden": false,
+                "group": "K8s数据库",
+                "subgroup": "GreptimeDB集群管理",
+                "description": "K8s GreptimeDB 集群删除",
+                "description_en": "k8s_greptimedb_destroy"
+            }
+        },
+        {
+            "operation": "upsert_action",
+            "data": {
+                "id": "k8s_greptimedb_enable_disable",
+                "name": "K8s GreptimeDB 集群禁用/启用",
+                "name_en": "k8s_greptimedb_enable_disable",
+                "type": "execute",
+                "related_resource_types": [
+                    {
+                        "system_id": "bk_dbm",
+                        "id": "k8s_greptimedb",
+                        "selection_mode": "all",
+                        "related_instance_selections": [
+                            {
+                                "system_id": "bk_dbm",
+                                "id": "k8s_greptimedb_list"
+                            }
+                        ]
+                    }
+                ],
+                "related_actions": [
+                    "db_manage"
+                ],
+                "version": 1,
+                "hidden": false,
+                "group": "K8s数据库",
+                "subgroup": "GreptimeDB集群管理",
+                "description": "K8s GreptimeDB 集群禁用/启用",
+                "description_en": "k8s_greptimedb_enable_disable"
+            }
+        },
+        {
+            "operation": "upsert_action",
+            "data": {
+                "id": "k8s_greptimedb_scale",
+                "name": "K8s GreptimeDB 集群扩缩容",
+                "name_en": "k8s_greptimedb_scale",
+                "type": "execute",
+                "related_resource_types": [
+                    {
+                        "system_id": "bk_dbm",
+                        "id": "k8s_greptimedb",
+                        "selection_mode": "all",
+                        "related_instance_selections": [
+                            {
+                                "system_id": "bk_dbm",
+                                "id": "k8s_greptimedb_list"
+                            }
+                        ]
+                    }
+                ],
+                "related_actions": [
+                    "db_manage"
+                ],
+                "version": 1,
+                "hidden": false,
+                "group": "K8s数据库",
+                "subgroup": "GreptimeDB集群管理",
+                "description": "K8s GreptimeDB 集群扩缩容",
+                "description_en": "k8s_greptimedb_scale"
+            }
+        },
+        {
+            "operation": "upsert_action",
+            "data": {
+                "id": "k8s_greptimedb_upgrade",
+                "name": "K8s GreptimeDB 集群版本升级",
+                "name_en": "k8s_greptimedb_upgrade",
+                "type": "execute",
+                "related_resource_types": [
+                    {
+                        "system_id": "bk_dbm",
+                        "id": "k8s_greptimedb",
+                        "selection_mode": "all",
+                        "related_instance_selections": [
+                            {
+                                "system_id": "bk_dbm",
+                                "id": "k8s_greptimedb_list"
+                            }
+                        ]
+                    }
+                ],
+                "related_actions": [
+                    "db_manage"
+                ],
+                "version": 1,
+                "hidden": false,
+                "group": "K8s数据库",
+                "subgroup": "GreptimeDB集群管理",
+                "description": "K8s GreptimeDB 集群版本升级",
+                "description_en": "k8s_greptimedb_upgrade"
+            }
+        },
+        {
+            "operation": "upsert_action",
+            "data": {
+                "id": "k8s_greptimedb_addon_manage",
+                "name": "K8s GreptimeDB Addon管理",
+                "name_en": "k8s_greptimedb_addon_manage",
+                "type": "execute",
+                "related_resource_types": [
+                    {
+                        "system_id": "bk_dbm",
+                        "id": "k8s_greptimedb",
+                        "selection_mode": "all",
+                        "related_instance_selections": [
+                            {
+                                "system_id": "bk_dbm",
+                                "id": "k8s_greptimedb_list"
+                            }
+                        ]
+                    }
+                ],
+                "related_actions": [
+                    "db_manage"
+                ],
+                "version": 1,
+                "hidden": false,
+                "group": "K8s数据库",
+                "subgroup": "GreptimeDB集群管理",
+                "description": "K8s GreptimeDB Addon管理",
+                "description_en": "k8s_greptimedb_addon_manage"
+            }
+        },
+        {
+            "operation": "upsert_action",
+            "data": {
                 "id": "mysql_add_slave",
                 "name": "MySQL 添加从库",
                 "name_en": "MYSQL_ADD_SLAVE",
@@ -9062,6 +11122,35 @@
         {
             "operation": "upsert_action",
             "data": {
+                "id": "tendbcluster_migrate_upgrade",
+                "name": "TenDB Cluster 存储层迁移升级",
+                "name_en": "TENDBCLUSTER_MIGRATE_UPGRADE",
+                "type": "execute",
+                "related_resource_types": [
+                    {
+                        "system_id": "bk_dbm",
+                        "id": "tendbcluster",
+                        "selection_mode": "all",
+                        "related_instance_selections": [
+                            {
+                                "system_id": "bk_dbm",
+                                "id": "tendbcluster_list"
+                            }
+                        ]
+                    }
+                ],
+                "related_actions": [],
+                "version": 1,
+                "hidden": false,
+                "group": "TenDBCluster",
+                "subgroup": "集群维护",
+                "description": "TenDB Cluster 存储层迁移升级",
+                "description_en": "TENDBCLUSTER_MIGRATE_UPGRADE"
+            }
+        },
+        {
+            "operation": "upsert_action",
+            "data": {
                 "id": "tendbcluster_remote_upgrade",
                 "name": "TenDB Cluster 存储层本地升级",
                 "name_en": "TENDBCLUSTER_REMOTE_UPGRADE",
@@ -9758,6 +11847,35 @@
         {
             "operation": "upsert_action",
             "data": {
+                "id": "tendbcluster_tdbctl_upgrade",
+                "name": "TenDB Cluster TDBCTL 升级",
+                "name_en": "TENDBCLUSTER_TDBCTL_UPGRADE",
+                "type": "execute",
+                "related_resource_types": [
+                    {
+                        "system_id": "bk_dbm",
+                        "id": "tendbcluster",
+                        "selection_mode": "all",
+                        "related_instance_selections": [
+                            {
+                                "system_id": "bk_dbm",
+                                "id": "tendbcluster_list"
+                            }
+                        ]
+                    }
+                ],
+                "related_actions": [],
+                "version": 1,
+                "hidden": false,
+                "group": "TenDBCluster",
+                "subgroup": "集群维护",
+                "description": "TenDB Cluster TDBCTL 升级",
+                "description_en": "TENDBCLUSTER_TDBCTL_UPGRADE"
+            }
+        },
+        {
+            "operation": "upsert_action",
+            "data": {
                 "id": "sqlserver_import_sqlfile",
                 "name": "SQLServer SQL导入执行",
                 "name_en": "SQLSERVER_IMPORT_SQLFILE",
@@ -10217,6 +12335,35 @@
                 "subgroup": "数据处理",
                 "description": "SQLServer 定点构造",
                 "description_en": "SQLSERVER_ROLLBACK"
+            }
+        },
+        {
+            "operation": "upsert_action",
+            "data": {
+                "id": "sqlserver_data_export",
+                "name": "SQLServer 数据导出",
+                "name_en": "SQLSERVER_DATA_EXPORT",
+                "type": "execute",
+                "related_resource_types": [
+                    {
+                        "system_id": "bk_dbm",
+                        "id": "sqlserver",
+                        "selection_mode": "all",
+                        "related_instance_selections": [
+                            {
+                                "system_id": "bk_dbm",
+                                "id": "sqlserver_list"
+                            }
+                        ]
+                    }
+                ],
+                "related_actions": [],
+                "version": 1,
+                "hidden": false,
+                "group": "SQLServer",
+                "subgroup": "数据处理",
+                "description": "SQLServer 数据导出",
+                "description_en": "SQLSERVER_DATA_EXPORT"
             }
         },
         {
@@ -10860,6 +13007,64 @@
         {
             "operation": "upsert_action",
             "data": {
+                "id": "redis_shard_add",
+                "name": "Redis 增加分片数",
+                "name_en": "REDIS_SHARD_ADD",
+                "type": "execute",
+                "related_resource_types": [
+                    {
+                        "system_id": "bk_dbm",
+                        "id": "redis",
+                        "selection_mode": "all",
+                        "related_instance_selections": [
+                            {
+                                "system_id": "bk_dbm",
+                                "id": "redis_list"
+                            }
+                        ]
+                    }
+                ],
+                "related_actions": [],
+                "version": 1,
+                "hidden": false,
+                "group": "Redis",
+                "subgroup": "集群维护",
+                "description": "Redis 增加分片数",
+                "description_en": "REDIS_SHARD_ADD"
+            }
+        },
+        {
+            "operation": "upsert_action",
+            "data": {
+                "id": "redis_shard_reduce",
+                "name": "Redis 减少分片数",
+                "name_en": "REDIS_SHARD_REDUCE",
+                "type": "execute",
+                "related_resource_types": [
+                    {
+                        "system_id": "bk_dbm",
+                        "id": "redis",
+                        "selection_mode": "all",
+                        "related_instance_selections": [
+                            {
+                                "system_id": "bk_dbm",
+                                "id": "redis_list"
+                            }
+                        ]
+                    }
+                ],
+                "related_actions": [],
+                "version": 1,
+                "hidden": false,
+                "group": "Redis",
+                "subgroup": "集群维护",
+                "description": "Redis 减少分片数",
+                "description_en": "REDIS_SHARD_REDUCE"
+            }
+        },
+        {
+            "operation": "upsert_action",
+            "data": {
                 "id": "redis_cluster_add_slave",
                 "name": "Redis 重建从库",
                 "name_en": "REDIS_CLUSTER_ADD_SLAVE",
@@ -11116,6 +13321,64 @@
                 "subgroup": "集群管理",
                 "description": "Redis 主从指定实例迁移",
                 "description_en": "REDIS_SINGLE_INS_MIGRATE"
+            }
+        },
+        {
+            "operation": "upsert_action",
+            "data": {
+                "id": "redis_role_check",
+                "name": "Redis 角色检查",
+                "name_en": "REDIS_ROLE_CHECK",
+                "type": "execute",
+                "related_resource_types": [
+                    {
+                        "system_id": "bk_dbm",
+                        "id": "redis",
+                        "selection_mode": "all",
+                        "related_instance_selections": [
+                            {
+                                "system_id": "bk_dbm",
+                                "id": "redis_list"
+                            }
+                        ]
+                    }
+                ],
+                "related_actions": [],
+                "version": 1,
+                "hidden": false,
+                "group": "Redis",
+                "subgroup": "工具箱",
+                "description": "Redis 角色检查",
+                "description_en": "REDIS_ROLE_CHECK"
+            }
+        },
+        {
+            "operation": "upsert_action",
+            "data": {
+                "id": "redis_entry_check",
+                "name": "Redis 入口一致性检查",
+                "name_en": "REDIS_ENTRY_CHECK",
+                "type": "execute",
+                "related_resource_types": [
+                    {
+                        "system_id": "bk_dbm",
+                        "id": "redis",
+                        "selection_mode": "all",
+                        "related_instance_selections": [
+                            {
+                                "system_id": "bk_dbm",
+                                "id": "redis_list"
+                            }
+                        ]
+                    }
+                ],
+                "related_actions": [],
+                "version": 1,
+                "hidden": false,
+                "group": "Redis",
+                "subgroup": "工具箱",
+                "description": "Redis 入口一致性检查",
+                "description_en": "REDIS_ENTRY_CHECK"
             }
         },
         {
@@ -12919,6 +15182,35 @@
         {
             "operation": "upsert_action",
             "data": {
+                "id": "mongodb_instance_fix_status",
+                "name": "MongoDB 节点状态修复",
+                "name_en": "MONGODB_INSTANCE_FIX_STATUS",
+                "type": "execute",
+                "related_resource_types": [
+                    {
+                        "system_id": "bk_dbm",
+                        "id": "mongodb",
+                        "selection_mode": "all",
+                        "related_instance_selections": [
+                            {
+                                "system_id": "bk_dbm",
+                                "id": "mongodb_list"
+                            }
+                        ]
+                    }
+                ],
+                "related_actions": [],
+                "version": 1,
+                "hidden": false,
+                "group": "MongoDB",
+                "subgroup": "集群维护",
+                "description": "MongoDB 节点状态修复",
+                "description_en": "MONGODB_INSTANCE_FIX_STATUS"
+            }
+        },
+        {
+            "operation": "upsert_action",
+            "data": {
                 "id": "vm_scale_up",
                 "name": "VM 集群扩容",
                 "name_en": "VM_SCALE_UP",
@@ -13425,6 +15717,9 @@
                                 },
                                 {
                                     "id": "mysql_destroy"
+                                },
+                                {
+                                    "id": "mysql_manage"
                                 }
                             ]
                         },
@@ -13755,6 +16050,9 @@
                                     "id": "tendbcluster_enable_disable"
                                 },
                                 {
+                                    "id": "tendbcluster_manage"
+                                },
+                                {
                                     "id": "tendbcluster_destroy"
                                 },
                                 {
@@ -13920,6 +16218,9 @@
                                     "id": "tendbcluster_spider_upgrade"
                                 },
                                 {
+                                    "id": "tendbcluster_migrate_upgrade"
+                                },
+                                {
                                     "id": "tendbcluster_remote_upgrade"
                                 },
                                 {
@@ -13939,6 +16240,9 @@
                                 },
                                 {
                                     "id": "tendbcluster_node_rebalance"
+                                },
+                                {
+                                    "id": "tendbcluster_tdbctl_upgrade"
                                 }
                             ]
                         },
@@ -14047,6 +16351,9 @@
                                     "id": "redis_open_close"
                                 },
                                 {
+                                    "id": "redis_manage"
+                                },
+                                {
                                     "id": "redis_plugin_delete_clb"
                                 },
                                 {
@@ -14110,6 +16417,12 @@
                                     "id": "redis_cluster_type_update"
                                 },
                                 {
+                                    "id": "redis_shard_add"
+                                },
+                                {
+                                    "id": "redis_shard_reduce"
+                                },
+                                {
                                     "id": "redis_cluster_add_slave"
                                 },
                                 {
@@ -14162,6 +16475,12 @@
                                 },
                                 {
                                     "id": "redis_cluster_load_modules"
+                                },
+                                {
+                                    "id": "redis_role_check"
+                                },
+                                {
+                                    "id": "redis_entry_check"
                                 },
                                 {
                                     "id": "redis_rollback_exercise"
@@ -14300,6 +16619,9 @@
                                     "id": "doris_enable_disable"
                                 },
                                 {
+                                    "id": "doris_manage"
+                                },
+                                {
                                     "id": "doris_scale_up"
                                 },
                                 {
@@ -14344,6 +16666,9 @@
                                 },
                                 {
                                     "id": "kafka_enable_disable"
+                                },
+                                {
+                                    "id": "kafka_manage"
                                 },
                                 {
                                     "id": "kafka_scale_up"
@@ -14395,6 +16720,9 @@
                                     "id": "hdfs_enable_disable"
                                 },
                                 {
+                                    "id": "hdfs_manage"
+                                },
+                                {
                                     "id": "hdfs_scale_up"
                                 },
                                 {
@@ -14439,6 +16767,9 @@
                                 },
                                 {
                                     "id": "pulsar_enable_disable"
+                                },
+                                {
+                                    "id": "pulsar_manage"
                                 },
                                 {
                                     "id": "pulsar_scale_up"
@@ -14524,6 +16855,9 @@
                                     "id": "mongodb_source_access_view"
                                 },
                                 {
+                                    "id": "mongodb_access_entry_view"
+                                },
+                                {
                                     "id": "mongodb_apply"
                                 },
                                 {
@@ -14531,6 +16865,9 @@
                                 },
                                 {
                                     "id": "mongodb_webconsole"
+                                },
+                                {
+                                    "id": "mongodb_manage"
                                 },
                                 {
                                     "id": "mongodb_plugin_create_clb"
@@ -14639,6 +16976,9 @@
                                 },
                                 {
                                     "id": "mongodb_instance_deinstall"
+                                },
+                                {
+                                    "id": "mongodb_instance_fix_status"
                                 }
                             ]
                         },
@@ -14705,6 +17045,9 @@
                                     "id": "sqlserver_enable_disable"
                                 },
                                 {
+                                    "id": "sqlserver_manage"
+                                },
+                                {
                                     "id": "sqlserver_destroy"
                                 }
                             ]
@@ -14766,6 +17109,9 @@
                                 },
                                 {
                                     "id": "sqlserver_rollback"
+                                },
+                                {
+                                    "id": "sqlserver_data_export"
                                 }
                             ]
                         },
@@ -14827,6 +17173,9 @@
                                 },
                                 {
                                     "id": "oracle_destroy"
+                                },
+                                {
+                                    "id": "oracle_manage"
                                 }
                             ]
                         },
@@ -14853,6 +17202,209 @@
                         }
                     ],
                     "sub_groups": []
+                },
+                {
+                    "name": "ES",
+                    "name_en": "ES",
+                    "actions": [],
+                    "sub_groups": [
+                        {
+                            "name": "集群管理",
+                            "name_en": "集群管理",
+                            "actions": [
+                                {
+                                    "id": "es_manage"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "name": "K8s数据库",
+                    "name_en": "K8s数据库",
+                    "actions": [],
+                    "sub_groups": [
+                        {
+                            "name": "SurrealDB集群管理",
+                            "name_en": "SurrealDB集群管理",
+                            "actions": [
+                                {
+                                    "id": "k8s_surreal_apply"
+                                },
+                                {
+                                    "id": "k8s_surreal_view"
+                                },
+                                {
+                                    "id": "k8s_surreal_edit"
+                                },
+                                {
+                                    "id": "k8s_surreal_destroy"
+                                },
+                                {
+                                    "id": "k8s_surreal_enable_disable"
+                                },
+                                {
+                                    "id": "k8s_surreal_scale"
+                                },
+                                {
+                                    "id": "k8s_surreal_upgrade"
+                                },
+                                {
+                                    "id": "k8s_surreal_addon_manage"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "VictoriaMetrics集群管理",
+                            "name_en": "VictoriaMetrics集群管理",
+                            "actions": [
+                                {
+                                    "id": "k8s_vm_apply"
+                                },
+                                {
+                                    "id": "k8s_vm_view"
+                                },
+                                {
+                                    "id": "k8s_vm_edit"
+                                },
+                                {
+                                    "id": "k8s_vm_destroy"
+                                },
+                                {
+                                    "id": "k8s_vm_enable_disable"
+                                },
+                                {
+                                    "id": "k8s_vm_scale"
+                                },
+                                {
+                                    "id": "k8s_vm_upgrade"
+                                },
+                                {
+                                    "id": "k8s_vm_addon_manage"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "Risingwave集群管理",
+                            "name_en": "Risingwave集群管理",
+                            "actions": [
+                                {
+                                    "id": "k8s_rw_apply"
+                                },
+                                {
+                                    "id": "k8s_rw_view"
+                                },
+                                {
+                                    "id": "k8s_rw_edit"
+                                },
+                                {
+                                    "id": "k8s_rw_destroy"
+                                },
+                                {
+                                    "id": "k8s_rw_enable_disable"
+                                },
+                                {
+                                    "id": "k8s_rw_scale"
+                                },
+                                {
+                                    "id": "k8s_rw_upgrade"
+                                },
+                                {
+                                    "id": "k8s_rw_addon_manage"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "Milvus集群管理",
+                            "name_en": "Milvus集群管理",
+                            "actions": [
+                                {
+                                    "id": "k8s_mv_apply"
+                                },
+                                {
+                                    "id": "k8s_mv_view"
+                                },
+                                {
+                                    "id": "k8s_mv_edit"
+                                },
+                                {
+                                    "id": "k8s_mv_destroy"
+                                },
+                                {
+                                    "id": "k8s_mv_enable_disable"
+                                },
+                                {
+                                    "id": "k8s_mv_scale"
+                                },
+                                {
+                                    "id": "k8s_mv_upgrade"
+                                },
+                                {
+                                    "id": "k8s_mv_addon_manage"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "Qdrant集群管理",
+                            "name_en": "Qdrant集群管理",
+                            "actions": [
+                                {
+                                    "id": "k8s_qdrant_apply"
+                                },
+                                {
+                                    "id": "k8s_qdrant_view"
+                                },
+                                {
+                                    "id": "k8s_qdrant_edit"
+                                },
+                                {
+                                    "id": "k8s_qdrant_destroy"
+                                },
+                                {
+                                    "id": "k8s_qdrant_enable_disable"
+                                },
+                                {
+                                    "id": "k8s_qdrant_scale"
+                                },
+                                {
+                                    "id": "k8s_qdrant_upgrade"
+                                },
+                                {
+                                    "id": "k8s_qdrant_addon_manage"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "GreptimeDB集群管理",
+                            "name_en": "GreptimeDB集群管理",
+                            "actions": [
+                                {
+                                    "id": "k8s_greptimedb_apply"
+                                },
+                                {
+                                    "id": "k8s_greptimedb_view"
+                                },
+                                {
+                                    "id": "k8s_greptimedb_edit"
+                                },
+                                {
+                                    "id": "k8s_greptimedb_destroy"
+                                },
+                                {
+                                    "id": "k8s_greptimedb_enable_disable"
+                                },
+                                {
+                                    "id": "k8s_greptimedb_scale"
+                                },
+                                {
+                                    "id": "k8s_greptimedb_upgrade"
+                                },
+                                {
+                                    "id": "k8s_greptimedb_addon_manage"
+                                }
+                            ]
+                        }
+                    ]
                 },
                 {
                     "name": "Vm",
@@ -15375,6 +17927,9 @@
                             "id": "mongodb_source_access_view"
                         },
                         {
+                            "id": "mongodb_access_entry_view"
+                        },
+                        {
                             "id": "mongodb_apply"
                         },
                         {
@@ -15651,6 +18206,9 @@
                             "id": "tendbcluster_spider_upgrade"
                         },
                         {
+                            "id": "tendbcluster_migrate_upgrade"
+                        },
+                        {
                             "id": "tendbcluster_remote_upgrade"
                         },
                         {
@@ -15723,6 +18281,9 @@
                             "id": "tendbcluster_clb_unbind_domain"
                         },
                         {
+                            "id": "tendbcluster_tdbctl_upgrade"
+                        },
+                        {
                             "id": "sqlserver_import_sqlfile"
                         },
                         {
@@ -15769,6 +18330,9 @@
                         },
                         {
                             "id": "sqlserver_rollback"
+                        },
+                        {
+                            "id": "sqlserver_data_export"
                         },
                         {
                             "id": "redis_plugin_delete_clb"
@@ -15837,6 +18401,12 @@
                             "id": "redis_datacopy_check_repair"
                         },
                         {
+                            "id": "redis_shard_add"
+                        },
+                        {
+                            "id": "redis_shard_reduce"
+                        },
+                        {
                             "id": "redis_cluster_add_slave"
                         },
                         {
@@ -15862,6 +18432,12 @@
                         },
                         {
                             "id": "redis_single_ins_migrate"
+                        },
+                        {
+                            "id": "redis_role_check"
+                        },
+                        {
+                            "id": "redis_entry_check"
                         },
                         {
                             "id": "redis_rollback_exercise"
@@ -16048,6 +18624,9 @@
                         },
                         {
                             "id": "mongodb_instance_deinstall"
+                        },
+                        {
+                            "id": "mongodb_instance_fix_status"
                         },
                         {
                             "id": "vm_scale_up"
@@ -16647,6 +19226,10 @@
                                 "required": true
                             },
                             {
+                                "id": "mysql_manage",
+                                "required": true
+                            },
+                            {
                                 "id": "mysql_add_slave",
                                 "required": true
                             },
@@ -16931,6 +19514,10 @@
                                 "required": true
                             },
                             {
+                                "id": "tendbcluster_manage",
+                                "required": true
+                            },
+                            {
                                 "id": "tendbcluster_checksum",
                                 "required": true
                             },
@@ -16952,6 +19539,10 @@
                             },
                             {
                                 "id": "tendbcluster_spider_upgrade",
+                                "required": true
+                            },
+                            {
+                                "id": "tendbcluster_migrate_upgrade",
                                 "required": true
                             },
                             {
@@ -17049,6 +19640,10 @@
                             {
                                 "id": "tendbcluster_clb_unbind_domain",
                                 "required": true
+                            },
+                            {
+                                "id": "tendbcluster_tdbctl_upgrade",
+                                "required": true
                             }
                         ]
                     },
@@ -17122,6 +19717,10 @@
                             },
                             {
                                 "id": "redis_open_close",
+                                "required": true
+                            },
+                            {
+                                "id": "redis_manage",
                                 "required": true
                             },
                             {
@@ -17213,6 +19812,14 @@
                                 "required": true
                             },
                             {
+                                "id": "redis_shard_add",
+                                "required": true
+                            },
+                            {
+                                "id": "redis_shard_reduce",
+                                "required": true
+                            },
+                            {
                                 "id": "redis_cluster_add_slave",
                                 "required": true
                             },
@@ -17249,6 +19856,14 @@
                                 "required": true
                             },
                             {
+                                "id": "redis_role_check",
+                                "required": true
+                            },
+                            {
+                                "id": "redis_entry_check",
+                                "required": true
+                            },
+                            {
                                 "id": "redis_rollback_exercise",
                                 "required": true
                             }
@@ -17275,6 +19890,10 @@
                             },
                             {
                                 "id": "es_enable_disable",
+                                "required": true
+                            },
+                            {
+                                "id": "es_manage",
                                 "required": true
                             },
                             {
@@ -17384,6 +20003,10 @@
                                 "required": true
                             },
                             {
+                                "id": "doris_manage",
+                                "required": true
+                            },
+                            {
                                 "id": "doris_scale_up",
                                 "required": true
                             },
@@ -17426,6 +20049,10 @@
                             },
                             {
                                 "id": "kafka_enable_disable",
+                                "required": true
+                            },
+                            {
+                                "id": "kafka_manage",
                                 "required": true
                             },
                             {
@@ -17478,6 +20105,10 @@
                                 "required": true
                             },
                             {
+                                "id": "hdfs_manage",
+                                "required": true
+                            },
+                            {
                                 "id": "hdfs_scale_up",
                                 "required": true
                             },
@@ -17520,6 +20151,10 @@
                             },
                             {
                                 "id": "pulsar_enable_disable",
+                                "required": true
+                            },
+                            {
+                                "id": "pulsar_manage",
                                 "required": true
                             },
                             {
@@ -17605,6 +20240,10 @@
                                 "required": true
                             },
                             {
+                                "id": "mongodb_access_entry_view",
+                                "required": true
+                            },
+                            {
                                 "id": "mongodb_enable_disable",
                                 "required": true
                             },
@@ -17630,6 +20269,10 @@
                             },
                             {
                                 "id": "mongodb_full_backup",
+                                "required": true
+                            },
+                            {
+                                "id": "mongodb_manage",
                                 "required": true
                             },
                             {
@@ -17727,6 +20370,10 @@
                             {
                                 "id": "mongodb_instance_deinstall",
                                 "required": true
+                            },
+                            {
+                                "id": "mongodb_instance_fix_status",
+                                "required": true
                             }
                         ]
                     },
@@ -17764,6 +20411,10 @@
                             },
                             {
                                 "id": "sqlserver_enable_disable",
+                                "required": true
+                            },
+                            {
+                                "id": "sqlserver_manage",
                                 "required": true
                             },
                             {
@@ -17829,6 +20480,10 @@
                             {
                                 "id": "sqlserver_rollback",
                                 "required": true
+                            },
+                            {
+                                "id": "sqlserver_data_export",
+                                "required": true
                             }
                         ]
                     },
@@ -17866,6 +20521,10 @@
                             },
                             {
                                 "id": "oracle_destroy",
+                                "required": true
+                            },
+                            {
+                                "id": "oracle_manage",
                                 "required": true
                             },
                             {
@@ -17912,6 +20571,204 @@
                             },
                             {
                                 "id": "global_monitor_policy_start_stop",
+                                "required": true
+                            }
+                        ]
+                    },
+                    {
+                        "id": "k8s_surreal",
+                        "actions": [
+                            {
+                                "id": "k8s_surreal_view",
+                                "required": true
+                            },
+                            {
+                                "id": "k8s_surreal_edit",
+                                "required": true
+                            },
+                            {
+                                "id": "k8s_surreal_destroy",
+                                "required": true
+                            },
+                            {
+                                "id": "k8s_surreal_enable_disable",
+                                "required": true
+                            },
+                            {
+                                "id": "k8s_surreal_scale",
+                                "required": true
+                            },
+                            {
+                                "id": "k8s_surreal_upgrade",
+                                "required": true
+                            },
+                            {
+                                "id": "k8s_surreal_addon_manage",
+                                "required": true
+                            }
+                        ]
+                    },
+                    {
+                        "id": "k8s_vm",
+                        "actions": [
+                            {
+                                "id": "k8s_vm_view",
+                                "required": true
+                            },
+                            {
+                                "id": "k8s_vm_edit",
+                                "required": true
+                            },
+                            {
+                                "id": "k8s_vm_destroy",
+                                "required": true
+                            },
+                            {
+                                "id": "k8s_vm_enable_disable",
+                                "required": true
+                            },
+                            {
+                                "id": "k8s_vm_scale",
+                                "required": true
+                            },
+                            {
+                                "id": "k8s_vm_upgrade",
+                                "required": true
+                            },
+                            {
+                                "id": "k8s_vm_addon_manage",
+                                "required": true
+                            }
+                        ]
+                    },
+                    {
+                        "id": "k8s_rw",
+                        "actions": [
+                            {
+                                "id": "k8s_rw_view",
+                                "required": true
+                            },
+                            {
+                                "id": "k8s_rw_edit",
+                                "required": true
+                            },
+                            {
+                                "id": "k8s_rw_destroy",
+                                "required": true
+                            },
+                            {
+                                "id": "k8s_rw_enable_disable",
+                                "required": true
+                            },
+                            {
+                                "id": "k8s_rw_scale",
+                                "required": true
+                            },
+                            {
+                                "id": "k8s_rw_upgrade",
+                                "required": true
+                            },
+                            {
+                                "id": "k8s_rw_addon_manage",
+                                "required": true
+                            }
+                        ]
+                    },
+                    {
+                        "id": "k8s_mv",
+                        "actions": [
+                            {
+                                "id": "k8s_mv_view",
+                                "required": true
+                            },
+                            {
+                                "id": "k8s_mv_edit",
+                                "required": true
+                            },
+                            {
+                                "id": "k8s_mv_destroy",
+                                "required": true
+                            },
+                            {
+                                "id": "k8s_mv_enable_disable",
+                                "required": true
+                            },
+                            {
+                                "id": "k8s_mv_scale",
+                                "required": true
+                            },
+                            {
+                                "id": "k8s_mv_upgrade",
+                                "required": true
+                            },
+                            {
+                                "id": "k8s_mv_addon_manage",
+                                "required": true
+                            }
+                        ]
+                    },
+                    {
+                        "id": "k8s_qdrant",
+                        "actions": [
+                            {
+                                "id": "k8s_qdrant_view",
+                                "required": true
+                            },
+                            {
+                                "id": "k8s_qdrant_edit",
+                                "required": true
+                            },
+                            {
+                                "id": "k8s_qdrant_destroy",
+                                "required": true
+                            },
+                            {
+                                "id": "k8s_qdrant_enable_disable",
+                                "required": true
+                            },
+                            {
+                                "id": "k8s_qdrant_scale",
+                                "required": true
+                            },
+                            {
+                                "id": "k8s_qdrant_upgrade",
+                                "required": true
+                            },
+                            {
+                                "id": "k8s_qdrant_addon_manage",
+                                "required": true
+                            }
+                        ]
+                    },
+                    {
+                        "id": "k8s_greptimedb",
+                        "actions": [
+                            {
+                                "id": "k8s_greptimedb_view",
+                                "required": true
+                            },
+                            {
+                                "id": "k8s_greptimedb_edit",
+                                "required": true
+                            },
+                            {
+                                "id": "k8s_greptimedb_destroy",
+                                "required": true
+                            },
+                            {
+                                "id": "k8s_greptimedb_enable_disable",
+                                "required": true
+                            },
+                            {
+                                "id": "k8s_greptimedb_scale",
+                                "required": true
+                            },
+                            {
+                                "id": "k8s_greptimedb_upgrade",
+                                "required": true
+                            },
+                            {
+                                "id": "k8s_greptimedb_addon_manage",
                                 "required": true
                             }
                         ]

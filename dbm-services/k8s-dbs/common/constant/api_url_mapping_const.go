@@ -19,9 +19,10 @@ limitations under the License.
 
 package constant
 
-var APIURLs = initAPIURLs()
+// URLToAPIName 将 URL 路径映射到 API 名称常量
+var URLToAPIName = initURLToAPIName()
 
-func initAPIURLs() map[string]string {
+func initURLToAPIName() map[string]string {
 	return map[string]string{
 		"/v4/dbs/addon/install":   APIAddonInstall,
 		"/v4/dbs/addon/uninstall": APIAddonUninstall,
@@ -53,10 +54,10 @@ func initAPIURLs() map[string]string {
 	}
 }
 
-// GetAPIURL 根据 API 常量获取对应的 URL
-func GetAPIURL(apiConst string) string {
-	if url, exists := APIURLs[apiConst]; exists {
-		return url
+// GetAPIName 根据 URL 路径获取对应的 API 名称常量
+func GetAPIName(urlPath string) string {
+	if name, exists := URLToAPIName[urlPath]; exists {
+		return name
 	}
 	return ""
 }

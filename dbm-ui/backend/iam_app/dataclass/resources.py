@@ -527,6 +527,54 @@ class VmResourceMeta(ClusterResourceMeta):
 
 
 @dataclass
+class K8sSurrealResourceMeta(ClusterResourceMeta):
+    """k8s SurrealDB 集群 resource 属性定义"""
+
+    id: str = "k8s_surreal"
+    name: str = _("K8s SurrealDB集群")
+
+
+@dataclass
+class K8sVMResourceMeta(ClusterResourceMeta):
+    """k8s VictoriaMetrics 集群 resource 属性定义"""
+
+    id: str = "k8s_vm"
+    name: str = _("K8s VictoriaMetrics集群")
+
+
+@dataclass
+class K8sRWResourceMeta(ClusterResourceMeta):
+    """k8s Risingwave 集群 resource 属性定义"""
+
+    id: str = "k8s_rw"
+    name: str = _("K8s Risingwave集群")
+
+
+@dataclass
+class K8sMVResourceMeta(ClusterResourceMeta):
+    """k8s Milvus 集群 resource 属性定义"""
+
+    id: str = "k8s_mv"
+    name: str = _("K8s Milvus集群")
+
+
+@dataclass
+class K8sQdrantResourceMeta(ClusterResourceMeta):
+    """k8s Qdrant 集群 resource 属性定义"""
+
+    id: str = "k8s_qdrant"
+    name: str = _("K8s Qdrant集群")
+
+
+@dataclass
+class K8sGreptimedbResourceMeta(ClusterResourceMeta):
+    """k8s GreptimeDB 集群 resource 属性定义"""
+
+    id: str = "k8s_greptimedb"
+    name: str = _("K8s GreptimeDB集群")
+
+
+@dataclass
 class MonitorPolicyResourceMeta(ResourceMeta):
     """监控策略实例resource 属性定义"""
 
@@ -721,6 +769,12 @@ class ResourceEnum:
     MONGODB_ACCOUNT = MongoDBAccountResourceMeta()
     TENDBCLUSTER_ACCOUNT = TendbClusterAccountResourceMeta()
     VM = VmResourceMeta()
+    K8S_SURREAL = K8sSurrealResourceMeta()
+    K8S_VM = K8sVMResourceMeta()
+    K8S_RW = K8sRWResourceMeta()
+    K8S_MV = K8sMVResourceMeta()
+    K8S_QDRANT = K8sQdrantResourceMeta()
+    K8S_GREPTIMEDB = K8sGreptimedbResourceMeta()
 
     @classmethod
     def get_resource_by_id(cls, resource_id: Union[ResourceMeta, str]):
@@ -733,8 +787,21 @@ class ResourceEnum:
 
     @classmethod
     def cluster_type_to_resource_meta(cls, cluster_type):
-        """集群类型与资源的映射"""
-        db_type = ClusterType.cluster_type_to_db_type(cluster_type)
+        """集群类型与资源的映射。
+
+        命名规范：ResourceEnum 属性名须等于 cluster_type_value.upper()
+        例：cluster_type="k8s_surreal" → 查找属性 K8S_SURREAL
+        新增任何符合命名规范的集群类型时，此方法无需修改。
+        """
+        # 直接用 cluster_type 值转大写查属性（如 "k8s_surreal" → K8S_SURREAL）
+        attr_name = cluster_type.upper().replace("-", "_")
+        if hasattr(cls, attr_name):
+            return getattr(cls, attr_name)
+        # fallback：通过 db_type 间接查找（保留对非 K8s 集群的兼容）
+        try:
+            db_type = ClusterType.cluster_type_to_db_type(cluster_type)
+        except ValueError:
+            return None
         return getattr(cls, db_type.upper(), None)
 
     @classmethod
