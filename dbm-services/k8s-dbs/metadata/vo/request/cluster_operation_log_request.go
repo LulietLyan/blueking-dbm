@@ -31,6 +31,7 @@ type ClusterOperationLogsRequest struct {
 	NameSpace         string `json:"namespace" required:"true"`
 	RequestType       string `json:"requestType" required:"true"`
 	RequestParams     string `json:"requestParams" required:"true"`
+	TicketID          *uint64 `json:"ticketId"`
 	Description       string `json:"description" required:"true"`
 	commentity.BKAuth `json:",inline"`
 }
