@@ -84,7 +84,7 @@ func toJSON(v interface{}) []byte {
 
 func TestCheckIAMPermission_APINotInMapping(t *testing.T) {
 	checker := &mockIAMChecker{allowed: false}
-	resolver := &mockClusterTypeResolver{clusterType: "k8s_surrealdb"}
+	resolver := &mockClusterTypeResolver{clusterType: "k8s_surrealdb_ha"}
 
 	allowed, applyData, err := checkIAMPermission(checker, resolver, defaultBizValidator(), "unknown_api", toJSON(map[string]interface{}{}), "user1")
 
@@ -95,7 +95,7 @@ func TestCheckIAMPermission_APINotInMapping(t *testing.T) {
 
 func TestCheckIAMPermission_SkippedAPI_Passthrough(t *testing.T) {
 	checker := &mockIAMChecker{}
-	resolver := &mockClusterTypeResolver{clusterType: "k8s_surrealdb"}
+	resolver := &mockClusterTypeResolver{clusterType: "k8s_surrealdb_ha"}
 
 	// APIMetaAddonCategoryCreate 不在 APIToIAMAction 中，应跳过鉴权
 	allowed, _, err := checkIAMPermission(checker, resolver, defaultBizValidator(), constant.APIMetaAddonCategoryCreate, toJSON(map[string]interface{}{}), "user1")
@@ -119,7 +119,7 @@ func TestCheckIAMPermission_ResolverError(t *testing.T) {
 
 func TestCheckIAMPermission_CreateCluster_Allowed(t *testing.T) {
 	checker := &mockIAMChecker{allowed: true}
-	resolver := &mockClusterTypeResolver{clusterType: "k8s_surrealdb"}
+	resolver := &mockClusterTypeResolver{clusterType: "k8s_surrealdb_ha"}
 
 	allowed, applyData, err := checkIAMPermission(checker, resolver, defaultBizValidator(), constant.APIClusterCreate, toJSON(map[string]interface{}{
 		"bkBizId": 123,
@@ -132,7 +132,7 @@ func TestCheckIAMPermission_CreateCluster_Allowed(t *testing.T) {
 
 func TestCheckIAMPermission_CreateCluster_MissingBkBizId_Error(t *testing.T) {
 	checker := &mockIAMChecker{allowed: true}
-	resolver := &mockClusterTypeResolver{clusterType: "k8s_surrealdb"}
+	resolver := &mockClusterTypeResolver{clusterType: "k8s_surrealdb_ha"}
 
 	allowed, _, err := checkIAMPermission(checker, resolver, defaultBizValidator(), constant.APIClusterCreate, toJSON(map[string]interface{}{}), "user1")
 
@@ -143,7 +143,7 @@ func TestCheckIAMPermission_CreateCluster_MissingBkBizId_Error(t *testing.T) {
 
 func TestCheckIAMPermission_CreateCluster_ZeroBkBizId_Error(t *testing.T) {
 	checker := &mockIAMChecker{allowed: true}
-	resolver := &mockClusterTypeResolver{clusterType: "k8s_surrealdb"}
+	resolver := &mockClusterTypeResolver{clusterType: "k8s_surrealdb_ha"}
 
 	allowed, _, err := checkIAMPermission(checker, resolver, defaultBizValidator(), constant.APIClusterCreate, toJSON(map[string]interface{}{
 		"bkBizId": 0,
@@ -159,13 +159,13 @@ func TestCheckIAMPermission_DeleteCluster_NotAllowed_WithApplyData(t *testing.T)
 			SystemID:   "bk_dbm",
 			SystemName: "数据库管理",
 			Actions: []infresp.PermissionAction{
-				{ID: "k8s_surrealdb_destroy", Name: "K8s SurrealDB 下架"},
+				{ID: "k8s_surrealdb_destroy", Name: "K8s SurrealDB HA 下架"},
 			},
 		},
 		ApplyURL: "https://iam.example.com/apply",
 	}
 	checker := &mockIAMChecker{allowed: false, applyData: expectedData}
-	resolver := &mockClusterTypeResolver{clusterType: "k8s_surrealdb", dbmClusterID: 42}
+	resolver := &mockClusterTypeResolver{clusterType: "k8s_surrealdb_ha", dbmClusterID: 42}
 
 	allowed, applyData, err := checkIAMPermission(checker, resolver, defaultBizValidator(), constant.APIClusterDelete, toJSON(map[string]interface{}{
 		"clusterName": "cluster-1",
@@ -180,7 +180,7 @@ func TestCheckIAMPermission_DeleteCluster_NotAllowed_WithApplyData(t *testing.T)
 
 func TestCheckIAMPermission_DBMError(t *testing.T) {
 	checker := &mockIAMChecker{err: fmt.Errorf("DBM unavailable")}
-	resolver := &mockClusterTypeResolver{clusterType: "k8s_surrealdb", dbmClusterID: 42}
+	resolver := &mockClusterTypeResolver{clusterType: "k8s_surrealdb_ha", dbmClusterID: 42}
 
 	_, _, err := checkIAMPermission(checker, resolver, defaultBizValidator(), constant.APIClusterDelete, toJSON(map[string]interface{}{
 		"clusterName": "cluster-1",
@@ -215,7 +215,7 @@ func setupRouter(checker iamChecker, resolver ClusterTypeResolver, bv bizValidat
 }
 
 func defaultResolver() *mockClusterTypeResolver {
-	return &mockClusterTypeResolver{clusterType: "k8s_surrealdb", dbmClusterID: 42}
+	return &mockClusterTypeResolver{clusterType: "k8s_surrealdb_ha", dbmClusterID: 42}
 }
 
 func TestAPIAuthMiddleware_GETRequest_Passthrough(t *testing.T) {
@@ -290,7 +290,7 @@ func TestAPIAuthMiddleware_UserNotAllowed_PermissionDenied(t *testing.T) {
 			SystemID:   "bk_dbm",
 			SystemName: "数据库管理",
 			Actions: []infresp.PermissionAction{
-				{ID: "k8s_surrealdb_destroy", Name: "K8s SurrealDB 下架"},
+				{ID: "k8s_surrealdb_destroy", Name: "K8s SurrealDB HA 下架"},
 			},
 		},
 		ApplyURL: "https://iam.example.com/apply",
@@ -444,7 +444,7 @@ func TestCheckIAMPermission_AddonInstall_UsesFixedActionID(t *testing.T) {
 		allowed:        true,
 		capturedAction: &capturedActionID,
 	}
-	resolver := &mockClusterTypeResolver{clusterType: "k8s_surrealdb"}
+	resolver := &mockClusterTypeResolver{clusterType: "k8s_surrealdb_ha"}
 
 	allowed, _, err := checkIAMPermission(checker, resolver, defaultBizValidator(), constant.APIAddonInstall, toJSON(map[string]interface{}{}), "user1")
 

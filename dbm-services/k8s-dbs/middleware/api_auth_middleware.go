@@ -104,7 +104,7 @@ func apiAuthMiddlewareWithDeps(checker iamChecker, resolver ClusterTypeResolver,
 func checkIAMPermission(
 	checker iamChecker,
 	resolver ClusterTypeResolver,
-	bv bizValidator,
+	_ bizValidator, // todo 移除业务校验
 	apiName string,
 	rawJSON []byte,
 	userName string,
@@ -139,12 +139,12 @@ func checkIAMPermission(
 		if bizID <= 0 {
 			return false, nil, newResolverError("bkBizId 缺失或无效")
 		}
-		// 校验 bizID 在 bk-base 业务列表中是否存在，避免非法 bizID 导致 IAM 鉴权永久失败
-		if valid, bizErr := bv.IsValidBizID(uint64(bizID)); bizErr != nil {
-			return false, nil, newResolverError("业务 ID 校验异常: %v", bizErr)
-		} else if !valid {
-			return false, nil, newResolverError("业务 ID %d 不存在或无效", bizID)
-		}
+		// // 校验 bizID 在 bk-base 业务列表中是否存在，避免非法 bizID 导致 IAM 鉴权永久失败
+		// if valid, bizErr := bv.IsValidBizID(uint64(bizID)); bizErr != nil {
+		// 	return false, nil, newResolverError("业务 ID 校验异常: %v", bizErr)
+		// } else if !valid {
+		// 	return false, nil, newResolverError("业务 ID %d 不存在或无效", bizID)
+		// }
 		bkBizID = int(bizID)
 		resourceID = ""
 	} else {
