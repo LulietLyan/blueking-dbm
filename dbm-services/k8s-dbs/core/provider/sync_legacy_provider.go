@@ -59,6 +59,14 @@ type SyncFilteredRequest struct {
 	ClusterNames   []string `json:"clusterNames" binding:"max=50"`
 }
 
+// UpdateDbmClusterIDRequest 外部系统传入 dbm_cluster_id 更新请求
+type UpdateDbmClusterIDRequest struct {
+	K8sClusterName string `json:"k8sClusterName" binding:"required"`
+	Namespace      string `json:"namespace" binding:"required"`
+	ClusterName    string `json:"clusterName" binding:"required"`
+	DbmClusterID   uint64 `json:"dbmClusterId" binding:"required"`
+}
+
 // SyncLegacyProvider 存量集群同步 Provider
 type SyncLegacyProvider struct {
 	clusterMetaProvider metaprovider.K8sCrdClusterProvider
@@ -207,4 +215,38 @@ func (s *SyncLegacyProvider) syncOneCluster(cluster *metaentity.K8sCrdClusterEnt
 	)
 
 	return detail
+}
+
+// UpdateDbmClusterID 由外部系统传入 dbm_cluster_id 更新到 tb_k8s_crd_cluster 表
+func (s *SyncLegacyProvider) UpdateDbmClusterID(req *UpdateDbmClusterIDRequest) error {
+	// 根据 k8sClusterName 查找 k8s 集群配置，获取 k8sClusterConfigID
+	configEntity, err := s.configProvider.FindConfigByName(req.K8sClusterName)
+	if err != nil {
+		return fmt.Errorf("查询 K8s 集群配置失败 (k8sClusterName=%s): %w", req.K8sClusterName, err)
+	}
+	if configEntity == nil {
+		return fmt.Errorf("K8s 集群 %q 不存在", req.K8sClusterName)
+	}
+
+	// 根据 k8sClusterConfigID + namespace + clusterName 查找集群记录
+	clusterEntity, err := s.clusterMetaProvider.FindByParams(&metaentity.ClusterQueryParams{
+		K8sClusterConfigID: configEntity.ID,
+		ClusterName:        req.ClusterName,
+		Namespace:          req.Namespace,
+	})
+	if err != nil {
+		return fmt.Errorf("查询集群元数据失败 (clusterName=%s, namespace=%s): %w",
+			req.ClusterName, req.Namespace, err)
+	}
+	if clusterEntity == nil {
+		return fmt.Errorf("集群 %s (namespace=%s) 不存在", req.ClusterName, req.Namespace)
+	}
+
+	// 更新 dbm_cluster_id
+	clusterEntity.DbmClusterID = req.DbmClusterID
+	if _, err := s.clusterMetaProvider.UpdateCluster(clusterEntity); err != nil {
+		return fmt.Errorf("更新集群 %s 的 dbm_cluster_id 失败: %w", req.ClusterName, err)
+	}
+
+	return nil
 }

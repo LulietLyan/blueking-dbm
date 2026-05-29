@@ -84,3 +84,20 @@ func (c *SyncLegacyController) SyncFilteredClusters(ctx *gin.Context) {
 
 	api.SuccessResponse(ctx, result, "按条件同步集群完成")
 }
+
+// UpdateDbmClusterID 外部系统传入 dbm_cluster_id 更新集群元数据
+func (c *SyncLegacyController) UpdateDbmClusterID(ctx *gin.Context) {
+	var req provider.UpdateDbmClusterIDRequest
+	if err := ctx.ShouldBindJSON(&req); err != nil {
+		api.HandleValidationError(ctx, err, &req)
+		return
+	}
+
+	if err := c.syncLegacyProvider.UpdateDbmClusterID(&req); err != nil {
+		slog.Error("更新 dbm_cluster_id 失败", "error", err)
+		api.ErrorResponse(ctx, dbserrors.NewK8sDbsError(dbserrors.UpdateMetaDataError, err))
+		return
+	}
+
+	api.SuccessResponse(ctx, nil, "更新 dbm_cluster_id 成功")
+}
