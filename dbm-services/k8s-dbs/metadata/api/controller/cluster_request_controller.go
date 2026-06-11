@@ -79,15 +79,27 @@ func (k *ClusterRequestRecordController) buildListParams(ctx *gin.Context) (
 	*metaentity.ClusterRequestQueryParams,
 	error,
 ) {
+	var startTime, endTime time.Time
+	var err error
+
 	startTimeStr := ctx.Query("startTime")
-	startTime, err := time.Parse(time.DateTime, startTimeStr)
-	if err != nil {
-		return nil, errors.NewK8sDbsError(errors.ParameterValueError, err)
+	if startTimeStr != "" {
+		startTime, err = time.Parse(time.DateTime, startTimeStr)
+		if err != nil {
+			return nil, errors.NewK8sDbsError(errors.ParameterValueError, err)
+		}
 	}
 	endTimeStr := ctx.Query("endTime")
-	endTime, err := time.Parse(time.DateTime, endTimeStr)
-	if err != nil {
-		return nil, errors.NewK8sDbsError(errors.ParameterValueError, err)
+	if endTimeStr != "" {
+		endTime, err = time.Parse(time.DateTime, endTimeStr)
+		if err != nil {
+			return nil, errors.NewK8sDbsError(errors.ParameterValueError, err)
+		}
+	}
+	// 如果 startTime 或 endTime 为空，则默认查询最近三天的数据
+	if startTimeStr == "" || endTimeStr == "" {
+		endTime = time.Now()
+		startTime = endTime.AddDate(0, 0, -3)
 	}
 	requestPrams := metaentity.ClusterRequestQueryParams{
 		ClusterNames:   ctx.QueryArray("clusterName"),
