@@ -31,6 +31,7 @@ const (
 	APIGroupUnknown    = "unknown"
 )
 
+// system api
 const (
 	APIHealth = "v4_dbs_health"
 )

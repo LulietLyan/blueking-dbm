@@ -17,6 +17,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 */
 
+// Package controller 自动补充的包注释
 package controller
 
 import (

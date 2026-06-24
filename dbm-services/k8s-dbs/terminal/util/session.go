@@ -17,6 +17,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 */
 
+// Package util 自动补充的包注释
 package util
 
 import (
@@ -24,6 +25,7 @@ import (
 	"strings"
 )
 
+// 终端会话默认常量
 const (
 	DefaultCwd = "/"
 	CwdMarker  = "<<<CWD_MARKER>>>"

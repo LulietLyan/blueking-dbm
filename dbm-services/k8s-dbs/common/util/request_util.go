@@ -195,8 +195,9 @@ func GetClusterOpsStatus(opsRequestType string, opsRequestStatus string, cluster
 	return clusterStatus
 }
 
+// 集群操作类型常量
 const (
-	// 操作类型
+	// Start 启动操作
 	Start             = "Start"
 	Stop              = "Stop"
 	Restart           = "Restart"
@@ -206,12 +207,12 @@ const (
 	Upgrade           = "Upgrade"
 	Expose            = "Expose"
 
-	// 操作状态
+	// Pending 操作待执行状态
 	Pending   = "Pending"
 	Createing = "Creating"
 	Running   = "Running"
 
-	// 集群操作状态
+	// Updating 集群处于更新状态
 	Updating = "Updating"
 	Stopping = "Stopping"
 )
