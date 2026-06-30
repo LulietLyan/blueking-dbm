@@ -21,6 +21,7 @@ from . import (
     pulsar,
     qdrantha,
     riak,
+    surrealdbha,
     sqlserverha,
     sqlserversingle,
     tendbha,

@@ -17,4 +17,4 @@ from backend.ticket.builders.common.base import SurrealDBTicketFlowBuilderPatchM
 
 class BaseSurrealDBTicketFlowBuilder(SurrealDBTicketFlowBuilderPatchMixin, TicketFlowBuilder):
     group = DBType.K8sSurrealdb.value
-    cluster_types = [ClusterType.K8sSurrealdbHa.value, ClusterType.K8sSurrealdbSingle.value]
+    cluster_types = [ClusterType.K8sSurrealdbHa.value]

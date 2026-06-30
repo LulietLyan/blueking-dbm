@@ -200,6 +200,7 @@ from backend.flow.views.qdrant_delete import DeleteK8sQdrantSceneApiView
 from backend.flow.views.qdrant_disable import DisableK8sQdrantSceneApiView
 from backend.flow.views.qdrant_enable import EnableK8sQdrantSceneApiView
 from backend.flow.views.qdrant_restart import RestartK8sQdrantSceneApiView
+from backend.flow.views.surrealdb_apply import InstallK8sSurrealdbSceneApiView
 from backend.flow.views.redis_cluster import (
     InstallPredixyClusterSceneApiView,
     InstallPredixyTendisPlusInsSceneApiView,
@@ -653,4 +654,6 @@ urlpatterns = [
     url(r"^scene/disable_k8s_qdrant$", DisableK8sQdrantSceneApiView.as_view()),
     url(r"^scene/delete_k8s_qdrant$", DeleteK8sQdrantSceneApiView.as_view()),
     url(r"^scene/restart_k8s_qdrant$", RestartK8sQdrantSceneApiView.as_view()),
+    # surrealdb
+    url(r"^scene/install_k8s_surrealdb$", InstallK8sSurrealdbSceneApiView.as_view()),
 ]
