@@ -31,21 +31,9 @@ K8S_CLUSTER_TYPES = [
     ClusterType.K8sGreptimedbHa,
 ]
 
-# 每种 K8s 存储类型下的基础操作后缀（不含 view/edit 与跨类型的 k8s_addon_manage）
+# 所有 K8s 存储类型的统一操作集（SurrealDB / Qdrant 与其余类型均使用相同集合）
+# 含 view/edit/apply/destroy/enable_disable/manage，不含 modify/start/stop/restart/pod_delete/scale/upgrade
 K8S_ACTION_SUFFIXES = [
-    "apply",
-    "modify",
-    "destroy",
-    "start",
-    "stop",
-    "restart",
-    "pod_delete",
-    "scale",
-    "upgrade",
-]
-
-# SurrealDB / Qdrant 的操作集（含 view/edit/enable_disable/manage，不含 modify/start/stop/restart/pod_delete/scale/upgrade）
-SURREALDB_QDRANT_SUFFIXES = [
     "view",
     "edit",
     "apply",
@@ -54,13 +42,13 @@ SURREALDB_QDRANT_SUFFIXES = [
     "manage",
 ]
 
-# 各 K8s 类型预期操作集
+# 各 K8s 类型预期操作集（全部统一为 6 个操作）
 K8S_TYPE_ACTIONS = {
-    "k8s_surrealdb": SURREALDB_QDRANT_SUFFIXES,
+    "k8s_surrealdb": K8S_ACTION_SUFFIXES,
     "k8s_victoriametrics": K8S_ACTION_SUFFIXES,
     "k8s_risingwave": K8S_ACTION_SUFFIXES,
     "k8s_milvus": K8S_ACTION_SUFFIXES,
-    "k8s_qdrant": SURREALDB_QDRANT_SUFFIXES,
+    "k8s_qdrant": K8S_ACTION_SUFFIXES,
     "k8s_greptimedb": K8S_ACTION_SUFFIXES,
 }
 
@@ -213,16 +201,16 @@ class TestK8sActionIds:
                 assert pattern.match(action_id), f"{action_id!r} does not match expected pattern"
 
     def test_k8s_actions_count(self):
-        """_all_actions 中以 k8s_ 开头的 action 为 49 个（surrealdb/qdrant 各 6 个，其余类型各 9 个，加 addon_manage）"""
+        """_all_actions 中以 k8s_ 开头的 action 为 37 个（6 个类型各 6 个，加 addon_manage）"""
         k8s_actions = [aid for aid in _all_actions if aid.startswith("k8s_")]
-        assert len(k8s_actions) == 49, f"Expected 49 K8s actions, got {len(k8s_actions)}: {k8s_actions}"
+        assert len(k8s_actions) == 37, f"Expected 37 K8s actions, got {len(k8s_actions)}: {k8s_actions}"
 
     @pytest.mark.parametrize(
         "cluster_type_prefix",
         list(K8S_TYPE_ACTIONS.keys()),
     )
-    def test_each_cluster_type_has_9_actions(self, cluster_type_prefix):
-        """每种 K8s 集群类型 action 数：多数 9 个（FULL_SUFFIXES），SurrealDB/Qdrant 使用不同操作集为 6 个"""
+    def test_each_cluster_type_has_6_actions(self, cluster_type_prefix):
+        """每种 K8s 集群类型 action 数均为 6 个（统一操作集 view/edit/apply/destroy/enable_disable/manage）"""
         matching = [aid for aid in _all_actions if aid.startswith(f"{cluster_type_prefix}_")]
         expected_suffixes = K8S_TYPE_ACTIONS[cluster_type_prefix]
         assert len(matching) == len(expected_suffixes), (
