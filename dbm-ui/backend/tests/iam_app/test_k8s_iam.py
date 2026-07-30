@@ -32,17 +32,21 @@ K8S_CLUSTER_TYPES = [
 ]
 
 # 每种 K8s 存储类型下的操作后缀（与 ActionMeta 中 id 一致，不含跨类型的 k8s_addon_manage）
+# 6 种 K8s 类型（SurrealDB / VictoriaMetrics / Risingwave / Milvus / Qdrant / GreptimeDB）
+# 均统一为 6 动作模式：view / edit / manage / apply / enable_disable / destroy
 K8S_ACTION_SUFFIXES = [
+    "view",
+    "edit",
+    "manage",
     "apply",
-    "modify",
+    "enable",
     "destroy",
-    "start",
-    "stop",
-    "restart",
-    "pod_delete",
-    "scale",
-    "upgrade",
 ]
+
+# 关联业务资源（BUSINESS）的动作后缀：查看/编辑/管理/部署
+K8S_BUSINESS_SUFFIXES = ["view", "edit", "manage", "apply"]
+# 关联对应 K8s 集群资源（如 k8s_victoriametrics）的动作后缀：启用禁用/删除
+K8S_CLUSTER_RESOURCE_SUFFIXES = ["enable", "destroy"]
 
 
 class TestK8sClusterTypeEnum:
@@ -199,9 +203,9 @@ class TestK8sActionIds:
                 assert pattern.match(action_id), f"{action_id!r} does not match expected pattern"
 
     def test_k8s_actions_count(self):
-        """_all_actions 中以 k8s_ 开头的 action 为 6×9 + addon_manage 共 55 个"""
+        """_all_actions 中以 k8s_ 开头的 action 为 6×6 + addon_manage 共 37 个"""
         k8s_actions = [aid for aid in _all_actions if aid.startswith("k8s_")]
-        assert len(k8s_actions) == 55, f"Expected 55 K8s actions, got {len(k8s_actions)}: {k8s_actions}"
+        assert len(k8s_actions) == 37, f"Expected 37 K8s actions, got {len(k8s_actions)}: {k8s_actions}"
 
     @pytest.mark.parametrize(
         "cluster_type_prefix",
@@ -214,27 +218,27 @@ class TestK8sActionIds:
             "k8s_greptimedb",
         ],
     )
-    def test_each_cluster_type_has_9_actions(self, cluster_type_prefix):
-        """每种 K8s 集群类型恰好有 9 个 action"""
+    def test_each_cluster_type_has_6_actions(self, cluster_type_prefix):
+        """每种 K8s 集群类型恰好有 6 个 action（view/edit/manage/apply/enable_disable/destroy）"""
         matching = [aid for aid in _all_actions if aid.startswith(f"{cluster_type_prefix}_")]
-        assert len(matching) == 9, f"{cluster_type_prefix} should have 9 actions, got {len(matching)}: {matching}"
+        assert len(matching) == 6, f"{cluster_type_prefix} should have 6 actions, got {len(matching)}: {matching}"
 
-    def test_apply_actions_have_business_resource(self):
-        """apply 类 action 的 related_resource_types 包含 BUSINESS"""
+    def test_business_actions_have_business_resource(self):
+        """view/edit/manage/apply 类 action 的 related_resource_types 包含 BUSINESS"""
         for prefix in self.K8S_TYPE_PREFIXES:
-            action_id = f"{prefix}_apply"
-            action = _all_actions[action_id]
-            resource_ids = [rt.id for rt in action.related_resource_types]
-            assert (
-                ResourceEnum.BUSINESS.id in resource_ids
-            ), f"{action_id} should relate to BUSINESS resource, got {resource_ids}"
+            for suffix in K8S_BUSINESS_SUFFIXES:
+                action_id = f"{prefix}_{suffix}"
+                action = _all_actions[action_id]
+                resource_ids = [rt.id for rt in action.related_resource_types]
+                assert (
+                    ResourceEnum.BUSINESS.id in resource_ids
+                ), f"{action_id} should relate to BUSINESS resource, got {resource_ids}"
 
-    def test_non_apply_actions_have_cluster_resource(self):
-        """非 apply 类 action 的 related_resource_types 包含对应 K8s 集群资源"""
-        non_apply_suffixes = [s for s in K8S_ACTION_SUFFIXES if s != "apply"]
+    def test_cluster_resource_actions_have_cluster_resource(self):
+        """enable_disable/destroy 类 action 的 related_resource_types 包含对应 K8s 集群资源"""
         for prefix in self.K8S_TYPE_PREFIXES:
             expected_resource_id = prefix  # e.g. "k8s_surrealdb"
-            for suffix in non_apply_suffixes:
+            for suffix in K8S_CLUSTER_RESOURCE_SUFFIXES:
                 action_id = f"{prefix}_{suffix}"
                 action = _all_actions[action_id]
                 resource_ids = [rt.id for rt in action.related_resource_types]
