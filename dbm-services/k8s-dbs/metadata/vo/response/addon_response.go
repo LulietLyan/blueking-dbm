@@ -25,6 +25,16 @@ import (
 	"log/slog"
 )
 
+// JSON 字段名称常量，用于自定义 MarshalJSON 中的 map key
+const (
+	jsonKeyAddonVersion = "addonVersion"
+	jsonKeyDescription  = "description"
+	jsonKeyCreatedBy    = "createdBy"
+	jsonKeyCreatedAt    = "createdAt"
+	jsonKeyUpdatedBy    = "updatedBy"
+	jsonKeyUpdatedAt    = "updatedAt"
+)
+
 // AddonResponse response vo 定义
 type AddonResponse struct {
 	ID                   uint64                 `json:"id"`
@@ -73,7 +83,7 @@ func (k AddonResponse) MarshalJSON() ([]byte, error) {
 		"addonName":            k.AddonName,
 		"addonCategory":        k.AddonCategory,
 		"addonType":            k.AddonType,
-		"addonVersion":         k.AddonVersion,
+		jsonKeyAddonVersion:    k.AddonVersion,
 		"recommendedVersion":   k.RecommendedVersion,
 		"supportedVersions":    supportedVersionsArray,
 		"recommendedAcVersion": k.RecommendedAcVersion,
@@ -81,11 +91,11 @@ func (k AddonResponse) MarshalJSON() ([]byte, error) {
 		"topologies":           topologiesArray,
 		"releases":             releasesArray,
 		"active":               k.Active,
-		"description":          k.Description,
-		"createdBy":            k.CreatedBy,
-		"createdAt":            k.CreatedAt,
-		"updatedBy":            k.UpdatedBy,
-		"updatedAt":            k.UpdatedAt,
+		jsonKeyDescription:     k.Description,
+		jsonKeyCreatedBy:       k.CreatedBy,
+		jsonKeyCreatedAt:       k.CreatedAt,
+		jsonKeyUpdatedBy:       k.UpdatedBy,
+		jsonKeyUpdatedAt:       k.UpdatedAt,
 	}
 	return json.Marshal(output)
 }
@@ -105,7 +115,7 @@ func (k AddonVersionResp) MarshalJSON() ([]byte, error) {
 		return nil, err
 	}
 	output := map[string]interface{}{
-		"addonVersion":      k.AddonVersion,
+		jsonKeyAddonVersion: k.AddonVersion,
 		"supportedVersions": supportedVersionsArray,
 	}
 	return json.Marshal(output)
