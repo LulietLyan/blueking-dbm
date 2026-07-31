@@ -20,9 +20,9 @@ if [ $? -ne 0 ]; then
     exit 1
 fi
 
+golangci-lint version
 # 3. 使用 golangci-lint 运行更全面的 lint 检查
 echo "🧹 运行 golangci-lint..."
-echo golangci-lint version
 golangci-lint run ./k8s-dbs/...
 if [ $? -ne 0 ]; then
     echo "❌ golangci-lint 检查失败"
