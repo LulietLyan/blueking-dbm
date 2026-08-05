@@ -658,11 +658,47 @@ func (c *ClusterProvider) DeleteCluster(ctx *commentity.DbsContext, request *cor
 			fmt.Errorf("删除集群 release 失败: %w", err))
 	}
 
+	// 删除对应集群日志
+	c.deleteClusterRequestRecords(request.K8sClusterName, request.ClusterName, request.Namespace)
+
 	if ctx.BkAdditional.ShouldAsyncToDBM() {
 		infrautil.AsyncClusterTeardown(clusterEntity, c.dbmAPIService)
 	}
 
 	return nil
+}
+
+// deleteClusterRequestRecords 分页删除指定集群的所有请求记录日志
+func (c *ClusterProvider) deleteClusterRequestRecords(k8sClusterName, clusterName, namespace string) {
+	const recordPageSize = 100
+	page := 1
+	for {
+		params := &metaentity.ClusterRequestQueryParams{
+			K8sClusterName: k8sClusterName,
+			ClusterNames:   []string{clusterName},
+			NameSpace:      namespace,
+		}
+		pagination := &commentity.Pagination{
+			Page:  page,
+			Limit: recordPageSize,
+		}
+		records, count, listErr := c.reqRecordProvider.ListRecords(params, pagination)
+		if listErr != nil {
+			slog.Warn("failed to list cluster request records for deletion",
+				"cluster", clusterName, "error", listErr)
+			break
+		}
+		for _, record := range records {
+			if _, delErr := c.reqRecordProvider.DeleteRequestRecordByID(record.ID); delErr != nil {
+				slog.Warn("failed to delete cluster request record",
+					"record_id", record.ID, "cluster", clusterName, "error", delErr)
+			}
+		}
+		if uint64(page*recordPageSize) >= count {
+			break
+		}
+		page++
+	}
 }
 
 // clearClusterRelateMeta 清理 cluster 关联的元数据信息
