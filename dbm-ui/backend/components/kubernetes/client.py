@@ -127,7 +127,7 @@ class _KubernetesApi(BaseApi):
         )
         self.write_back_cluster_id = self.generate_data_api(
             method="POST",
-            url="/v4/dbs/cluster/update_dbm_cluster_id",
+            url="/v4/dbs/metadata/cluster/update_dbm_cluster_id",
             description=_("回写集群ID"),
         )
         self.partial_update_cluster = self.generate_data_api(
