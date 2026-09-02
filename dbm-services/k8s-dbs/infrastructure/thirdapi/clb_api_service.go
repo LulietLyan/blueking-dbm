@@ -40,9 +40,12 @@ const getClbInfoPath = "/ops/get_clb"
 
 // ClbAPIService CLB API 服务，用于调用 bk-base 的 CLB 创建接口
 type ClbAPIService struct {
-	clbAPIURL      string // CLB 创建接口域名，来自环境变量 BKBASE_CLB_API_URL
-	username       string // 操作用户名，来自环境变量 BKBASE_CLB_USERNAME
-	backupUsername string // 备份操作用户名，来自环境变量 BKBASE_CLB_BACKUP_USERNAME
+	clbAPIURL        string // CLB 创建接口域名，来自环境变量 BKBASE_CLB_API_URL
+	username         string // 操作用户名，来自环境变量 BKBASE_CLB_USERNAME
+	backupUsername   string // 备份操作用户名，来自环境变量 BKBASE_CLB_BACKUP_USERNAME
+	operationProduct string // 操作产品，来自环境变量 BKBASE_CLB_OPERATION_PRODUCT
+	firstLevelBiz    string // 一级业务，来自环境变量 BKBASE_CLB_FIRST_LEVEL_BIZ
+	secondLevelBiz   string // 二级业务，来自环境变量 BKBASE_CLB_SECOND_LEVEL_BIZ
 }
 
 var (
@@ -56,15 +59,30 @@ func InitClbAPIService() {
 		clbAPIURL := env.GetString("BKBASE_CLB_API_URL", "")
 		username := env.GetString("BKBASE_CLB_USERNAME", "")
 		backupUsername := env.GetString("BKBASE_CLB_BACKUP_USERNAME", "")
+		operationProduct := env.GetString("BKBASE_CLB_OPERATION_PRODUCT", "")
+		firstLevelBiz := env.GetString("BKBASE_CLB_FIRST_LEVEL_BIZ", "")
+		secondLevelBiz := env.GetString("BKBASE_CLB_SECOND_LEVEL_BIZ", "")
 
 		if clbAPIURL == "" {
 			slog.Warn("BKBASE_CLB_API_URL 未配置，CLB 创建功能将不可用")
 		}
+		if operationProduct == "" {
+			slog.Warn("BKBASE_CLB_OPERATION_PRODUCT 未配置，CLB 创建功能将不可用")
+		}
+		if firstLevelBiz == "" {
+			slog.Warn("BKBASE_CLB_FIRST_LEVEL_BIZ 未配置，CLB 创建功能将不可用")
+		}
+		if secondLevelBiz == "" {
+			slog.Warn("BKBASE_CLB_SECOND_LEVEL_BIZ 未配置，CLB 创建功能将不可用")
+		}
 
 		clbInstance = &ClbAPIService{
-			clbAPIURL:      clbAPIURL,
-			username:       username,
-			backupUsername: backupUsername,
+			clbAPIURL:        clbAPIURL,
+			username:         username,
+			backupUsername:   backupUsername,
+			operationProduct: operationProduct,
+			firstLevelBiz:    firstLevelBiz,
+			secondLevelBiz:   secondLevelBiz,
 		}
 		slog.Info("CLB API 服务初始化完成", "clbAPIURL", clbAPIURL)
 	})
@@ -87,16 +105,28 @@ func (c *ClbAPIService) CreateClb(request *infreq.CreateClbRequest) (string, err
 	if c.clbAPIURL == "" {
 		return "", fmt.Errorf("BKBASE_CLB_API_URL 未配置，无法创建 CLB")
 	}
+	if c.operationProduct == "" {
+		return "", fmt.Errorf("BKBASE_CLB_OPERATION_PRODUCT 未配置，无法创建 CLB")
+	}
+	if c.firstLevelBiz == "" {
+		return "", fmt.Errorf("BKBASE_CLB_FIRST_LEVEL_BIZ 未配置，无法创建 CLB")
+	}
+	if c.secondLevelBiz == "" {
+		return "", fmt.Errorf("BKBASE_CLB_SECOND_LEVEL_BIZ 未配置，无法创建 CLB")
+	}
 
 	url := c.buildURL(createClbPath)
 
 	reqData := map[string]interface{}{
-		"region":          request.Region,
-		"vpc_id":          request.VpcID,
-		"clb_name":        request.ClbName,
-		"clb_nums":        request.ClbNums,
-		"username":        c.username,
-		"backup_username": c.backupUsername,
+		"region":            request.Region,
+		"vpc_id":            request.VpcID,
+		"clb_name":          request.ClbName,
+		"clb_nums":          request.ClbNums,
+		"username":          c.username,
+		"backup_username":   c.backupUsername,
+		"operation_product": c.operationProduct,
+		"first_level_biz":   c.firstLevelBiz,
+		"second_level_biz":  c.secondLevelBiz,
 	}
 
 	resp, err := util.BaseHTTPClient.PostWithResponse(url, reqData, nil)
@@ -151,10 +181,13 @@ func (c *ClbAPIService) GetClb(request *infreq.GetClbRequest) (*infresp.GetClbAP
 	url := c.buildURL(getClbInfoPath)
 
 	reqData := map[string]interface{}{
-		"region":          request.Region,
-		"clb_ids":         request.ClbIDs,
-		"username":        c.username,
-		"backup_username": c.backupUsername,
+		"region":            request.Region,
+		"clb_ids":           request.ClbIDs,
+		"username":          c.username,
+		"backup_username":   c.backupUsername,
+		"operation_product": c.operationProduct,
+		"first_level_biz":   c.firstLevelBiz,
+		"second_level_biz":  c.secondLevelBiz,
 	}
 
 	resp, err := util.BaseHTTPClient.PostWithResponse(url, reqData, nil)
