@@ -1,6 +1,6 @@
 module k8s-dbs
 
-go 1.25.11
+go 1.26.0
 
 require (
 	github.com/apecloud/kbcli v0.9.3
