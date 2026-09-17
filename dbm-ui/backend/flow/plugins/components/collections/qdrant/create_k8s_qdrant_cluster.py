@@ -15,7 +15,7 @@ from typing import List
 from pipeline.component_framework.component import Component
 from pipeline.core.flow.activity import Service
 
-import backend.flow.utils.k8s_db.qdrant.qdrant_context_dataclass as flow_context
+import backend.flow.utils.qdrant.qdrant_context_dataclass as flow_context
 from backend.components import KubernetesApi
 from backend.flow.plugins.components.collections.common.base_service import BaseService
 
@@ -69,7 +69,7 @@ class CreateK8sQdrantClusterService(BaseService):
             "storageAddonVersion": global_data["major_version"],
             "addonClusterVersion": global_data["major_version"],
             "topoName": "cluster",
-            "terminationPolicy": "Delete",
+            "terminationPolicy": "DoNotTerminate",
             "bkBizId": global_data["bk_biz_id"],
             "bkBizName": global_data["bk_biz_name"],
             "bkAppAbbr": global_data["db_app_abbr"],
