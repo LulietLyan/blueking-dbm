@@ -23,17 +23,18 @@ package main
 import (
 	"context"
 	"errors"
+	"fmt"
 	_ "k8s-dbs/common/validator"
 	"k8s-dbs/core"
 	_ "k8s-dbs/core/checker/addonoperation"
 	"k8s-dbs/core/util"
 	dbsinformer "k8s-dbs/informers"
+	dbslogger "k8s-dbs/logger"
 	"k8s-dbs/router"
 	_ "k8s-dbs/router/core"
 	_ "k8s-dbs/router/dataweb"
 	_ "k8s-dbs/router/metadata"
 	_ "k8s-dbs/router/terminal"
-	"log"
 	"log/slog"
 	"net/http"
 	"os"
@@ -52,16 +53,32 @@ import (
 // 3. 启动 HTTP 服务并监听终止信号
 // 4. 在接收到终止信号时优雅关闭服务器
 func main() {
+	// 注意：main 内不放任何 defer，否则 os.Exit 会跳过 defer（gocritic: exitAfterDefer）。
+	// 日志 Sync 的 defer 放到 run() 内部，由其正常返回时触发。
+	if err := run(); err != nil {
+		slog.Error("Dbs server exited with error", "error", err)
+		os.Exit(1)
+	}
+	slog.Info("Dbs server stopped.")
+}
+
+// run 包含服务的实际初始化与运行逻辑，返回 error 由 main 统一处理退出码。
+// 所有需要 defer 的资源都放在这里，确保正常/异常返回时均能释放。
+func run() error {
+	zapLogger := dbslogger.InitLogger()
+	defer func() { _ = zapLogger.Sync() }()
+	dbslogger.InitSlog(zapLogger)
+
 	slog.Info("Dbs server starting...")
 	// 初始化核心配置
 	if err := core.Init(); err != nil {
-		log.Fatalf("Failed to initialize core: %v", err)
+		return fmt.Errorf("failed to initialize core: %w", err)
 	}
 	slog.Info("Finish initial configuration...")
 
 	engine := gin.Default()
-	// 注册中间件
-	middleHelper.RegisterMiddleWare(engine)
+	// 注册中间件（复用同一个 zap 实例，避免重复初始化）
+	middleHelper.RegisterMiddleWare(engine, zapLogger)
 
 	// 构建路由
 	router.BuildRouter(engine, util.Db.DbsGormDb)
@@ -74,8 +91,7 @@ func main() {
 
 	// 启动 server
 	startServer(engine, cancel)
-	slog.Info("Dbs server stopped.")
-
+	return nil
 }
 
 // startServer 启动 HTTP 服务并处理优雅关闭

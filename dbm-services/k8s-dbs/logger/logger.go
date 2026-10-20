@@ -24,9 +24,11 @@ import (
 	"fmt"
 	commutil "k8s-dbs/common/util"
 	"log"
+	"log/slog"
 	"os"
 
 	"go.uber.org/zap"
+	"go.uber.org/zap/exp/zapslog"
 	"go.uber.org/zap/zapcore"
 	"gopkg.in/natefinch/lumberjack.v2"
 
@@ -65,6 +67,7 @@ func InitLogger() *zap.Logger {
 		LevelKey:       "level",
 		NameKey:        "logger",
 		CallerKey:      "caller",
+		FunctionKey:    "func",
 		MessageKey:     "msg",
 		StacktraceKey:  "stacktrace",
 		LineEnding:     zapcore.DefaultLineEnding,
@@ -84,6 +87,16 @@ func InitLogger() *zap.Logger {
 	// 带调用者信息的 Logger
 	zapLogger := zap.New(core, zap.AddCaller())
 	return zapLogger
+}
+
+// InitSlog 使用 zap 作为底层，初始化全局 slog。
+func InitSlog(zapLogger *zap.Logger) {
+	handler := zapslog.NewHandler(
+		zapLogger.Core(),
+		zapslog.WithCaller(true),
+		zapslog.AddStacktraceAt(slog.LevelError),
+	)
+	slog.SetDefault(slog.New(handler))
 }
 
 // getLogLevel 根据环境变量获取日志级别

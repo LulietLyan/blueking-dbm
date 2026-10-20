@@ -24,18 +24,19 @@ import (
 	"dbm-services/common/go-pubpkg/apm/metric"
 	"dbm-services/common/go-pubpkg/apm/trace"
 	"io"
-	dbslogger "k8s-dbs/logger"
 	"log/slog"
 	"net/http"
 
 	"github.com/gin-gonic/gin"
 	"go.opentelemetry.io/contrib/instrumentation/github.com/gin-gonic/gin/otelgin"
+	"go.uber.org/zap"
 )
 
 // RegisterMiddleWare 注册 MiddleWave
-func RegisterMiddleWare(engine *gin.Engine) {
+// zapLogger 由调用方（main）传入，确保与全局 slog 使用同一个 zap 实例，避免重复初始化。
+func RegisterMiddleWare(engine *gin.Engine, zapLogger *zap.Logger) {
 	// 注册 logger 中间件
-	engine.Use(LogMiddleware(dbslogger.InitLogger()))
+	engine.Use(LogMiddleware(zapLogger))
 	slog.Info("Finish initial logger...")
 
 	// 注册 trace 中间件
