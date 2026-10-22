@@ -122,7 +122,7 @@ func TestResolve_Create_NestedStorageAddonType(t *testing.T) {
 	result, err := r.Resolve(constant.APIClusterCreate, []byte(`{"basicInfo":{"storageAddonType":"victoriametrics"}}`))
 
 	require.NoError(t, err)
-	assert.Equal(t, "k8s_victoriametrics_ha", result.ClusterType)
+	assert.Equal(t, "k8s_victoriametrics_cluster", result.ClusterType)
 	assert.Equal(t, "victoriametrics", result.AddonType)
 }
 
