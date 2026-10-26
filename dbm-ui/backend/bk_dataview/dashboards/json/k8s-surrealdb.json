@@ -1307,7 +1307,7 @@
                 },
                 {
                   "condition": "and",
-                  "key": "namespace",
+                  "key": "bk_monitor_namespace/bk_monitor_name",
                   "method": "eq",
                   "value": [
                     "${bk_monitor_namespace}"
@@ -1459,7 +1459,7 @@
                 },
                 {
                   "condition": "and",
-                  "key": "namespace",
+                  "key": "bk_monitor_namespace",
                   "method": "eq",
                   "value": [
                     "${bk_monitor_namespace}"
@@ -1662,7 +1662,7 @@
                 },
                 {
                   "condition": "and",
-                  "key": "namespace",
+                  "key": "bk_monitor_namespace",
                   "method": "eq",
                   "value": [
                     "${bk_monitor_namespace}"
@@ -1814,7 +1814,7 @@
                 },
                 {
                   "condition": "and",
-                  "key": "namespace",
+                  "key": "bk_monitor_namespace",
                   "method": "eq",
                   "value": [
                     "${bk_monitor_namespace}"
@@ -1985,7 +1985,7 @@
           ],
           "refId": "A",
           "showLastPoint": false,
-          "source": "avg by (persistentvolumeclaim) (bkmonitor:kubelet_volume_stats_capacity_bytes{bcs_cluster_id=\"${bcs_cluster_id}\",namespace=\"${bk_monitor_namespace}\",persistentvolumeclaim=~\"data-${cluster}-pd-.*\"})",
+          "source": "avg by (persistentvolumeclaim) (bkmonitor:kubelet_volume_stats_capacity_bytes{bcs_cluster_id=\"${bcs_cluster_id}\",bk_monitor_namespace=\"${bk_monitor_namespace}\",persistentvolumeclaim=~\"data-${cluster}-pd-.*\"})",
           "step": "",
           "type": "range"
         }
@@ -2169,7 +2169,7 @@
                 },
                 {
                   "condition": "and",
-                  "key": "namespace",
+                  "key": "bk_monitor_namespace",
                   "method": "eq",
                   "value": [
                     "${bk_monitor_namespace}"
@@ -2270,7 +2270,7 @@
             "h": 7,
             "w": 8,
             "x": 0,
-            "y": 11
+            "y": 3
           },
           "id": 7,
           "options": {
@@ -2457,7 +2457,7 @@
             "h": 7,
             "w": 8,
             "x": 8,
-            "y": 11
+            "y": 3
           },
           "id": 8,
           "options": {
@@ -2846,7 +2846,7 @@
             "h": 7,
             "w": 8,
             "x": 16,
-            "y": 11
+            "y": 3
           },
           "id": 9,
           "options": {
@@ -3041,7 +3041,7 @@
             "h": 7,
             "w": 8,
             "x": 0,
-            "y": 18
+            "y": 10
           },
           "id": 10,
           "options": {
@@ -3236,7 +3236,7 @@
             "h": 7,
             "w": 8,
             "x": 8,
-            "y": 18
+            "y": 10
           },
           "id": 11,
           "options": {
@@ -3425,7 +3425,7 @@
             "h": 7,
             "w": 8,
             "x": 16,
-            "y": 18
+            "y": 10
           },
           "id": 107,
           "options": {
@@ -3610,7 +3610,7 @@
             "h": 7,
             "w": 8,
             "x": 0,
-            "y": 12
+            "y": 4
           },
           "id": 12,
           "options": {
@@ -3772,7 +3772,7 @@
             "h": 7,
             "w": 8,
             "x": 8,
-            "y": 12
+            "y": 4
           },
           "id": 13,
           "options": {
@@ -4076,7 +4076,7 @@
             "h": 7,
             "w": 8,
             "x": 16,
-            "y": 12
+            "y": 4
           },
           "id": 14,
           "options": {
@@ -4245,7 +4245,7 @@
             "h": 7,
             "w": 12,
             "x": 0,
-            "y": 19
+            "y": 11
           },
           "id": 15,
           "options": {
@@ -4479,7 +4479,7 @@
             "h": 7,
             "w": 12,
             "x": 12,
-            "y": 19
+            "y": 11
           },
           "id": 16,
           "options": {
@@ -4900,7 +4900,7 @@
             "h": 7,
             "w": 8,
             "x": 0,
-            "y": 13
+            "y": 5
           },
           "id": 17,
           "options": {
@@ -5086,7 +5086,7 @@
             "h": 7,
             "w": 8,
             "x": 8,
-            "y": 13
+            "y": 5
           },
           "id": 18,
           "options": {
@@ -5281,7 +5281,7 @@
             "h": 7,
             "w": 8,
             "x": 16,
-            "y": 13
+            "y": 5
           },
           "id": 19,
           "options": {
@@ -6178,7 +6178,7 @@
           "uid": "${DS_蓝鲸监控_-_指标数据}"
         },
         "definition": "- Blueking Monitor - 维度",
-        "hide": 0,
+        "hide": 2,
         "includeAll": false,
         "label": "bcs_cluster_id",
         "multi": false,
@@ -6211,7 +6211,7 @@
           "uid": "${DS_蓝鲸监控_-_指标数据}"
         },
         "definition": "- Blueking Monitor - 维度",
-        "hide": 0,
+        "hide": 2,
         "includeAll": false,
         "label": "bk_monitor_namespace",
         "multi": false,
@@ -6244,7 +6244,7 @@
           "uid": "${DS_蓝鲸监控_-_指标数据}"
         },
         "definition": "- Blueking Monitor - 维度",
-        "hide": 0,
+        "hide": 2,
         "includeAll": false,
         "label": "cluster",
         "multi": false,
@@ -6345,7 +6345,7 @@
   "timepicker": {},
   "timezone": "",
   "title": "DBM(上云)-SurrealDB监控",
-  "version": 87,
+  "version": 88,
   "weekStart": "",
   "__inputs": [
     {
