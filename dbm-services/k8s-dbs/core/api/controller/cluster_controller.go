@@ -188,6 +188,16 @@ func (c *ClusterController) DescribeCluster(ctx *gin.Context) {
 		api.ErrorResponse(ctx, dbserrors.NewK8sDbsError(dbserrors.GetClusterStatusError, err))
 		return
 	}
+	// copier 无法将 resource.Quantity 转换为 *float64，此处手动将 storage 换算为 GB 数值
+	for i := range data.Spec.ComponentList {
+		if i >= len(clusterData.Spec.ComponentList) {
+			break
+		}
+		q := clusterData.Spec.ComponentList[i].Storage
+		if q.Sign() != 0 {
+			data.Spec.ComponentList[i].Storage = commutil.Float64Ptr(commutil.ConvertMemoryToGB(&q))
+		}
+	}
 	api.SuccessResponse(ctx, data, commconst.Success)
 }
 
