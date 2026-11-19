@@ -101,6 +101,7 @@ func (k *K8sClusterConfigController) GetRegionsByVisibility(ctx *gin.Context) {
 			regionMap[region.RegionCode] = &response.RegionResp{
 				RegionName:     region.RegionName,
 				RegionCode:     region.RegionCode,
+				BkCloudRegion:  region.RegionCode,
 				Provider:       region.Provider,
 				K8sClusterList: []response.K8sClusterResp{},
 			}

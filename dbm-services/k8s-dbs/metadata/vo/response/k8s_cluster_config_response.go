@@ -36,6 +36,7 @@ type K8sClusterConfigResponse struct {
 type RegionResp struct {
 	RegionName     string           `json:"regionName"`
 	RegionCode     string           `json:"regionCode"`
+	BkCloudRegion  string           `json:"bkCloudRegion"`
 	Provider       string           `json:"provider"`
 	K8sClusterList []K8sClusterResp `json:"k8sClusterList"`
 }
