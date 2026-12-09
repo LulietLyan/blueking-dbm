@@ -147,7 +147,6 @@ def ticket_flows_config(db):
         bk_biz_id=PLAT_BIZ_ID,
         group=DBType.MySQL.value,
         ticket_type=TicketType.MYSQL_SINGLE_APPLY,
-        editable=True,
         configs={"need_itsm": False, "need_manual_confirm": False},
         creator="admin",
         updater="admin",
@@ -417,7 +416,7 @@ class TestTicket:
         )
 
         result = base_ticket.get_terminate_reason()
-        assert "30" in result
+        assert "720" in result
         flow.delete()
 
     def test_get_terminate_reason_user_terminated(self, base_ticket):
@@ -571,6 +570,36 @@ class TestTicket:
         assert delivery_flow is not None
         assert delivery_flow.status == TicketFlowStatus.PENDING
         delivery_flow.delete()
+        related_ticket.delete()
+
+    @pytest.mark.parametrize("inner_status", [TicketFlowStatus.RUNNING, TicketFlowStatus.FAILED])
+    def test_add_related_ticket_done_while_flow_unfinished(self, base_ticket, inner_status):
+        """测试关联单据 - 单据仍有未结束流程时 done=True 降级为 PENDING，不劫持 current_flow"""
+        inner_flow = Flow.objects.create(
+            ticket=base_ticket,
+            flow_type=FlowType.INNER_FLOW,
+            status=inner_status,
+            details={},
+        )
+        related_ticket = Ticket.objects.create(
+            bk_biz_id=constant.BK_BIZ_ID,
+            ticket_type=TicketType.MYSQL_HA_APPLY,
+            status=TicketStatus.PENDING,
+            creator="admin",
+            updater="admin",
+            remark="关联单据",
+            details={},
+            group=DBType.MySQL.value,
+        )
+
+        base_ticket.add_related_ticket(related_ticket, done=True)
+
+        delivery_flow = Flow.objects.filter(ticket=base_ticket, flow_type=FlowType.DELIVERY).first()
+        assert delivery_flow.status == TicketFlowStatus.PENDING
+        assert base_ticket.current_flow().id == inner_flow.id
+        assert base_ticket.next_flow().id == delivery_flow.id
+        delivery_flow.delete()
+        inner_flow.delete()
         related_ticket.delete()
 
     def test_add_related_ticket_invalid_type(self, base_ticket):
@@ -746,7 +775,6 @@ class TestTicketFlowsConfig:
             bk_biz_id=constant.BK_BIZ_ID,
             group=DBType.MySQL.value,
             ticket_type=TicketType.MYSQL_SINGLE_APPLY,
-            editable=True,
             configs={"need_itsm": True, "need_manual_confirm": True},
             creator="admin",
             updater="admin",
@@ -771,7 +799,6 @@ class TestTicketFlowsConfig:
             ],
             group=DBType.MySQL.value,
             ticket_type=TicketType.MYSQL_SINGLE_APPLY,
-            editable=True,
             configs={"need_itsm": True, "need_manual_confirm": False},
             creator="admin",
             updater="admin",

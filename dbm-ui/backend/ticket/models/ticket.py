@@ -44,6 +44,7 @@ from backend.ticket.constants import (
     TicketType,
     TodoStatus,
 )
+from backend.ticket.flow_config import expire_days_to_hours
 from backend.utils.excel import ExcelHandler
 from backend.utils.time import calculate_cost_time
 
@@ -273,7 +274,12 @@ class Ticket(AuditedModel):
         flow = self.current_flow()
         # 系统终止
         if flow.err_code == FlowErrCode.SYSTEM_TERMINATED_ERROR:
-            return _("system已处理（备注: 超过{}天未处理自动终止）").format(flow.context[FlowContext.EXPIRE_TIME])
+            expire_hours = flow.context.get(FlowContext.EXPIRE_TIME_HOURS)
+            if expire_hours is None:
+                expire_hours = expire_days_to_hours(flow.context.get(FlowContext.EXPIRE_TIME))
+            if expire_hours is not None and expire_hours > 0:
+                return _("system已处理（备注: 超过{}小时未处理自动终止）").format(expire_hours)
+            return _("system已处理（备注: 系统自动终止）")
         # 用户终止，获取flow的备注
         remark = flow.context.get("remark", "")
         return _("{}已处理（人工终止，备注: {}）").format(self.updater, remark)
@@ -327,7 +333,7 @@ class Ticket(AuditedModel):
         将一个单据关联另一个单据
         :param related_ticket: 关联单据
         :param desc: 流程描述
-        :param done: 当前单据是否完成
+        :param done: 当前单据是否完成。若单据仍有运行中/失败的流程，会强制按未完成处理
         """
         # 将关联单据的ID转换为Ticket对象
         if isinstance(related_ticket, (str, int)):
@@ -336,7 +342,11 @@ class Ticket(AuditedModel):
             raise TypeError(_("关联单据类型错误，请保证类型为int,str或Ticket"))
         # 对原单据动态插入一个描述flow，关联这个回收单
         desc = desc or TicketType.get_choice_label(related_ticket.ticket_type)
-        # 如果当前单据未完成，则新建的flow状态需要时pending，否则会影响current_flow方法的判断
+        # 如果当前单据未完成，则新建的flow状态需要时pending，否则会影响current_flow方法的判断：
+        # 流程结束回调会把这个已完成的flow当作当前流程，导致主流程状态无法推进
+        if done and self.flows.filter(status__in=[TicketFlowStatus.RUNNING, TicketFlowStatus.FAILED]).exists():
+            logger.warning(_("单据{}仍有未结束的流程，关联单据{}的流程按未完成插入").format(self.id, related_ticket.id))
+            done = False
         flow_status = TicketFlowStatus.PENDING if not done else TicketFlowStatus.SUCCEEDED
         Flow.objects.create(
             ticket=self,
@@ -506,6 +516,7 @@ class TicketFlowsConfig(AuditedModel):
     cluster_tags = models.JSONField(_("集群标签列表"), default=list)
     group = models.CharField(_("单据分组类型"), choices=DBType.get_choices(), max_length=LEN_NORMAL)
     ticket_type = models.CharField(_("单据类型"), choices=TicketType.get_choices(), max_length=128)
+    # 兼容旧版本保留字段，本版本不再用于业务判断，下个版本再删除。
     editable = models.BooleanField(_("是否支持用户配置"), default=True)
     configs = models.JSONField(_("单据配置 eg: {'need_itsm': false, 'need_manual_confirm': false}"), default=dict)
     remark = models.CharField(_("备注"), max_length=LEN_L_LONG, default=None, null=True)

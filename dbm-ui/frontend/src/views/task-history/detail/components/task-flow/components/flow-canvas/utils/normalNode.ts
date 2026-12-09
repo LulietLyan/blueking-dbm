@@ -13,6 +13,8 @@
 
 import _ from 'lodash';
 
+import { useSystemEnviron } from '@stores';
+
 import { getNodeDisplayStatus, NODE_STATUS_META } from '@views/task-history/detail/utils';
 
 import { getCostTimeDisplay } from '@utils';
@@ -26,24 +28,25 @@ import FileImage from '@images/file.png';
 import forceFailImage from '@images/force-fail.png';
 import ForceRetryImage from '@images/force-retry.png';
 import ForceSkipWarningImage from '@images/force-skip-warning.png';
+import LoadingGif from '@images/loading.gif';
 import MinusImage from '@images/minus-fill.png';
 import PlusImage from '@images/plus-fill.png';
 import manualConfirmImage from '@images/querenjixu.png';
 import RetryImage from '@images/refresh-2.png';
 import SkipImage from '@images/skip.png';
 import SkipSignImage from '@images/skip-2.png';
-import PendingImage from '@images/sync-pending.png';
 import WaitTodoImage from '@images/wait-todo.png';
 
 import {
   Circle as GCircle,
   type DisplayObject,
   type Group,
+  HTML as GHTML,
   Image as GImage,
   Rect as GRect,
   Text as GText,
 } from '@antv/g';
-import { Rect, type RectStyleProps, type UpsertHooks } from '@antv/g6';
+import { Rect, type RectStyleProps } from '@antv/g6';
 
 import { type Node } from './layout';
 
@@ -54,7 +57,6 @@ export type FlowNodeAttributes = {
   finishedImageBackgroundColor: string;
   focusNodeVisibility: 'hidden' | 'visible';
   forceFailOptFill: string;
-  loadingImageBackgroundColor: string;
   manualOptFill: string;
   nodeBackgroundshadowColor: string;
   retryOptFill: string;
@@ -67,6 +69,9 @@ const LINE_WIDTH = 168;
 
 // 节点标题换行、耗时背景宽度都要测量文本，节点多时反复新建 canvas 开销明显，这里复用同一个上下文
 const textMeasureContext = document.createElement('canvas').getContext('2d')!;
+
+// 执行中状态图标的边长，与其他状态图标的底色圆（直径 18）一致，落在白底圆（直径 22）里
+const LOADING_GIF_SIZE = 18;
 
 // 2行的情况下，对文本进行填充调整
 function adjustLinesText(linesText: string[], keyword: string) {
@@ -257,11 +262,14 @@ export class NormalNode extends Rect {
 
     let y = 8;
 
+    // 搜索树按不区分大小写过滤，这里口径保持一致：先按小写找位置，再取出原文里实际命中的那一段。
     // 换行只按第一处命中调整，后面的命中留在第二段原文里，下面逐行高亮时一并处理
-    const keyIndex = searchKey ? name!.indexOf(searchKey) : -1;
+    const keyIndex = searchKey ? name!.toLowerCase().indexOf(searchKey.toLowerCase()) : -1;
+    const matchedText = keyIndex > -1 ? name!.slice(keyIndex, keyIndex + searchKey.length) : '';
+    const searchRegex = searchKey ? new RegExp(`(${_.escapeRegExp(searchKey)})`, 'i') : null;
     let lines = [name!];
     if (keyIndex > -1) {
-      lines = adjustLinesText([name!.slice(0, keyIndex), name!.slice(keyIndex + searchKey.length)], searchKey);
+      lines = adjustLinesText([name!.slice(0, keyIndex), name!.slice(keyIndex + searchKey.length)], matchedText);
     } else if (getTextWidth(name!) > LINE_WIDTH) {
       y = 16;
     }
@@ -284,9 +292,9 @@ export class NormalNode extends Rect {
 
     nodeTitleStyleList.forEach((nodeTitleStyle, index) => {
       const lineText = nodeTitleStyle.text;
-      if (searchKey && lineText.includes(searchKey)) {
-        // 每两段原文之间都补回关键字，一行里命中多处时才不会丢
-        const textList = lineText.split(searchKey).flatMap((text, i) => (i ? [searchKey, text] : [text]));
+      if (searchRegex && searchRegex.test(lineText)) {
+        // 带捕获组切分，命中的原文按原大小写留在结果里，一行里命中多处时才不会丢
+        const textList = lineText.split(new RegExp(searchRegex.source, 'gi'));
         textList.forEach((text, textIndex) => {
           if (!text) {
             return;
@@ -296,10 +304,10 @@ export class NormalNode extends Rect {
           if (textIndex > 0) {
             const formalTextWidth = getTextWidth(textList.slice(0, textIndex).join(''));
             style.x = style.x + formalTextWidth;
-            style.wordWrapWidth = LINE_WIDTH - formalTextWidth - getTextWidth(searchKey);
+            style.wordWrapWidth = LINE_WIDTH - formalTextWidth - getTextWidth(matchedText || searchKey);
             style.maxLines = 1;
           }
-          if (text === searchKey) {
+          if (text.toLowerCase() === searchKey.toLowerCase()) {
             style.fill = 'orange';
           }
           this.upsertShape(`nodeTitle_${index}_${textIndex}`, GText, style, container);
@@ -322,12 +330,14 @@ export class NormalNode extends Rect {
     const { retryable, skippable, status, todoId } = this.data;
     if (status === 'FAILED') {
       if (this.isSuperUserMode) {
+        // 专家模式下一排三个按钮，每个 68 宽、间距 4，整排收在卡片宽度内：
+        // 伸出卡片右边缘的话，会被下一列汇聚干线的竖线压住
         // 强制重试
         const forceRetryWraperStyle = {
           fill: '#F59500',
           height: 24,
           radius: 2,
-          width: 80,
+          width: 68,
           x: -width / 2 + 4,
           y: 30,
         };
@@ -339,7 +349,7 @@ export class NormalNode extends Rect {
           height: 12,
           src: ForceRetryImage,
           width: 12,
-          x: rwX + 5,
+          x: rwX + 4,
           y: rwY + 6,
         };
         this.upsertShape('forceRetryIcon', GImage, forceRetryIconStyle, container);
@@ -350,7 +360,7 @@ export class NormalNode extends Rect {
           fill: '#FFFFFF',
           fontSize: 12,
           text: t('强制重试'),
-          x: riX + 16,
+          x: riX + 15,
           y: riY + 14,
         };
         this.upsertShape('forceRetryText', GText, forceRetryTextStyle, container);
@@ -360,8 +370,8 @@ export class NormalNode extends Rect {
           fill: '#FDEED8',
           height: 24,
           radius: 2,
-          width: 80,
-          x: -width / 2 + 92,
+          width: 68,
+          x: -width / 2 + 76,
           y: 30,
         };
         this.upsertShape('forceSkipWraper', GRect, forceSkipWraperStyle, container);
@@ -457,8 +467,8 @@ export class NormalNode extends Rect {
           this.upsertShape('skipText', GText, skipTextStyle, container);
         }
       }
-      // ai日志分析
-      if (window.PROJECT_CONFIG.AI_LOG_ANALYSIS_OPEN) {
+      // ai日志分析，开关口径与节点详情一致
+      if (useSystemEnviron().urls.ENABLE_DBM_AI && window.PROJECT_CONFIG.AI_LOG_ANALYSIS_OPEN) {
         const aiLogAnalysisWraperStyleX = () => {
           const count = [retryable, skippable].filter(Boolean).length;
           return -width / 2 + 64 * count + 4;
@@ -467,8 +477,8 @@ export class NormalNode extends Rect {
           fill: attributes.aiLogOptFill,
           height: 24,
           radius: 2,
-          width: 76,
-          x: this.isSuperUserMode ? -width / 2 + 180 : aiLogAnalysisWraperStyleX(),
+          width: this.isSuperUserMode ? 68 : 76,
+          x: this.isSuperUserMode ? -width / 2 + 148 : aiLogAnalysisWraperStyleX(),
           y: 30,
         };
         this.upsertShape('aiLogAnalysisWraper', GRect, aiLogAnalysisWraperStyle, container);
@@ -729,35 +739,18 @@ export class NormalNode extends Rect {
 
     // 准备中与执行中共用这个分支
     if (this.isRunning || this.displayStatus === 'READY') {
-      // 绘制执行中loading
-      const loadingBackgroundStyle = {
-        cx: width / 2,
-        cy: -height / 2,
-        fill: attributes.loadingImageBackgroundColor,
-        r: 9,
-      };
-      this.upsertShape('rightTopLoadingImageBackground', GCircle, loadingBackgroundStyle, container);
+      // 画布渲染器绘制 gif 只取第一帧，不会动；用 HTML 图形把 <img> 叠在画布上，由浏览器播放。
+      // gif 自带蓝色圆底，不再单独画底色圆。pointerEvents 关掉，指针穿透到画布，
+      // 落在下层的白底圆上，状态提示照常触发
       const loadingImageStyle = {
-        height: 14,
-        src: PendingImage,
-        transformOrigin: 'center center',
-        width: 14,
-        x: width / 2 - 7,
-        y: -height / 2 - 7,
+        height: LOADING_GIF_SIZE,
+        innerHTML: `<img src="${LoadingGif}" width="${LOADING_GIF_SIZE}" height="${LOADING_GIF_SIZE}" style="display: block" />`,
+        pointerEvents: 'none' as const,
+        width: LOADING_GIF_SIZE,
+        x: width / 2 - LOADING_GIF_SIZE / 2,
+        y: -height / 2 - LOADING_GIF_SIZE / 2,
       };
-      // 挂在 afterCreate 上：只在图形新建时启动旋转，复用旧图形时动画还在，重挂会把角度归零。
-      // 不能改用节点的 onCreate，它只在节点元素创建时触发一次，
-      // 而失败重试回到执行中时这个图形是被 clearStaleShapes 收掉后重建的
-      this.upsertShape('rightTopLoadingImage', GImage, loadingImageStyle, container, {
-        afterCreate: (loadingImage) => {
-          loadingImage.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(-360deg)' }], {
-            direction: 'normal',
-            duration: 3000,
-            easing: 'linear',
-            iterations: Infinity,
-          });
-        },
-      });
+      this.upsertShape('rightTopLoadingImage', GHTML, loadingImageStyle, container);
       return;
     }
     if (this.displayStatus === 'SKIPPED') {
@@ -887,10 +880,9 @@ export class NormalNode extends Rect {
     Ctor: new (...args: any[]) => T,
     style: T['attributes'],
     container: Group,
-    hooks?: UpsertHooks,
   ) {
     this.drawnKeys.add(key);
     this.ownedKeys.add(key);
-    this.upsert(key, Ctor, style, container, hooks);
+    return this.upsert(key, Ctor, style, container);
   }
 }

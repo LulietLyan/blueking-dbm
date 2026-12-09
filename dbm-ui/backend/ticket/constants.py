@@ -276,6 +276,7 @@ class TicketType(StrStructuredEnum):
     MYSQL_HA_TRUNCATE_DATA = TicketEnumField("MYSQL_HA_TRUNCATE_DATA", _("MySQL 高可用清档"), _("数据处理"))
     MYSQL_HA_DB_TABLE_BACKUP = TicketEnumField("MYSQL_HA_DB_TABLE_BACKUP", _("MySQL 库表备份"), _("备份"), register_iam=True)
     MYSQL_DTS_CHECKSUM = TicketEnumField("MYSQL_DTS_CHECKSUM", _("MySQL DTS 数据校验"), _("数据处理"))
+    MYSQL_DTS_PRECHECK = TicketEnumField("MYSQL_DTS_PRECHECK", _("MySQL DTS 迁移预检查"), _("数据处理"))
     MYSQL_CHECKSUM = TicketEnumField("MYSQL_CHECKSUM", _("MySQL 数据校验修复"), _("数据处理"))
     MYSQL_CHECKSUM_CRON = TicketEnumField("MYSQL_CHECKSUM_CRON", _("MySQL 数据校验定时任务"))
     MYSQL_PARTITION = TicketEnumField("MYSQL_PARTITION", _("MySQL 分区"), _("分区管理"))
@@ -642,7 +643,11 @@ class TicketType(StrStructuredEnum):
     MONGODB_FULL_BACKUP = TicketEnumField("MONGODB_FULL_BACKUP", _("MongoDB 全库备份"), _("备份"), register_iam=True)
     MONGODB_BACKUP = TicketEnumField("MONGODB_BACKUP", _("MongoDB 库表备份"), _("备份"), register_iam=True)
     MONGODB_DATA_EXPORT = TicketEnumField("MONGODB_DATA_EXPORT", _("MongoDB 数据导出"), _("数据处理"))
+    MONGODB_DATA_MIGRATE = TicketEnumField("MONGODB_DATA_MIGRATE", _("MongoDB 数据迁移"), _("数据处理"))
+    MONGODB_DTS = TicketEnumField("MONGODB_DTS", _("MongoDB DTS 同步"), _("数据处理"))
+    MONGODB_DTS_CLEANUP = TicketEnumField("MONGODB_DTS_CLEANUP", _("MongoDB DTS 清理"), _("数据处理"))
     MONGODB_ADD_MONGOS = TicketEnumField("MONGODB_ADD_MONGOS", _("MongoDB 扩容接入层"), _("集群维护"))
+
     MONGODB_REDUCE_MONGOS = TicketEnumField("MONGODB_REDUCE_MONGOS", _("MongoDB 缩容接入层"), _("集群维护"))
     MONGODB_ADD_SHARD = TicketEnumField("MONGODB_ADD_SHARD", _("MongoDB 分片集群增加分片"), _("集群维护"))
     MONGODB_REDUCE_SHARD = TicketEnumField("MONGODB_REDUCE_SHARD", _("MongoDB 分片集群减少分片"), _("集群维护"))
@@ -825,6 +830,7 @@ class FlowContext(StrStructuredEnum):
 
     ACK = EnumField("ack", _("当前流程是否确认执行"))
     EXPIRE_TIME = EnumField("expire_time", _("超时时间"))
+    EXPIRE_TIME_HOURS = EnumField("expire_time_hours", _("超时小时数"))
     REMARK = EnumField("remark", _("流程备注"))
     MODIFY_SUMMARY = EnumField("modify_summary", _("改单说明摘要"))
     NEXT_FLOW = EnumField("next_flow", _("下一流程ID"))
@@ -1007,6 +1013,18 @@ class TicketExpireType(StrStructuredEnum):
     CONFIRM_MODIFY = EnumField("confirm_modify", _("待确认修改"))
 
 
+# 超时配置项展示名称，与单据状态名称保持一致。
+TICKET_EXPIRE_TYPE_DISPLAY = {
+    TicketExpireType.PAUSE: _("待执行"),
+    TicketExpireType.ITSM: _("待审批"),
+    TicketExpireType.CONFIRM_MODIFY: _("待确认修改"),
+    TicketExpireType.RESOURCE_REPLENISH: _("待补货"),
+    TicketExpireType.INNER_FLOW: _("已失败"),
+    TicketExpireType.FLOW_TODO: _("待继续"),
+    TicketExpireType.TIMER: _("定时中"),
+}
+
+
 # 【单据超时保护配置】
 TICKET_EXPIRE_DEFAULT_CONFIG = {
     TicketExpireType.ITSM: -1,
@@ -1021,9 +1039,9 @@ TICKET_EXPIRE_DEFAULT_CONFIG = {
 FLOW_TYPE__EXPIRE_TYPE_CONFIG = {
     FlowType.BK_ITSM: TicketExpireType.ITSM,
     FlowType.INNER_FLOW: TicketExpireType.INNER_FLOW,
-    FlowType.PAUSE: TicketExpireType.FLOW_TODO,
-    FlowType.RESOURCE_APPLY: TicketExpireType.FLOW_TODO,
-    FlowType.RESOURCE_BATCH_APPLY: TicketExpireType.FLOW_TODO,
+    FlowType.PAUSE: TicketExpireType.PAUSE,
+    FlowType.RESOURCE_APPLY: TicketExpireType.RESOURCE_REPLENISH,
+    FlowType.RESOURCE_BATCH_APPLY: TicketExpireType.RESOURCE_REPLENISH,
     FlowType.CONFIRM_MODIFY: TicketExpireType.CONFIRM_MODIFY,
 }
 
