@@ -31533,6 +31533,207 @@ msgstr "日志版本文件没找到，请联系管理员"
 msgid "日志详情获取成功"
 msgstr "日志详情获取成功"
 
+#: backend/components/kubernetes/client.py:180
+msgid "单次提交 vmstorage 水平扩容"
+msgstr "单次提交 vmstorage 水平扩容"
+
+#: backend/components/kubernetes/client.py:184
+msgid "单次提交 vmstorage 实例暴露"
+msgstr "单次提交 vmstorage 实例暴露"
+
+#: backend/components/kubernetes/client.py:188
+msgid "查询 OpsRequest 状态"
+msgstr "查询 OpsRequest 状态"
+
+#: backend/components/kubernetes/client.py:192
+msgid "查询 OpsRequest 详情"
+msgstr "查询 OpsRequest 详情"
+
+#: backend/flow/engine/bamboo/scene/k8s_vm/k8s_vmstorage_scale_out_flow.py:31
+msgid "检查 vmstorage 扩容条件"
+msgstr "检查 vmstorage 扩容条件"
+
+#: backend/flow/engine/bamboo/scene/k8s_vm/k8s_vmstorage_scale_out_flow.py:37
+msgid "提交 vmstorage 扩容"
+msgstr "提交 vmstorage 扩容"
+
+#: backend/flow/engine/bamboo/scene/k8s_vm/k8s_vmstorage_scale_out_flow.py:44
+msgid "等待 vmstorage 扩容及实例就绪"
+msgstr "等待 vmstorage 扩容及实例就绪"
+
+#: backend/flow/engine/bamboo/scene/k8s_vm/k8s_vmstorage_scale_out_flow.py:51
+msgid "同步扩容单据ID到DBS"
+msgstr "同步扩容单据ID到DBS"
+
+#: backend/flow/engine/bamboo/scene/k8s_vm/k8s_vmstorage_scale_out_flow.py:57
+msgid "重新暴露全部 vmstorage 实例"
+msgstr "重新暴露全部 vmstorage 实例"
+
+#: backend/flow/engine/bamboo/scene/k8s_vm/k8s_vmstorage_scale_out_flow.py:64
+msgid "等待 vmstorage 实例暴露完成"
+msgstr "等待 vmstorage 实例暴露完成"
+
+#: backend/flow/plugins/components/collections/k8s_vm/expose_k8s_vm_vmstorage_service.py:54
+msgid "扩容及 Pod 就绪验证尚未完成，禁止暴露实例"
+msgstr "扩容及 Pod 就绪验证尚未完成，禁止暴露实例"
+
+#: backend/flow/plugins/components/collections/k8s_vm/expose_k8s_vm_vmstorage_service.py:58
+msgid "暴露前 vmstorage 规格发生变化，请检查并发操作"
+msgstr "暴露前 vmstorage 规格发生变化，请检查并发操作"
+
+#: backend/flow/plugins/components/collections/k8s_vm/expose_k8s_vm_vmstorage_service.py:61
+msgid "暴露前 vmstorage Pod 集合发生变化"
+msgstr "暴露前 vmstorage Pod 集合发生变化"
+
+#: backend/flow/plugins/components/collections/k8s_vm/k8s_vmstorage_scale_out.py:31
+#, python-brace-format
+msgid "{stage} 已提交但未取得操作标识，请人工核对，禁止重复下发"
+msgstr "{stage} 已提交但未取得操作标识，请人工核对，禁止重复下发"
+
+#: backend/flow/plugins/components/collections/k8s_vm/k8s_vmstorage_scale_out.py:38
+msgid "响应缺少 opsRequestName"
+msgstr "响应缺少 opsRequestName"
+
+#: backend/flow/plugins/components/collections/k8s_vm/k8s_vmstorage_scale_out.py:42
+#, python-brace-format
+msgid "cluster_id={cluster_id} stage={stage} OpsRequest={name} 已提交"
+msgstr "cluster_id={cluster_id} stage={stage} OpsRequest={name} 已提交"
+
+#: backend/flow/plugins/components/collections/k8s_vm/k8s_vmstorage_scale_out.py:48
+#, python-brace-format
+msgid "{stage} 提交结果不确定，请人工核对 DBS，禁止重新启动扩容流程: {error}"
+msgstr "{stage} 提交结果不确定，请人工核对 DBS，禁止重新启动扩容流程: {error}"
+
+#: backend/flow/plugins/components/collections/k8s_vm/k8s_vmstorage_scale_out.py:62
+msgid "vmstorage 副本基线已变化，停止扩容，请检查并发运维"
+msgstr "vmstorage 副本基线已变化，停止扩容，请检查并发运维"
+
+#: backend/flow/plugins/components/collections/k8s_vm/prepare_k8s_vmstorage_scale_out.py:37
+msgid "集群未处于 Running 状态，请等待其他运维操作完成"
+msgstr "集群未处于 Running 状态，请等待其他运维操作完成"
+
+#: backend/flow/plugins/components/collections/k8s_vm/prepare_k8s_vmstorage_scale_out.py:44
+msgid "集群必须包含唯一的 vmstorage 组件"
+msgstr "集群必须包含唯一的 vmstorage 组件"
+
+#: backend/flow/plugins/components/collections/k8s_vm/prepare_k8s_vmstorage_scale_out.py:47
+msgid "vmstorage 副本数无效或实例端口与共享 CLB 冲突"
+msgstr "vmstorage 副本数无效或实例端口与共享 CLB 冲突"
+
+#: backend/flow/plugins/components/collections/k8s_vm/prepare_k8s_vmstorage_scale_out.py:68
+msgid "vmstorage Pod 数量与目标不符，请检查扩容进度或并发操作"
+msgstr "vmstorage Pod 数量与目标不符，请检查扩容进度或并发操作"
+
+#: backend/flow/plugins/components/collections/k8s_vm/prepare_k8s_vmstorage_scale_out.py:71
+msgid "vmstorage Pod 分页结果不完整"
+msgstr "vmstorage Pod 分页结果不完整"
+
+#: backend/flow/plugins/components/collections/k8s_vm/prepare_k8s_vmstorage_scale_out.py:75
+msgid "vmstorage Pod 名称不连续、重复或不属于目标集群，无法安全计算实例端口"
+msgstr "vmstorage Pod 名称不连续、重复或不属于目标集群，无法安全计算实例端口"
+
+#: backend/flow/plugins/components/collections/k8s_vm/prepare_k8s_vmstorage_scale_out.py:90
+msgid "目标副本数必须大于当前数量且不超过 480，避免与共享 CLB 的 8480/8481 端口冲突"
+msgstr "目标副本数必须大于当前数量且不超过 480，避免与共享 CLB 的 8480/8481 端口冲突"
+
+#: backend/flow/plugins/components/collections/k8s_vm/prepare_k8s_vmstorage_scale_out.py:95
+#, python-brace-format
+msgid "cluster_id={cluster_id} vmstorage {original_replicas} -> {target_replicas}，复用 CLB {clb_id}"
+msgstr "cluster_id={cluster_id} vmstorage {original_replicas} -> {target_replicas}，复用 CLB {clb_id}"
+
+#: backend/flow/plugins/components/collections/k8s_vm/wait_k8s_vmstorage_ops.py:49
+msgid "OpsRequest 身份与目标集群不符"
+msgstr "OpsRequest 身份与目标集群不符"
+
+#: backend/flow/plugins/components/collections/k8s_vm/wait_k8s_vmstorage_ops.py:59
+msgid "扩容 OpsRequest 与冻结的 vmstorage 扩容参数不符"
+msgstr "扩容 OpsRequest 与冻结的 vmstorage 扩容参数不符"
+
+#: backend/flow/plugins/components/collections/k8s_vm/wait_k8s_vmstorage_ops.py:69
+msgid "暴露 OpsRequest 未启用 vmstorage 实例服务"
+msgstr "暴露 OpsRequest 未启用 vmstorage 实例服务"
+
+#: backend/flow/plugins/components/collections/k8s_vm/wait_k8s_vmstorage_ops.py:73
+msgid "暴露 OpsRequest 未覆盖全部目标实例"
+msgstr "暴露 OpsRequest 未覆盖全部目标实例"
+
+#: backend/flow/plugins/components/collections/k8s_vm/wait_k8s_vmstorage_ops.py:79
+msgid "暴露 OpsRequest 的 Pod 集合不符或重复"
+msgstr "暴露 OpsRequest 的 Pod 集合不符或重复"
+
+#: backend/flow/plugins/components/collections/k8s_vm/wait_k8s_vmstorage_ops.py:96
+#, python-brace-format
+msgid "实例 {pod_name} 的暴露配置与共享 CLB/端口规则不符"
+msgstr "实例 {pod_name} 的暴露配置与共享 CLB/端口规则不符"
+
+#: backend/flow/plugins/components/collections/k8s_vm/wait_k8s_vmstorage_ops.py:102
+msgid "检查 vmstorage Pod 就绪"
+msgstr "检查 vmstorage Pod 就绪"
+
+#: backend/flow/plugins/components/collections/k8s_vm/wait_k8s_vmstorage_ops.py:115
+#, python-brace-format
+msgid "Pod {pod_name} 的身份校验失败"
+msgstr "Pod {pod_name} 的身份校验失败"
+
+#: backend/flow/plugins/components/collections/k8s_vm/wait_k8s_vmstorage_ops.py:142
+msgid "未知的 VM 运维阶段"
+msgstr "未知的 VM 运维阶段"
+
+#: backend/flow/plugins/components/collections/k8s_vm/wait_k8s_vmstorage_ops.py:146
+msgid "缺少 OpsRequest 标识，禁止通过重新提交恢复"
+msgstr "缺少 OpsRequest 标识，禁止通过重新提交恢复"
+
+#: backend/flow/plugins/components/collections/k8s_vm/wait_k8s_vmstorage_ops.py:152
+msgid "无法读取节点检查点，停止恢复以避免丢失完成依据"
+msgstr "无法读取节点检查点，停止恢复以避免丢失完成依据"
+
+#: backend/flow/plugins/components/collections/k8s_vm/wait_k8s_vmstorage_ops.py:155
+msgid "检查点与当前 OpsRequest 不一致"
+msgstr "检查点与当前 OpsRequest 不一致"
+
+#: backend/flow/plugins/components/collections/k8s_vm/wait_k8s_vmstorage_ops.py:178
+msgid "等待超时；请核对已记录的 OpsRequest，禁止重新提交扩容"
+msgstr "等待超时；请核对已记录的 OpsRequest，禁止重新提交扩容"
+
+#: backend/flow/plugins/components/collections/k8s_vm/wait_k8s_vmstorage_ops.py:197
+#, python-brace-format
+msgid "OpsRequest 进入失败终态 {phase}"
+msgstr "OpsRequest 进入失败终态 {phase}"
+
+#: backend/flow/plugins/components/collections/k8s_vm/wait_k8s_vmstorage_ops.py:226
+#, python-brace-format
+msgid ""
+"stage={stage} OpsRequest={ops_request_name} 查询/验收未完成 ({attempt}): {error}。"
+"操作对象若已被清理且无成功检查点，需人工核对"
+msgstr ""
+"stage={stage} OpsRequest={ops_request_name} 查询/验收未完成 ({attempt}): {error}。"
+"操作对象若已被清理且无成功检查点，需人工核对"
+
+#: backend/flow/plugins/components/collections/k8s_vm/wait_k8s_vmstorage_ops.py:240
+msgid "扩容后副本数与目标不符，请检查并发运维"
+msgstr "扩容后副本数与目标不符，请检查并发运维"
+
+#: backend/flow/plugins/components/collections/k8s_vm/wait_k8s_vmstorage_ops.py:246
+msgid "Pod 就绪检查超时，请重试查询节点"
+msgstr "Pod 就绪检查超时，请重试查询节点"
+
+#: backend/flow/plugins/components/collections/k8s_vm/wait_k8s_vmstorage_ops.py:252
+#, python-brace-format
+msgid "cluster_id={cluster_id} 当前批次仍有 vmstorage Pod 未就绪"
+msgstr "cluster_id={cluster_id} 当前批次仍有 vmstorage Pod 未就绪"
+
+#: backend/flow/plugins/components/collections/k8s_vm/wait_k8s_vmstorage_ops.py:257
+msgid "Pod 就绪检查期间实例集合发生变化"
+msgstr "Pod 就绪检查期间实例集合发生变化"
+
+#: backend/flow/views/k8s_vmstorage_scale_out.py:26
+msgid "真实 DBM 单据 ID；不传则独立运行"
+msgstr "真实 DBM 单据 ID；不传则独立运行"
+
+#: backend/ticket/constants.py:749
+msgid "VictoriaMetrics vmstorage 水平扩容"
+msgstr "VictoriaMetrics vmstorage 水平扩容"
+
 #~ msgid "必须在请求体中传入 url 参数"
 #~ msgstr "必须在请求体中传入 url 参数"
 
