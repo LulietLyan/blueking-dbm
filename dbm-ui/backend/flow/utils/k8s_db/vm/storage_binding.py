@@ -102,6 +102,7 @@ def _historical_nodes(nodes, summary, domain, bcs):
     pattern = re.compile(rf"{re.escape(component)}-[0-9]+{re.escape(suffix)}")
     result = {node for node in nodes if pattern.fullmatch(node)}
     # 历史 CLB 地址也可能在当前已改走 Headless Service 的集群中。
+    storage_entry_nodes = set(summary.get("storageEntryNodes") or [])
     for node in nodes:
         host, separator, port = node.rpartition(":")
         if (
@@ -111,6 +112,8 @@ def _historical_nodes(nodes, summary, domain, bcs):
             and port.isdecimal()
             and VMSTORAGE_NODE_START_PORT <= int(port) < VMINSERT_PORT
         ):
+            result.add(node)
+        if node in storage_entry_nodes:
             result.add(node)
     return result
 

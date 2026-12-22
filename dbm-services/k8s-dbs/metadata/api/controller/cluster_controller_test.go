@@ -8,6 +8,7 @@ import (
 	"k8s-dbs/metadata/vo/request"
 	"net/http"
 	"net/http/httptest"
+	"reflect"
 	"strings"
 	"testing"
 
@@ -115,7 +116,7 @@ func TestBatchGetVMStorageSummaries(t *testing.T) {
 				Data []entity.VMStorageSummary `json:"data"`
 			}
 			require.NoError(t, json.Unmarshal(w.Body.Bytes(), &result))
-			if tt.want == (entity.VMStorageSummary{}) {
+			if reflect.DeepEqual(tt.want, entity.VMStorageSummary{}) {
 				require.Equal(t, dbserrors.ParameterInvalidError, result.Code)
 				return
 			}

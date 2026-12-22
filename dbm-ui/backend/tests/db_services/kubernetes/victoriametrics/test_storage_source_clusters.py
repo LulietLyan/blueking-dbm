@@ -58,6 +58,7 @@ def summary(cluster, source="BCS-A", enabled=False):
         "namespace": "vm-test-10",
         "vmstorageReplicas": 2,
         "storageEntryEnabled": enabled,
+        "storageEntryNodes": [f"{cluster.immute_domain}:8000", f"{cluster.immute_domain}:8001"] if enabled else [],
     }
 
 

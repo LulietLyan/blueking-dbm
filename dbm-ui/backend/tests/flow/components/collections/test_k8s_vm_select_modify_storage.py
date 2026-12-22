@@ -226,6 +226,20 @@ def test_historical_ordinals_closed_entry_and_manual_addresses(vm):
     assert prepare(vm).target_config["storageNode"] == f"{MANUAL},{LOCAL},old.example.com:8481,other-{OLD},{NEW}"
 
 
+def test_historical_nodes_include_previous_domain_and_current_clb_address():
+    assert binding._historical_nodes(
+        ["remote.example.com:8000", "clb-vip.example.com:8000", MANUAL],
+        {
+            "clusterName": "remote",
+            "namespace": "vm-test",
+            "k8sClusterName": "B",
+            "storageEntryNodes": ["clb-vip.example.com:8000"],
+        },
+        "remote.example.com",
+        "A",
+    ) == {"remote.example.com:8000", "clb-vip.example.com:8000"}
+
+
 @pytest.mark.parametrize("ids", [[], None, True, [True], [0], [-1], [2**63], ["103"], [1.2], [QUERY], [999]])
 def test_invalid_targets(vm, ids):
     vm.params["storage_cluster_ids"] = ids
