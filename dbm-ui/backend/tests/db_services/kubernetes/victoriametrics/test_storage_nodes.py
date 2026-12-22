@@ -54,6 +54,7 @@ def dbs():
         "namespace": "vm-storage-10",
         "vmstorageReplicas": 2,
         "storageEntryEnabled": False,
+        "storageEntryNodes": ["vm.example.com:8000", "vm.example.com:8001"],
     }
     query = {
         "id": 102,
@@ -130,6 +131,30 @@ def test_existing_remote_query_and_deployment_resolve_same_nodes(dbs):
     assert existing == list_nodes(10, 1, k8s_cluster_name="BCS-B")
     assert existing["storage_nodes"] == ["vm.example.com:8000", "vm.example.com:8001"]
     assert list_nodes(10, 1, k8s_cluster_name="BCS-A")["access_mode"] == "in_cluster"
+
+
+def test_remote_query_uses_dbs_clb_nodes_instead_of_cluster_domain(dbs):
+    detail, batch = dbs
+    Cluster.objects.filter(id=1).update(immute_domain="")
+    detail.return_value["k8sClusterConfig"]["clusterName"] = "BCS-B"
+    batch.return_value[0].update(
+        storageEntryEnabled=True,
+        storageEntryNodes=["clb-vip.example.com:8000", "clb-vip.example.com:8001"],
+    )
+
+    result = list_nodes(10, 1, query_cluster_id=2)
+
+    assert result["access_mode"] == "clb_vip"
+    assert result["storage_nodes"] == ["clb-vip.example.com:8000", "clb-vip.example.com:8001"]
+
+
+def test_remote_query_rejects_enabled_entry_without_clb_nodes(dbs):
+    detail, batch = dbs
+    detail.return_value["k8sClusterConfig"]["clusterName"] = "BCS-B"
+    batch.return_value[0].update(storageEntryEnabled=True, storageEntryNodes=[])
+
+    with pytest.raises(AppBaseException, match="存储入口地址"):
+        list_nodes(10, 1, query_cluster_id=2)
 
 
 @pytest.mark.parametrize(
@@ -210,7 +235,7 @@ def test_missing_storage_summary(dbs, rows):
         list_nodes(10, 1, k8s_cluster_name="BCS-A")
 
 
-@pytest.mark.parametrize("domain,replicas", [("", 2), ("vm.example.com", 481)])
+@pytest.mark.parametrize("domain,replicas", [("vm.example.com", 481)])
 def test_invalid_clb_domain_or_port(dbs, domain, replicas):
     Cluster.objects.filter(id=1).update(immute_domain=domain)
     dbs[1].return_value[0].update(storageEntryEnabled=True, vmstorageReplicas=replicas)

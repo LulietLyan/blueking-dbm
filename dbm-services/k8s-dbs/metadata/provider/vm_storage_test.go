@@ -47,6 +47,9 @@ func TestVMStorageEntryEnabled(t *testing.T) {
 	}
 	cluster := model.VMStorageCluster{ClusterName: "vm", Services: services}
 	require.True(t, vmStorageEntryEnabled(cluster, 2))
+	nodes, enabled := vmStorageEntryNodes(cluster, 2)
+	require.True(t, enabled)
+	require.Equal(t, []string{"vm.example.com:8000", "vm.example.com:8001"}, nodes)
 	require.False(t, vmStorageEntryEnabled(cluster, 0))
 	require.False(t, vmStorageEntryEnabled(cluster, 3))
 	cluster.Services = services[:2]

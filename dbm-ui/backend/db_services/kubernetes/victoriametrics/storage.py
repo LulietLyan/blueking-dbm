@@ -173,20 +173,38 @@ def get_bound_storages(bk_biz_id: int, select_crd_id: int) -> dict[int, tuple[di
     return result
 
 
-def is_storage_entry_enabled(storage: dict, domain: str) -> bool:
-    """DBS 已核对共享 CLB、VIP 和全部实例端口，DBM 还需提供统一域名。"""
-    # 共享 CLB 的 8480、8481 已分配给 vminsert 和 vmselect。
+def _storage_entry_nodes(storage: dict, replicas: int) -> list[str]:
+    nodes = storage.get("storageEntryNodes")
+    if (
+        not isinstance(nodes, list)
+        or len(nodes) != replicas
+        or not all(isinstance(node, str) and node.strip() for node in nodes)
+        or len(set(nodes)) != len(nodes)
+    ):
+        return []
+    expected_ports = {str(VMSTORAGE_NODE_START_PORT + index) for index in range(replicas)}
+    actual_ports = set()
+    for node in nodes:
+        host, separator, port = node.rpartition(":")
+        if not separator or not host or port not in expected_ports:
+            return []
+        actual_ports.add(port)
+    return nodes if actual_ports == expected_ports else []
+
+
+def is_storage_entry_enabled(storage: dict, domain: str = "") -> bool:
+    """DBS 已核对共享 CLB、VIP 和全部实例端口，并返回实际存储入口地址。"""
     replicas = storage.get("vmstorageReplicas")
     return (
         type(replicas) is int
         and 0 < replicas <= VMINSERT_PORT - VMSTORAGE_NODE_START_PORT
-        and bool(domain and domain.strip())
         and storage.get("storageEntryEnabled") is True
+        and bool(_storage_entry_nodes(storage, replicas))
     )
 
 
 def resolve_storage_nodes(storage: dict, domain: str, target_k8s_cluster: str) -> tuple[str, list[str]]:
-    """同 BCS 使用各 Pod 的 Headless Service 域名，跨 BCS 使用统一域名和实例端口。"""
+    """同 BCS 使用各 Pod 的 Headless Service 域名，跨 BCS 使用实际 CLB 存储入口。"""
     source = storage.get("k8sClusterName")
     replicas = storage.get("vmstorageReplicas")
     namespace = storage.get("namespace")
@@ -200,11 +218,12 @@ def resolve_storage_nodes(storage: dict, domain: str, target_k8s_cluster: str) -
         headless = f"{component}-headless.{namespace}.svc.cluster.local"
         return "in_cluster", [f"{component}-{i}.{headless}:{VMSELECT_STORAGE_PORT}" for i in range(replicas)]
 
-    if not is_storage_entry_enabled(storage, domain):
-        if storage.get("storageEntryEnabled") is True:
-            raise AppBaseException(_("VM 标准集群存储入口域名或端口无效"))
+    if storage.get("storageEntryEnabled") is not True:
         return "clb_vip", []
-    return "clb_vip", [f"{domain}:{VMSTORAGE_NODE_START_PORT + i}" for i in range(replicas)]
+    nodes = _storage_entry_nodes(storage, replicas)
+    if not nodes:
+        raise AppBaseException(_("VM 标准集群存储入口地址缺失或不完整"))
+    return "clb_vip", nodes
 
 
 def format_bound_at(created_at: str) -> str:

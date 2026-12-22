@@ -130,6 +130,7 @@ def test_storage_sources_and_topology():
             k8sClusterName="other",
             storageEntryEnabled=True,
             vmstorageReplicas=1,
+            storageEntryNodes=[f"{c.immute_domain}:8000"],
         )
         for i, c in clusters.items()
     }

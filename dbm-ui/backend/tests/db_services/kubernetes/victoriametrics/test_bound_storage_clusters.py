@@ -59,6 +59,7 @@ def summary(crd_id, dbm_id, source="BCS-A"):
         "k8sClusterName": source,
         "vmstorageReplicas": 2,
         "storageEntryEnabled": True,
+        "storageEntryNodes": [f"vm-{dbm_id}.example.com:8000", f"vm-{dbm_id}.example.com:8001"],
     }
 
 
