@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """
 TencentBlueKing is pleased to support the open source community by making 蓝鲸智云-DB管理系统(BlueKing-BK-DBM) available.
 Copyright (C) 2017-2023 THL A29 Limited, a Tencent company. All rights reserved.
@@ -19,6 +19,7 @@ from backend.db_services.dbbase.resources.register import register_resource_deco
 from backend.db_services.kubernetes.victoriametrics.query import VictoriaMetricsBaseListRetrieveResource
 from backend.db_services.kubernetes.victoriametrics.storage import (
     get_bound_storages,
+    get_display_storage,
     get_query_cluster_detail,
     get_storage_summaries,
     is_storage_entry_enabled,
@@ -143,7 +144,10 @@ class VictoriaMetricsSelectListRetrieveResource(VictoriaMetricsBaseListRetrieveR
     @classmethod
     def _retrieve_cluster(cls, cluster_details: dict, cluster_id: int) -> dict:
         cluster_details = super()._retrieve_cluster(cluster_details, cluster_id)
-        cluster_details["storage_clusters"] = cls.list_bound_storage_clusters(cluster_details["bk_biz_id"], cluster_id)
+        biz = cluster_details["bk_biz_id"]
+        sources, unmatched = get_display_storage(biz, cluster_id, cluster_details.get("phase"))
+        cluster_details["storage_clusters"] = sources
+        cluster_details["storage_nodes"] = unmatched
         return cluster_details
 
     @classmethod
@@ -151,7 +155,10 @@ class VictoriaMetricsSelectListRetrieveResource(VictoriaMetricsBaseListRetrieveR
         cls, bk_biz_id: int, cluster_id: int, bcs_cluster_name: str = None, namespace: str = None
     ) -> dict:
         cluster = Cluster.objects.get(bk_biz_id=bk_biz_id, id=cluster_id)
-        sources = cls.list_bound_storage_clusters(bk_biz_id, cluster_id)
+        sources, legacy_nodes = get_display_storage(bk_biz_id, cluster_id, cluster.phase, match_legacy=False)
+        if legacy_nodes:
+            # 拓扑只需要原始地址，无需反查标准集群，也不能丢掉无法匹配的节点。
+            sources = [*sources, {"storage_nodes": legacy_nodes}]
         return scan_cluster(cluster, bcs_cluster_name, namespace, sources).to_dict()
 
     @staticmethod
