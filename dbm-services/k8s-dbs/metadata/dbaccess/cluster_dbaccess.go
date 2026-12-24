@@ -40,6 +40,8 @@ type K8sCrdClusterDbAccess interface {
 	FindByID(id uint64) (*models.K8sCrdClusterModel, error)
 	FindByDbmClusterIDs(clusterIDs []uint64) ([]*models.K8sCrdClusterModel, error)
 	FindVMStorageClusters(clusterIDs, crdClusterIDs []uint64) ([]models.VMStorageCluster, error)
+	// FindRefsByDbmClusterIDs 仅查询 ID、DbmClusterID、ClusterName、Namespace 和 K8sClusterConfigID。
+	FindRefsByDbmClusterIDs(clusterIDs []uint64) ([]*models.K8sCrdClusterModel, error)
 	FindByParams(params *metaentity.ClusterQueryParams) (*models.K8sCrdClusterModel, error)
 	Update(model *models.K8sCrdClusterModel) (uint64, error)
 	ListByPage(params *metaentity.ClusterQueryParams, pagination *entity.Pagination) (
@@ -102,7 +104,7 @@ func (k *K8sCrdClusterDbAccessImpl) FindByID(id uint64) (*models.K8sCrdClusterMo
 	return &cluster, nil
 }
 
-// FindByDbmClusterIDs 根据 DBM cluster ID 批量查找集群元数据
+// FindByDbmClusterIDs 根据 DBM cluster ID 批量读取完整集群元数据。
 func (k *K8sCrdClusterDbAccessImpl) FindByDbmClusterIDs(clusterIDs []uint64) (
 	[]*models.K8sCrdClusterModel, error,
 ) {
@@ -111,6 +113,21 @@ func (k *K8sCrdClusterDbAccessImpl) FindByDbmClusterIDs(clusterIDs []uint64) (
 		return clusters, nil
 	}
 	if err := k.db.Where("dbm_cluster_id IN (?)", clusterIDs).Order("id").Find(&clusters).Error; err != nil {
+		return nil, errors.Wrapf(err, "failed to find clusters with dbm cluster IDs %v", clusterIDs)
+	}
+	return clusters, nil
+}
+
+// FindRefsByDbmClusterIDs 根据 DBM cluster ID 批量查找集群标识及展示字段，按内部 ID 升序返回。
+func (k *K8sCrdClusterDbAccessImpl) FindRefsByDbmClusterIDs(clusterIDs []uint64) (
+	[]*models.K8sCrdClusterModel, error,
+) {
+	clusters := make([]*models.K8sCrdClusterModel, 0)
+	if len(clusterIDs) == 0 {
+		return clusters, nil
+	}
+	if err := k.db.Select("id, dbm_cluster_id, cluster_name, namespace, k8s_cluster_config_id").
+		Where("dbm_cluster_id IN (?)", clusterIDs).Order("id").Find(&clusters).Error; err != nil {
 		return nil, errors.Wrapf(err, "failed to find clusters with dbm cluster IDs %v", clusterIDs)
 	}
 	return clusters, nil

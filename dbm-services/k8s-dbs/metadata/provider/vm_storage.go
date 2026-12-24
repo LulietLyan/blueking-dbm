@@ -126,6 +126,7 @@ func vmStorageEntryNodes(cluster model.VMStorageCluster, replicas int) ([]string
 	return ordered, true
 }
 
+//nolint:unused // reserved for future use
 func vmStorageEntryEnabled(cluster model.VMStorageCluster, replicas int) bool {
 	_, enabled := vmStorageEntryNodes(cluster, replicas)
 	return enabled
