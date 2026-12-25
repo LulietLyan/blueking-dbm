@@ -21,7 +21,6 @@ package dbaccess
 
 import (
 	"k8s-dbs/common/entity"
-	coreconst "k8s-dbs/core/constant"
 	"k8s-dbs/metadata/constant"
 	metaentity "k8s-dbs/metadata/entity"
 	models "k8s-dbs/metadata/model"
@@ -57,6 +56,12 @@ type K8sCrdClusterDbAccess interface {
 type K8sCrdClusterDbAccessImpl struct {
 	db *gorm.DB
 }
+
+const (
+	vmInsertServiceNamePattern  = "%-vminsert-vminsert-clb"
+	vmSelectServiceNamePattern  = "%-vmselect-vmselect-clb"
+	vmStorageServiceNamePattern = "%-vmstorage-clb-storage-%"
+)
 
 var (
 	clusterInstance K8sCrdClusterDbAccess
@@ -133,29 +138,59 @@ func (k *K8sCrdClusterDbAccessImpl) FindRefsByDbmClusterIDs(clusterIDs []uint64)
 	return clusters, nil
 }
 
-// FindVMStorageClusters 按发布的完整身份关联规格，再按 CRD 集群 ID 一次加载所有 CLB Service。
+// FindVMStorageClusters 按发布的完整身份关联规格，并只加载当前校验需要的 CLB Service。
+// VMStorageOnly 的调用方传入 VM 存储集群 ID：DBM ID 来自 VM 标准集群筛选，
+// DBS 主键来自已校验的 VM 绑定关系，因此这里不再重复校验 addon 类型和拓扑。
 func (k *K8sCrdClusterDbAccessImpl) FindVMStorageClusters(
 	clusterIDs, crdClusterIDs []uint64,
 ) ([]models.VMStorageCluster, error) {
 	var clusters []models.VMStorageCluster
-	query := k.db.Table(constant.TbK8sCrdCluster+" AS c").
-		Select("c.id, c.dbm_cluster_id, c.bk_biz_id, c.cluster_name, c.namespace, "+
+	query := k.db.Table(constant.TbK8sCrdCluster + " AS c").
+		Select("c.id, c.dbm_cluster_id, c.bk_biz_id, c.cluster_name, c.namespace, " +
 			"cfg.cluster_name AS k8s_cluster_name, r.chart_values").
-		Joins("JOIN "+constant.TbK8sCrdStorageAddon+" AS a ON a.id = c.addon_id").
-		Joins("JOIN "+constant.TbK8sClusterConfig+" AS cfg ON cfg.id = c.k8s_cluster_config_id").
-		Joins("LEFT JOIN "+constant.TbAddonClusterRelease+" AS r ON r.k8s_cluster_config_id = c.k8s_cluster_config_id "+
-			"AND r.namespace = c.namespace AND r.release_name = c.cluster_name").
-		Where("a.addon_type = ? AND c.topo_name = ?", coreconst.Victoriametrics, coreconst.VMClusterTopo)
+		Joins("JOIN " + constant.TbK8sClusterConfig + " AS cfg ON cfg.id = c.k8s_cluster_config_id").
+		Joins("LEFT JOIN " + constant.TbAddonClusterRelease + " AS r ON r.k8s_cluster_config_id = c.k8s_cluster_config_id " +
+			"AND r.namespace = c.namespace AND r.release_name = c.cluster_name")
 	if len(crdClusterIDs) > 0 {
 		query = query.Where("c.id IN ?", crdClusterIDs)
 	} else {
 		query = query.Where("c.dbm_cluster_id IN ?", clusterIDs)
 	}
-	err := query.Preload("Services", func(db *gorm.DB) *gorm.DB {
-		return db.Select("crd_cluster_id, service_name, external_addrs, annotations").
-			Where("service_type = ?", corev1.ServiceTypeLoadBalancer)
-	}).Find(&clusters).Error
-	return clusters, errors.Wrap(err, "failed to batch find VM storage clusters")
+	if err := query.Find(&clusters).Error; err != nil {
+		return nil, errors.Wrap(err, "failed to batch find VM storage clusters")
+	}
+	if len(clusters) == 0 {
+		return clusters, nil
+	}
+
+	crdClusterIDs = make([]uint64, 0, len(clusters))
+	for _, cluster := range clusters {
+		crdClusterIDs = append(crdClusterIDs, cluster.ID)
+	}
+	var services []models.K8sClusterServiceModel
+	if err := buildVMStorageServicesQuery(k.db, crdClusterIDs).Find(&services).Error; err != nil {
+		return nil, errors.Wrap(err, "failed to batch find VM storage services")
+	}
+	attachVMStorageServices(clusters, services)
+	return clusters, nil
+}
+
+func buildVMStorageServicesQuery(db *gorm.DB, crdClusterIDs []uint64) *gorm.DB {
+	return db.Select("crd_cluster_id, service_name, external_addrs, annotations").
+		Where("crd_cluster_id IN ? AND service_type = ? AND ("+
+			"service_name LIKE ? OR service_name LIKE ? OR service_name LIKE ?)",
+			crdClusterIDs, string(corev1.ServiceTypeLoadBalancer),
+			vmInsertServiceNamePattern, vmSelectServiceNamePattern, vmStorageServiceNamePattern)
+}
+
+func attachVMStorageServices(clusters []models.VMStorageCluster, services []models.K8sClusterServiceModel) {
+	servicesByClusterID := make(map[uint64][]models.K8sClusterServiceModel, len(services))
+	for _, service := range services {
+		servicesByClusterID[service.CrdClusterID] = append(servicesByClusterID[service.CrdClusterID], service)
+	}
+	for idx := range clusters {
+		clusters[idx].Services = servicesByClusterID[clusters[idx].ID]
+	}
 }
 
 // FindByParams 根据参数查找 cluster 元数据接口实现
