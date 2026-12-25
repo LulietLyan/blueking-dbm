@@ -149,7 +149,7 @@ func TestVMStorageEntryNodes(t *testing.T) {
 	}{
 		{"pending VIP", func(s *model.K8sClusterServiceModel) { s.ExternalAddrs = "" }},
 		{"wrong VIP", func(s *model.K8sClusterServiceModel) { s.ExternalAddrs = "other.example.com:8001" }},
-		{"wrong port", func(s *model.K8sClusterServiceModel) { s.ExternalAddrs = "vm.example.com:8000" }},
+		{"wrong port", func(s *model.K8sClusterServiceModel) { s.ExternalAddrs = "vm.example.com:8002" }},
 		{"wrong instance", func(s *model.K8sClusterServiceModel) { s.ServiceName = "vm-vmstorage-clb-storage-2" }},
 		{"wrong VIP", func(s *model.K8sClusterServiceModel) { s.ExternalAddrs = "other.example.com:8000" }},
 		{"wrong port", func(s *model.K8sClusterServiceModel) { s.ExternalAddrs = "vm.example.com:8001" }},
