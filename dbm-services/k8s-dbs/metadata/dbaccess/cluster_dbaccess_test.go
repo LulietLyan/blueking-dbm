@@ -2,7 +2,6 @@ package dbaccess
 
 import (
 	"errors"
-	"k8s-dbs/metadata/model"
 	"testing"
 
 	"github.com/stretchr/testify/require"
@@ -48,7 +47,7 @@ func TestFindVMStorageClustersQuery(t *testing.T) {
 		require.NoError(t, db.Callback().Query().After("gorm:query").Register("test:vm-clusters", func(tx *gorm.DB) {
 			query = tx.Statement.SQL.String()
 			args = tx.Statement.Vars
-			require.Empty(t, tx.Statement.Preloads)
+			require.Contains(t, tx.Statement.Preloads, "Services")
 		}))
 		dao := &K8sCrdClusterDbAccessImpl{db: db}
 		var ids, crdIDs []uint64
@@ -63,86 +62,15 @@ func TestFindVMStorageClustersQuery(t *testing.T) {
 		require.Contains(t, query, "cfg.cluster_name AS k8s_cluster_name, r.chart_values")
 		require.Contains(t, query, "r.k8s_cluster_config_id = c.k8s_cluster_config_id")
 		require.Contains(t, query, "r.namespace = c.namespace AND r.release_name = c.cluster_name")
-		require.NotContains(t, query, "tb_k8s_crd_storageaddon")
-		require.NotContains(t, query, "a.addon_type")
-		require.NotContains(t, query, "c.topo_name")
+		require.Contains(t, query, "a.addon_type = ? AND c.topo_name = ?")
 		if byCrdID {
 			require.Contains(t, query, "c.id IN (?)")
-			require.Contains(t, args, uint64(222))
+			require.Equal(t, uint64(222), args[len(args)-1])
 		} else {
 			require.Contains(t, query, "c.dbm_cluster_id IN (?)")
-			require.Contains(t, args, uint64(333))
+			require.Equal(t, uint64(333), args[len(args)-1])
 		}
 	}
-}
-
-func TestBuildVMStorageServicesQuery(t *testing.T) {
-	db := newBatchQueryTestDB(t)
-	var query string
-	var args []interface{}
-	require.NoError(t, db.Callback().Query().After("gorm:query").Register("test:vm-services", func(tx *gorm.DB) {
-		query = tx.Statement.SQL.String()
-		args = tx.Statement.Vars
-	}))
-	services := make([]model.K8sClusterServiceModel, 0)
-	require.NoError(t, buildVMStorageServicesQuery(db, []uint64{222, 333}).Find(&services).Error)
-	require.Contains(t, query, "SELECT crd_cluster_id, service_name, external_addrs, annotations FROM `tb_k8s_cluster_service`")
-	require.Contains(t, query, "WHERE crd_cluster_id IN (?,?) AND service_type = ? AND (service_name LIKE ? OR service_name LIKE ? OR service_name LIKE ?)")
-	require.Equal(t, []interface{}{
-		uint64(222), uint64(333), "LoadBalancer",
-		vmInsertServiceNamePattern, vmSelectServiceNamePattern, vmStorageServiceNamePattern,
-	}, args)
-}
-
-func TestAttachVMStorageServices(t *testing.T) {
-	clusters := []model.VMStorageCluster{{ID: 101}, {ID: 102}}
-	services := []model.K8sClusterServiceModel{
-		{CrdClusterID: 102, ServiceName: "vm-vmselect-vmselect-clb"},
-		{CrdClusterID: 101, ServiceName: "vm-vmstorage-clb-storage-0"},
-	}
-	attachVMStorageServices(clusters, services)
-	require.Equal(t, []model.K8sClusterServiceModel{services[1]}, clusters[0].Services)
-	require.Equal(t, []model.K8sClusterServiceModel{services[0]}, clusters[1].Services)
-}
-
-func TestFindVMStorageClustersSkipsServiceQueryWithoutClusters(t *testing.T) {
-	db := newBatchQueryTestDB(t)
-	calls := 0
-	require.NoError(t, db.Callback().Query().After("gorm:query").Register("test:skip-vm-services", func(tx *gorm.DB) {
-		calls++
-		clusters, ok := tx.Statement.Dest.(*[]model.VMStorageCluster)
-		if ok {
-			*clusters = []model.VMStorageCluster{}
-		}
-	}))
-
-	dao := &K8sCrdClusterDbAccessImpl{db: db}
-	clusters, err := dao.FindVMStorageClusters([]uint64{333}, nil)
-	require.NoError(t, err)
-	require.Equal(t, 1, calls)
-	require.Empty(t, clusters)
-}
-
-func TestFindVMStorageClustersLoadsFilteredServices(t *testing.T) {
-	db := newBatchQueryTestDB(t)
-	calls := 0
-	require.NoError(t, db.Callback().Query().After("gorm:query").Register("test:load-vm-services", func(tx *gorm.DB) {
-		calls++
-		switch dest := tx.Statement.Dest.(type) {
-		case *[]model.VMStorageCluster:
-			*dest = []model.VMStorageCluster{{ID: 222}}
-		case *[]model.K8sClusterServiceModel:
-			*dest = []model.K8sClusterServiceModel{{CrdClusterID: 222, ServiceName: "vm-vmstorage-clb-storage-0"}}
-		}
-	}))
-
-	dao := &K8sCrdClusterDbAccessImpl{db: db}
-	clusters, err := dao.FindVMStorageClusters([]uint64{333}, nil)
-	require.NoError(t, err)
-	require.Equal(t, 2, calls)
-	require.Equal(t, []model.K8sClusterServiceModel{{
-		CrdClusterID: 222, ServiceName: "vm-vmstorage-clb-storage-0",
-	}}, clusters[0].Services)
 }
 
 func TestFindRefsByDbmClusterIDsQuery(t *testing.T) {

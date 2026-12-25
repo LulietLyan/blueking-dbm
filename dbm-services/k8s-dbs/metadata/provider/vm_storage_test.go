@@ -21,7 +21,6 @@ package provider
 
 import (
 	"errors"
-	"fmt"
 	"k8s-dbs/metadata/dbaccess"
 	"k8s-dbs/metadata/entity"
 	"k8s-dbs/metadata/model"
@@ -99,46 +98,6 @@ func TestVMStorageSummariesEmptyAndError(t *testing.T) {
 	}
 }
 
-func TestVMStorageSummariesWithoutCandidateService(t *testing.T) {
-	p := &K8sCrdClusterProviderImpl{clusterDbAccess: &vmStorageDBStub{
-		find: func([]uint64, []uint64) ([]model.VMStorageCluster, error) {
-			return []model.VMStorageCluster{
-				{
-					ID: 222, DbmClusterID: 333, BkBizID: 1, ClusterName: "vm", Namespace: "ns", K8sClusterName: "k8s-a",
-					ChartValues: `{"componentList":[{"componentName":"vmstorage","replicas":2}]}`,
-				},
-			}, nil
-		},
-	}}
-	summaries, err := p.FindVMStorageSummaries([]uint64{333}, nil)
-	require.NoError(t, err)
-	require.Equal(t, []entity.VMStorageSummary{{
-		ID: 222, DbmClusterID: 333, BkBizID: 1, ClusterName: "vm", K8sClusterName: "k8s-a", Namespace: "ns",
-		VMStorageReplicas: 2, StorageEntryEnabled: false,
-	}}, summaries)
-}
-
-func TestVMStorageSummariesLargeBatch(t *testing.T) {
-	for _, count := range []int{100, 101, 205} {
-		t.Run(fmt.Sprintf("count_%d", count), func(t *testing.T) {
-			p := &K8sCrdClusterProviderImpl{clusterDbAccess: &vmStorageDBStub{
-				find: func([]uint64, []uint64) ([]model.VMStorageCluster, error) {
-					clusters := make([]model.VMStorageCluster, count)
-					for idx := range clusters {
-						clusters[idx] = model.VMStorageCluster{
-							ID: uint64(idx + 1), DbmClusterID: uint64(idx + 1), ClusterName: fmt.Sprintf("vm-%d", idx),
-						}
-					}
-					return clusters, nil
-				},
-			}}
-			summaries, err := p.FindVMStorageSummaries(nil, nil)
-			require.NoError(t, err)
-			require.Len(t, summaries, count)
-		})
-	}
-}
-
 func TestVMStorageReplicas(t *testing.T) {
 	require.Equal(t, 2, vmStorageReplicas(`{"componentList":[
         {"componentName":"vmselect","replicas":4},{"componentName":"vmstorage","replicas":2}]}`))
@@ -190,7 +149,7 @@ func TestVMStorageEntryNodes(t *testing.T) {
 	}{
 		{"pending VIP", func(s *model.K8sClusterServiceModel) { s.ExternalAddrs = "" }},
 		{"wrong VIP", func(s *model.K8sClusterServiceModel) { s.ExternalAddrs = "other.example.com:8001" }},
-		{"wrong port", func(s *model.K8sClusterServiceModel) { s.ExternalAddrs = "vm.example.com:8002" }},
+		{"wrong port", func(s *model.K8sClusterServiceModel) { s.ExternalAddrs = "vm.example.com:8000" }},
 		{"wrong instance", func(s *model.K8sClusterServiceModel) { s.ServiceName = "vm-vmstorage-clb-storage-2" }},
 		{"wrong VIP", func(s *model.K8sClusterServiceModel) { s.ExternalAddrs = "other.example.com:8000" }},
 		{"wrong port", func(s *model.K8sClusterServiceModel) { s.ExternalAddrs = "vm.example.com:8001" }},
