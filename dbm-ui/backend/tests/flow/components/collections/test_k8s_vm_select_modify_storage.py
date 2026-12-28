@@ -168,10 +168,10 @@ def sync(vm):
 @pytest.mark.parametrize(
     "targets, expected, additions, removed",
     [
-        ([101, 102, 103], [OLD, MANUAL, LOCAL, NEW], [103], []),
-        ([102], [MANUAL, LOCAL], [], [101]),
-        ([102, 103, 103], [MANUAL, LOCAL, NEW], [103], [101]),
-        ([102, 101], [OLD, MANUAL, LOCAL], [], []),
+        ([101, 102, 103], [OLD, LOCAL, NEW], [103], []),
+        ([102], [LOCAL], [], [101]),
+        ([102, 103, 103], [LOCAL, NEW], [103], [101]),
+        ([102, 101], [OLD, LOCAL], [], []),
     ],
 )
 def test_complete_target_and_one_patch(vm, targets, expected, additions, removed):
@@ -223,7 +223,7 @@ def test_historical_ordinals_closed_entry_and_manual_addresses(vm):
     vm.current[
         "storageNode"
     ] += f",old.example.com:8012,local.example.com:8000,{old_dns},{MANUAL},old.example.com:8481,other-{OLD}"
-    assert prepare(vm).target_config["storageNode"] == f"{MANUAL},{LOCAL},old.example.com:8481,other-{OLD},{NEW}"
+    assert prepare(vm).target_config["storageNode"] == f"{LOCAL},{NEW}"
 
 
 @pytest.mark.parametrize("ids", [[], None, True, [True], [0], [-1], [2**63], ["103"], [1.2], [QUERY], [999]])

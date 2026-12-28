@@ -283,6 +283,30 @@ def test_display_legacy_sources_and_topology(dbs):
         batch.assert_called_once()
 
 
+def test_display_bound_sources_keeps_unmatched_vmselect_nodes_visible(dbs):
+    detail, bindings, batch = dbs
+    detail.return_value["namespace"] = "query-ns"
+    storage_cluster = make_cluster(2, "vm")
+    storage_cluster.save()
+    bindings.return_value = {"count": 1, "result": [binding(12)]}
+    batch.return_value = [summary(12, storage_cluster.id)]
+    expected = "vm-2.example.com:8000"
+    manual = "manual-a:8401"
+    with patch.object(
+        KubernetesApi,
+        "component_config",
+        return_value={"config": {"storageNode": f"{manual},{expected}"}},
+    ) as get_config:
+        result = display_detail()
+
+    get_config.assert_called_once_with(
+        {"k8sClusterName": "BCS-A", "clusterName": "select", "namespace": "query-ns", "componentName": "vmselect"},
+        use_admin=True,
+    )
+    assert result["storage_nodes"] == [manual]
+    assert result["storage_clusters"][0]["storage_nodes"] == [expected]
+
+
 @pytest.mark.parametrize("config", [{}, {"storageNode": ""}, {"storageNode": " , "}])
 def test_display_empty_storage_arrays(dbs, config):
     dbs[0].return_value["namespace"] = "query-ns"
