@@ -29,6 +29,7 @@ from backend.db_services.kubernetes.victoriametrics.victoriametricsselect.views 
 from backend.exceptions import AppBaseException
 from backend.flow.plugins.components.collections.k8s_vm.create_k8s_vm_cluster import CreateK8sVmClusterService
 from backend.flow.utils.k8s_db.vm.consts import QUERY_TOPO_NAME, STORAGE_ADDON_TYPE
+from backend.iam_app.dataclass import ActionEnum, ResourceEnum
 from backend.ticket.builders import BuilderFactory
 from backend.ticket.constants import TicketType
 from backend.ticket.models import Ticket
@@ -228,6 +229,23 @@ def test_reject_inconsistent_dbs_identity(batch):
 @pytest.mark.parametrize("params", [{"limit": -2}, {"limit": 0}, {"offset": -1}, {"exclude_bound_of": 0}])
 def test_invalid_params(params):
     assert not ListStorageSourceClustersSerializer(data=params).is_valid()
+
+
+def test_exclude_bound_of_requires_query_cluster_view_permission():
+    view = VictoriaMetricsSelectResourceViewSet()
+    view.action = "list_storage_source_clusters"
+    view.detail = False
+    view.serializer_class = ListStorageSourceClustersSerializer
+    view.request = APIRequestFactory().get(URL, {"exclude_bound_of": "123"})
+    view.kwargs = {"bk_biz_id": 10}
+
+    permissions = view._get_custom_permissions()
+
+    assert len(permissions) == 2
+    resource_permission = permissions[1]
+    assert resource_permission.actions == [ActionEnum.K8S_VICTORIAMETRICS_VIEW]
+    assert resource_permission.resource_meta == ResourceEnum.K8S_VICTORIAMETRICS
+    assert resource_permission.get_instance_ids(view.request, view) == [123]
 
 
 def test_modify_ticket_checks_sources(batch):
