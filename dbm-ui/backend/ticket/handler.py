@@ -30,7 +30,7 @@ from backend.db_meta.enums.comm import TagType
 from backend.db_meta.models import ClusterEntry, Tag
 from backend.db_meta.models.db_module import DBModule
 from backend.db_services.ipchooser.handlers.host_handler import HostHandler
-from backend.ticket.authz import TicketCapability, assert_ticket_capability
+from backend.ticket.authz import TicketCapability, assert_ticket_capability, assert_todo_action
 from backend.ticket.builders import BuilderFactory
 from backend.ticket.builders.common.base import fetch_cluster_ids, fetch_instance_ids
 from backend.ticket.constants import (
@@ -356,9 +356,9 @@ class TicketHandler:
         finished_status = [*FLOW_FINISHED_STATUS, TicketFlowStatus.TERMINATED, TicketFlowStatus.REVOKED]
         running_flows = Flow.objects.filter(ticket__in=ticket_ids).exclude(status__in=finished_status)
         tickets = list(
-            Ticket.objects.prefetch_related(
-                Prefetch("flows", queryset=running_flows, to_attr="running_flows")
-            ).filter(id__in=ticket_ids)
+            Ticket.objects.prefetch_related(Prefetch("flows", queryset=running_flows, to_attr="running_flows")).filter(
+                id__in=ticket_ids
+            )
         )
 
         # 全量预检：先按终止前的单据状态校验所有单据的终止权限，任一单据无权限则整体拒绝，
@@ -394,6 +394,13 @@ class TicketHandler:
         @param operations: todo列表，每个item包含todo id和params
         """
         from backend.ticket.serializers import TodoSerializer
+
+        # 权限预检：任一待办无权限则整批拒绝，避免部分待办已处理后才抛出聚合异常
+        if action != TodoActionType.DELIVER:
+            for operation in operations:
+                todo = Todo.objects.filter(id=operation["todo_id"]).first()
+                if todo:
+                    assert_todo_action(todo, user, action)
 
         locks = defaultdict(threading.Lock)
         results, failed_messages = [], []

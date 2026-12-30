@@ -30,11 +30,7 @@ from backend.ticket.authz import (
     is_platform_admin,
 )
 from backend.ticket.constants import FlowType, TicketFlowStatus, TicketStatus, TicketType, TodoStatus, TodoType
-from backend.ticket.exceptions import (
-    TicketActionForbiddenException,
-    TicketActionStatusException,
-    TodoWrongOperatorException,
-)
+from backend.ticket.exceptions import TicketActionForbiddenException, TicketActionStatusException
 from backend.ticket.models import Flow, Ticket, Todo
 from backend.ticket.todos import TodoActionType
 
@@ -170,9 +166,9 @@ class TestApproveTicket:
         assert_todo_action(todo, "dba1", TodoActionType.TERMINATE)
         assert_todo_action(todo, "dba1", TodoActionType.APPROVE)
         assert_todo_action(todo, "admin", TodoActionType.APPROVE)
-        with pytest.raises(TodoWrongOperatorException):
+        with pytest.raises(TicketActionForbiddenException):
             assert_todo_action(todo, "normal", TodoActionType.APPROVE)
-        with pytest.raises(TodoWrongOperatorException):
+        with pytest.raises(TicketActionForbiddenException):
             assert_todo_action(todo, "creator", TodoActionType.APPROVE)
 
 
@@ -252,7 +248,7 @@ class TestTimer:
 
         assert_todo_action(todo, "helper1", TodoActionType.SKIP)
         assert_todo_action(todo, "helper1", TodoActionType.CHANGE)
-        with pytest.raises(TodoWrongOperatorException):
+        with pytest.raises(TicketActionForbiddenException):
             assert_todo_action(todo, "dba1", TodoActionType.SKIP)
 
 
@@ -312,7 +308,7 @@ class TestFailed:
         assert_todo_action(todo, "helper1", TodoActionType.TERMINATE)
         with pytest.raises(TicketActionForbiddenException):
             assert_todo_action(todo, "creator", TodoActionType.APPROVE)
-        with pytest.raises(TodoWrongOperatorException):
+        with pytest.raises(TicketActionForbiddenException):
             assert_todo_action(todo, "admin", TodoActionType.TERMINATE)
 
 

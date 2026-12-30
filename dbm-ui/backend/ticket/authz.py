@@ -226,7 +226,6 @@ def get_allowed_capabilities(ticket, username: str, todo=None) -> List[str]:
 
 def assert_todo_action(todo, username: str, action, ticket=None) -> None:
     """待办操作统一入口校验（TodoActor.process 调用）"""
-    from backend.ticket.exceptions import TodoWrongOperatorException
     from backend.ticket.todos import TodoActionType
 
     ticket = ticket or todo.ticket
@@ -260,7 +259,7 @@ def assert_todo_action(todo, username: str, action, ticket=None) -> None:
     if capability is None:
         raise TicketActionForbiddenException(detail=_("当前待办[{}]不支持操作[{}]").format(todo.type, action))
 
-    forbidden = TodoWrongOperatorException(_("{}不在处理人: {}中，无法处理").format(username, todo.operators))
+    forbidden = TicketActionForbiddenException(detail=_("{}不在处理人: {}中，无法处理").format(username, todo.operators))
     assert_ticket_capability(ticket, username, capability, todo=todo, forbidden=forbidden)
     if capability == TicketCapability.TERMINATE_TASK:
         # 终止任务同时校验任务终止与单据终止权限
